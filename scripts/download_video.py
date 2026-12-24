@@ -62,7 +62,9 @@ logging.basicConfig(
 
 
 BOT_DETECTION_MARKERS = (
-    "Sign in to confirm you're not a bot",
+    # Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re), and
+    # then the run would not stop.
+    "not a bot",
     "confirm your age",
 )
 

@@ -5,14 +5,16 @@ channel's own track record decides: sample a few of its unmarked uploads, match 
 against the archive, and keep the channel only if they match often enough.
 
   sample   writes data/candidates/unclear_sample_ids.txt: up to sample_size() unmarked
-           uploads per channel (8, 16 or 24 by channel size; seed 509), preferring ones
-           already on disk, so a re-run only ever adds to the earlier sample
+           uploads per channel (8, 16 or 24 by channel size; seed 509); a re-run only ever
+           adds to the earlier sample
   decide   reads data/candidates/matches_archive.jsonl and writes
            data/candidates/unclear_gate.csv, one row per channel with its evidence:
              keep    >= KEEP_MATCHES of the sample, and >= KEEP_RATE of it, match the
                      archive: screen them all
-             triage  the channel's MARKED uploads are mostly Kaset, which can never
-                     match a Haghordum-only archive; its sample goes to the owner
+             triage  the channel's MARKED uploads are mostly Kaset, or none of its sample
+                     could be downloaded; its unmarked uploads go to the owner. (The
+                     original reason, that Kaset can't match this archive, was wrong: 32 of
+                     54 tapes hold archive sketches. DECISIONS #22, correction.)
              skip    otherwise; recorded with the numbers, never silently dropped
 
 Marked titles (Haghordum, Multer, Kaset) are never gated. Usage (~2 s each):
@@ -51,7 +53,6 @@ def sample_size(n_unclear: int) -> int:
 
 KEEP_MATCHES = 2       # Haghordum-titled fan clips match ~52% of the time, other shows ~0%
 KEEP_RATE = 0.2        # ...and at least this share of the sample (2/8 = 25% passes, 4/24 doesn't)
-MATCH_DENSITY = 2.0    # same as scripts/audio_index.py
 VIDEO_ID = re.compile(r"([A-Za-z0-9_-]{11})\.[^.]+$")
 
 log = logging.getLogger("gate_unclear")

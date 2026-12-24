@@ -45,7 +45,8 @@ SETS = {
 }
 # Opus ~50 kbps, then AAC 48 kbps, then whatever is smallest.
 FORMAT = "249/139/worstaudio"
-BOT_CHECK = "Sign in to confirm you're not a bot"
+# Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re not a bot).
+BOT_CHECK = "not a bot"
 AGE_GATE = "confirm your age"
 # Reasons recorded in <set>_failures.csv. Permanent ones are facts about the video; the
 # rest are retried (match_candidates.is_permanent_failure reads the message the same way).
@@ -106,7 +107,7 @@ def fetch(video_id: str, folder: Path, seconds: int | None) -> tuple[bool, str]:
         "format": FORMAT,
         "outtmpl": str(folder / "%(id)s.%(ext)s"),
         "quiet": True,
-        "no_warnings": True,
+        "logger": log,      # warnings say why a download will fail (a missing JS-challenge solver did)
         "noprogress": True,
         "retries": 2,
         "fragment_retries": 2,

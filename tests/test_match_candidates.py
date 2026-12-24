@@ -147,3 +147,27 @@ def test_a_montage_of_one_sketch_matches_but_a_repeated_jingle_does_not():
     split = [{"ref": "A", "aligned": 100, "q_start": 0.0, "q_end": 30.0, "offset_sec": 0.0},
              {"ref": "B", "aligned": 100, "q_start": 30.0, "q_end": 60.0, "offset_sec": 0.0}]
     assert set(sketch_evidence(split, 90.0, {"B": "A"})) == {"A"}
+
+
+def test_two_uploads_of_one_sketch_are_not_counted_twice():
+    """Sketches 107 and 430 are one recording 19.41 s apart: a clip matches both."""
+    from scripts.non_essential.match_candidates import sketch_evidence
+    hits = [{"ref": "s107", "aligned": 100, "q_start": 0.0, "q_end": 20.0, "offset_sec": 19.41},
+            {"ref": "s430", "aligned": 120, "q_start": 0.0, "q_end": 20.0, "offset_sec": 0.0}]
+    ev = sketch_evidence(hits, 90.0, {"s107": "s107", "s430": "s107"})
+    assert list(ev) == ["s107"]                              # one sketch
+    assert ev["s107"]["score"] == 120 / 90                   # the better upload, not 220 / 90
+    assert ev["s107"]["sketch_cover"] == 20.0                # not 39.41 s of two mixed timelines
+    assert ev["s107"]["ref"] == ev["s107"]["best"]["ref"] == "s430"   # the offset is on this upload's clock
+
+
+def test_the_bot_check_is_recognised_with_either_apostrophe():
+    import scripts.download_audio as da
+    import scripts.download_video as dv
+    import scripts.fetch_transcripts as ft
+    from scripts.non_essential.screen_audio import reason_of
+    for msg in ("ERROR: [youtube] x: Sign in to confirm you're not a bot. Use --cookies",
+                "ERROR: [youtube] x: Sign in to confirm you\u2019re not a bot. Use --cookies"):
+        assert reason_of(msg) == "bot_check"
+        for mod in (da, dv, ft):
+            assert any(k in msg for k in mod.BOT_DETECTION_MARKERS), mod.__name__

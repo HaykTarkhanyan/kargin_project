@@ -152,6 +152,26 @@ def _analyzer(is_match: bool):
     return cli.setup_analyzer(is_match=is_match, continue_on_error=False, ffmpeg_path=None, **ANALYZER)
 
 
+def _matcher(time_quantile: float):
+    """max_matches is left alone: it only slices the finished list, and lookup() keeps its own."""
+    from audfprint2 import cli
+    return cli.setup_matcher(match_win=2, search_depth=100, min_count=3, max_matches=MAX_HITS,
+                             exact_count=False, find_time_range=True, time_quantile=time_quantile,
+                             sortbytime=False, illustrate=False, illustrate_hpf=False)
+
+
+def lookup(ht, ma, an, q, max_hits: int) -> tuple[float, int, list[dict]]:
+    """Analysed query -> (its duration, its hash count, its hits strongest first).
+
+    What Matcher.match_file does after the analysis: the duration is the last hash time."""
+    dur = float(an.n_hop * q[-1][0] / an.target_sr) if len(q) else 0.0
+    allr = ma.match_hashes(ht, q)
+    n = keep_n([int(a) for a in allr[:, 1]], max_hits_for(dur, max_hits)) if len(allr) else 0
+    hits = [hit_record(str(ht.names[hid]), n_al, align, n_raw, tmin, tmax, dur)
+            for (hid, n_al, align, n_raw, _rank, tmin, tmax) in allr[:n]]
+    return dur, len(q), hits
+
+
 def _query_hashes(an, f: Path, cache: Path | None):
     """The query's landmark hashes, analysed once per file when `cache` is a folder.
 
@@ -221,14 +241,11 @@ def match(index: str, queries: list[Path], out: Path, max_hits: int = MAX_HITS,
     that quantile of the matched hash times (0.05 trims ~5% off each end; compilations use
     0.0 so adjacent sketches don't leave false 30 s gaps between them). hash_cache: a folder
     that keeps each query's analysis for the next index (see _query_hashes)."""
-    from audfprint2 import cli
     from audfprint2.core import hash_table
 
     ht = hash_table.HashTable(str(INDEX_DIR / f"{index}.pklz"))
     an = _analyzer(is_match=True)
-    ma = cli.setup_matcher(match_win=2, search_depth=100, min_count=3, max_matches=max_hits,
-                           exact_count=False, find_time_range=True, time_quantile=time_quantile,
-                           sortbytime=False, illustrate=False, illustrate_hpf=False)
+    ma = _matcher(time_quantile)
     done = set()
     if out.exists():
         done = {json.loads(line)["query"] for line in out.read_text(encoding="utf-8").splitlines() if line}
@@ -238,22 +255,9 @@ def match(index: str, queries: list[Path], out: Path, max_hits: int = MAX_HITS,
     t0 = time.time()
     with open(out, "a", encoding="utf-8") as fh:
         for i, f in enumerate(files, 1):
-            # What Matcher.match_file does, split so the analysis can be cached: hashes, the
-            # duration as the last hash time, every hit strongest first, then our own slice.
-            q = _query_hashes(an, f, hash_cache)
-            dur = an.n_hop * q[-1][0] / an.target_sr if len(q) else 0.0
-            nhash = len(q)
-            allr = ma.match_hashes(ht, q)
-            cap = max_hits_for(dur, max_hits)
-            n = keep_n([int(a) for a in allr[:, 1]], cap) if len(allr) else 0
-            if n > cap:
-                log.info(f"{f.name}: kept {n} hits with >= {KEEP_HASHES} hashes, above the cap of {cap} "
-                         f"(best {int(allr[0, 1])})")
-            rslts = allr[:n]
-            hits = [hit_record(str(ht.names[hid]), n_al, align, n_raw, tmin, tmax, float(dur))
-                    for (hid, n_al, align, n_raw, _rank, tmin, tmax) in rslts]
-            fh.write(json.dumps({"query": rel(f), "video_id": video_id_of(f), "query_dur": round(float(dur), 2),
-                                 "query_hashes": int(nhash), "hits": hits}) + "\n")
+            dur, nhash, hits = lookup(ht, ma, an, _query_hashes(an, f, hash_cache), max_hits)
+            fh.write(json.dumps({"query": rel(f), "video_id": video_id_of(f), "query_dur": round(dur, 2),
+                                 "query_hashes": nhash, "hits": hits}) + "\n")
             fh.flush()
             if i % 25 == 0 or i == len(files):
                 el = time.time() - t0

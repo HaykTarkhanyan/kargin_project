@@ -104,7 +104,9 @@ function defaultCopy(item) {
 }
 function fresh(item) {
   const d = item.decision;
-  return { canon: d ? d.canonical_video_id : defaultCopy(item), scope: d ? d.scope : guessScope(item),
+  // a copy saved earlier can have left the cluster since
+  const known = d && item.members.some((x) => x.video_id === d.canonical_video_id);
+  return { canon: known ? d.canonical_video_id : defaultCopy(item), scope: d ? d.scope : guessScope(item),
            shape: d ? d.shape : "one_sketch",
            have: d ? d.already_in_archive === "yes" : item.kind === "spotcheck_have",
            title: d ? d.title_needs_curation === "yes" : false,
@@ -123,7 +125,7 @@ function render() {
     const label = x.kind === "spotcheck_have" ? "check" : x.kind;
     return `<div data-j="${j}" class="${j === i ? "cur" : ""} ${x.decided ? "done" : ""}">` +
       `${x.official ? '<span class="tag off">KTV</span>' : ""}<span class="tag ${tag}">${label}</span>` +
-      `${x.decided ? "&#10003; " : ""}${esc(x.members[0].title).slice(0, 60)} <small>(${x.size})</small></div>`;
+      `${x.decided ? "&#10003; " : ""}${esc((x.members[0].title || "").slice(0, 60))} <small>(${x.size})</small></div>`;
   }).join("");
   document.querySelectorAll("#queue div").forEach((el) => el.onclick = () => go(+el.dataset.j));
   const cur = $("#queue div.cur");
@@ -144,7 +146,7 @@ function paint() {
     `<tr data-v="${x.video_id}" class="${x.video_id === st.canon ? "canon" : ""} ${st.bad.includes(x.video_id) ? "bad" : ""}">` +
     `<td>${x.video_id === st.canon ? "playing" : esc(x.role)}</td><td>${esc(x.video_id)}</td><td>${esc(x.channel_title)}</td>` +
     `<td>${esc(x.title)}</td><td class="num">${esc(x.duration_sec)}</td><td>${esc(x.definition)}</td><td>${esc(x.status)}</td>` +
-    `<td>${esc(x.verdict)}</td><td>${x.archive_id ? esc(x.archive_id) + " " + esc(x.archive_title).slice(0, 30) : ""}</td></tr>`).join("");
+    `<td>${esc(x.verdict)}</td><td>${x.archive_id ? esc(x.archive_id) + " " + esc((x.archive_title || "").slice(0, 30)) : ""}</td></tr>`).join("");
   document.querySelectorAll("#copies tr").forEach((tr) => tr.onclick = () => {
     const v = tr.dataset.v;
     st.bad = st.bad.filter((b) => b !== v);   // picking a struck-out copy un-marks it

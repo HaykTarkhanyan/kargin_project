@@ -5,10 +5,13 @@ docs/superpowers/plans/2026-11-03-extend-archive.md).
 Inputs (from scripts/audio_index.py):
   data/candidates/matches_archive.jsonl   each candidate's 90 s clip vs the archive index
   data/candidates/matches_self.jsonl      each candidate's clip vs an index of all candidate clips
+  data/candidates/matches_speed.jsonl     (optional, speed_pass.py) the `new` ones again, slowed down
   data/candidates/candidates.csv          the A1 list
 
 Verdicts:
-  have    matches an archive sketch at >= MATCH_DENSITY (archive id, offset, span recorded)
+  have    matches an archive sketch at >= MATCH_DENSITY (archive id, offset, span recorded).
+          With a value in `tempo`, only after slowing the clip to that tempo: a sped-up copy,
+          judged once per cluster, and its times are in the slowed clip
   multi   within its clip it matches two DIFFERENT archive sketches in non-overlapping
           stretches: a compilation in disguise, moved to the Phase M pool
   new     matches nothing in the archive
@@ -104,7 +107,11 @@ def _union_len(intervals: list[tuple[float, float]]) -> float:
 
 
 def sketch_evidence(hits: list[dict], query_dur: float, canon: dict[str, str]) -> dict[str, dict]:
-    """Per archive sketch (duplicates merged): every stretch of the clip that matched it, summed.
+    """Per archive sketch: every stretch of the clip that matched it, summed.
+
+    Two uploads of one sketch (`canon`) share a key, and the better-scoring upload stands for
+    it. Adding them up counted the same audio twice (45 `have` rows) and mixed two timelines
+    that can start 19 s apart (sketches 107 and 430; review 2026-12-24).
 
     Scoring each stretch alone missed montage shorts that cut one sketch into pieces: each
     piece scores under 2.0, together they are plainly that sketch (review 2026-11-03: 138
@@ -114,16 +121,20 @@ def sketch_evidence(hits: list[dict], query_dur: float, canon: dict[str, str]) -
     """
     by: dict[str, list[dict]] = {}
     for h in hits:
-        by.setdefault(canon.get(h["ref"], h["ref"]), []).append(h)
-    out = {}
+        by.setdefault(h["ref"], []).append(h)
+    out: dict[str, dict] = {}
     for ref, hs in by.items():
-        out[ref] = {
+        ev = {
+            "ref": ref,
             "score": sum(h["aligned"] for h in hs) / max(query_dur, 1.0),
             "sketch_cover": _union_len([(h["q_start"] + h["offset_sec"], h["q_end"] + h["offset_sec"]) for h in hs]),
             "q_spans": [(h["q_start"], h["q_end"]) for h in hs],
             "n_stretches": len(hs),
             "best": max(hs, key=lambda h: h["aligned"]),
         }
+        key = canon.get(ref, ref)
+        if key not in out or ev["score"] > out[key]["score"]:
+            out[key] = ev
     return out
 
 
@@ -134,6 +145,17 @@ def qualifies(ev: dict, query_dur: float) -> bool:
 def matches_archive(row: dict, canon: dict[str, str]) -> bool:
     """Does this screening clip match some archive sketch (the per-sketch rule)?"""
     return any(qualifies(ev, row["query_dur"]) for ev in sketch_evidence(row["hits"], row["query_dur"], canon).values())
+
+
+def best_match(row: dict, canon: dict[str, str]) -> dict | None:
+    """The strongest archive sketch this clip matches, as the columns matches.csv records."""
+    ok = [e for e in sketch_evidence(row["hits"], row["query_dur"], canon).values() if qualifies(e, row["query_dur"])]
+    if not ok:
+        return None
+    e = max(ok, key=lambda x: x["score"])
+    b = e["best"]
+    return {"archive_ref": e["ref"], "offset_sec": b["offset_sec"], "density": round(e["score"], 3),
+            "matched_span": f"{b['q_start']}-{b['q_end']}"}
 
 
 def duplicate_canon(k: pd.DataFrame) -> dict[str, str]:
@@ -276,7 +298,8 @@ def main() -> None:
             verdict = "have"
         else:
             verdict = "gated_out" if gated else "new"
-        top = {**heads[0][1]["best"], "ref": heads[0][0], "density": round(heads[0][1]["score"], 3)} if heads else None
+        # the upload that matched, not its group's key: offset_sec is on that upload's timeline
+        top = {**heads[0][1]["best"], "density": round(heads[0][1]["score"], 3)} if heads else None
         heads = [h for h, _ in distinct]
         rows.append({**base, "verdict": verdict,
                      "archive_ref": top["ref"] if top else "",
@@ -289,6 +312,25 @@ def main() -> None:
                      "clip_dur": r["query_dur"]})
 
     df = pd.DataFrame(rows)
+    df["tempo"] = ""
+    speed_path = CAND / "matches_speed.jsonl"
+    if speed_path.exists():
+        cluster_of = dict(zip(df.video_id, df.cluster_id))
+        n_speed = 0
+        for line in speed_path.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            got = best_match(r, canon)
+            if got is None or r["video_id"] not in cluster_of:
+                continue
+            # the clip stands for its whole cluster: copies of one recording play at one speed
+            who = (df.cluster_id == cluster_of[r["video_id"]]) & (df.verdict == "new")
+            ref = got["archive_ref"]
+            for col, val in {**got, "archive_id": k.at[ref, "id"], "archive_title": meta.at[ref, "title"],
+                             "verdict": "have", "tempo": str(r["tempo"])}.items():
+                df[col] = df[col].astype(object)
+                df.loc[who, col] = val
+            n_speed += bool(who.any())
+        log.info(f"clusters that match only at another speed: {n_speed}")
     sizes = df.groupby("cluster_id").size()
     df["cluster_size"] = df["cluster_id"].map(sizes)
     have_clusters = set(df.loc[df.verdict == "have", "cluster_id"])
@@ -314,7 +356,8 @@ def main() -> None:
     new = df[df.verdict == "new"]
     log.info(f"'new' candidates: {len(new)} in {new.cluster_id.nunique()} clusters "
              f"(by series {dict(Counter(new.drop_duplicates('cluster_id').series))})")
-    log.info(f"archive sketches matched by some candidate: {df.loc[df.verdict == 'have', 'archive_ref'].nunique()}")
+    have_refs = df.loc[df.verdict == "have", "archive_ref"].map(lambda r: canon.get(r, r))
+    log.info(f"archive sketches matched by some candidate: {have_refs.nunique()}")
     log.info(f"done in {time.time() - t0:.1f}s -> {CAND / 'matches.csv'}")
 
 

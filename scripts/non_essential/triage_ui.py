@@ -3,8 +3,10 @@ Local triage page for new candidate sketches (plan step A6,
 docs/superpowers/plans/2026-11-03-extend-archive.md).
 
 One item per cluster of copies of the same recording, from data/candidates/matches.csv:
-every `new` and `new*` cluster, plus a seeded sample of 30 `have` verdicts to spot-check
-the engine. The chosen copy (A5) plays in a YouTube embed, which also proves it embeds;
+every `new` and `new*` cluster with at least one copy still playable, plus a seeded sample
+of 30 `have` verdicts to spot-check the engine. Fan uploads die (92 of 418 clusters lost
+every copy between 3 Nov and 24 Dec 2026), so refresh first: fetch_candidate_status.py,
+then match_candidates.py. The chosen copy (A5) plays in a YouTube embed, which also proves it embeds;
 the alternates are listed and can be picked instead.
 
 Each save APPENDS a row to data/candidates/decisions.csv (the latest row per cluster
@@ -49,6 +51,16 @@ def latest_decisions() -> dict[str, dict]:
     return {r["cluster_id"]: r for r in csv.DictReader(open(DECISIONS, encoding="utf-8"))}
 
 
+def decision_for(members: list[dict], done: dict[str, dict]) -> dict | None:
+    """The newest saved decision for this cluster, under whatever id it had then.
+
+    A cluster's id is the smallest video id in it, so re-running the matcher can rename a
+    cluster (a new copy joins, two clusters merge). The old id is still one of its members,
+    so looking up every member keeps the owner's answer instead of asking again."""
+    found = [done[m["video_id"]] for m in members if m["video_id"] in done]
+    return max(found, key=lambda d: d["decided_at"]) if found else None
+
+
 _CACHE: dict = {"mtime": None, "items": []}
 
 
@@ -60,14 +72,18 @@ def _build_items() -> list[dict]:
     for r in rows:
         by.setdefault(r["cluster_id"], []).append(r)
     items = []
+    # nothing to watch, nothing to add: counted in the log, still in matches.csv
+    dead = {cid for cid, ms in by.items() if all(m["status"] == "gone" for m in ms)}
     for cid, members in by.items():
+        if cid in dead:
+            continue
         verdicts = {m["verdict"] for m in members}
         if verdicts & {"new", "new*"}:
             items.append((cid, "new*" if "new*" in verdicts else "new", members))
     # Spot-checks come only from clusters not already queued (a new* cluster also has a
     # `have` member; sampling it again would queue it twice with conflicting defaults).
     queued = {cid for cid, _, _ in items}
-    have_ids = sorted({r["cluster_id"] for r in rows if r["verdict"] == "have"} - queued)
+    have_ids = sorted({r["cluster_id"] for r in rows if r["verdict"] == "have"} - queued - dead)
     rng = random.Random(509)
     for cid in rng.sample(have_ids, min(SPOTCHECK_N, len(have_ids))):
         items.append((cid, "spotcheck_have", by[cid]))
@@ -76,6 +92,8 @@ def _build_items() -> list[dict]:
         members = sorted(members, key=lambda m: (m["role"] != "canonical", m["video_id"]))
         out.append({"cluster_id": cid, "kind": kind, "members": members, "size": len(members),
                     "official": any(m["source"] == "kargintv" for m in members)})
+    n_dead = sum(1 for cid in dead if {m["verdict"] for m in by[cid]} & {"new", "new*"})
+    log.info(f"left out {n_dead} new clusters: every copy is gone from YouTube")
     # Official uploads first, then the most-copied (popular) sketches, then the rest.
     out.sort(key=lambda x: (x["kind"] == "spotcheck_have", not x["official"], -x["size"], x["cluster_id"]))
     return out
@@ -88,7 +106,11 @@ def queue() -> list[dict]:
     if _CACHE["mtime"] != mtime:
         _CACHE["items"], _CACHE["mtime"] = _build_items(), mtime
     done = latest_decisions()
-    return [{**x, "decided": x["cluster_id"] in done, "decision": done.get(x["cluster_id"])} for x in _CACHE["items"]]
+    out = []
+    for x in _CACHE["items"]:
+        d = decision_for(x["members"], done)
+        out.append({**x, "decided": d is not None, "decision": d})
+    return out
 
 
 @app.route("/")
@@ -165,6 +187,11 @@ def main() -> int:
     if not (CAND / "matches.csv").exists():
         raise FileNotFoundError("data/candidates/matches.csv missing: run match_candidates.py first")
     q = queue()
+    shown = {m["video_id"] for x in q for m in x["members"]}
+    lost = sorted(set(latest_decisions()) - shown)
+    if lost:
+        log.warning(f"{len(lost)} saved decisions belong to clusters no longer in the queue "
+                    f"(kept in {DECISIONS.name}): {lost[:5]}")
     log.info(f"{len(q)} clusters to triage ({sum(x['decided'] for x in q)} already decided); "
              f"open http://127.0.0.1:{args.port}  (decisions -> {DECISIONS})")
     app.run(host="127.0.0.1", port=args.port, debug=False)
