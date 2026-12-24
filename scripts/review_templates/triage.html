@@ -115,8 +115,8 @@ function fresh(item) {
   // a copy saved earlier can have left the cluster since
   const known = d && item.members.some((x) => x.video_id === d.canonical_video_id);
   return { canon: known ? d.canonical_video_id : defaultCopy(item), scope: d ? d.scope : guessScope(item),
-           shape: d ? d.shape : "one_sketch",
-           have: d ? d.already_in_archive === "yes" : item.kind === "spotcheck_have",
+           shape: d ? d.shape : (item.hint && item.hint.shape) || "one_sketch",
+           have: d ? d.already_in_archive === "yes" : item.kind === "spotcheck_have" || !!(item.hint && item.hint.have === "yes"),
            title: d ? d.title_needs_curation === "yes" : false,
            bad: d && d.bad_copies ? d.bad_copies.split(";") : [], archnote: d ? d.archive_id_note : "", notes: d ? d.notes : "" };
 }
@@ -152,7 +152,7 @@ function paint() {
              : item.kind === "longer" ? `<p class="warn">The archive has this sketch (${esc(m.archive_id)} "${esc(m.archive_title)}"), but this upload runs ${esc(Math.round(m.extra_sec))} s longer; the archive's part starts at ${esc(Math.max(0, Math.round(-m.offset_sec)))} s. Is the rest a sketch of its own? Then "Several sketches". The complete version of the same one? "One sketch". Only titles or chatter? "Already in the archive".</p>`
              : item.kind === "spotcheck_have" ? `<p class="warn">Spot-check: the engine says this is archive sketch ${esc(m.archive_id)} "${esc(m.archive_title)}" (density ${esc(m.density)}). Confirm with "already in the archive", or clear it if wrong.</p>` : "";
   $("#head").innerHTML = `<p><b>${esc(m.title)}</b><br>${esc(m.channel_title)} &middot; ${esc(m.duration_sec)} s &middot; series guess: ${esc(m.series)} &middot; cluster of ${item.size} &middot; <a href="https://youtu.be/${m.video_id}" target="_blank" rel="noreferrer">YouTube</a></p>` +
-    (item.hint ? `<p class="hint"><b>Guess, not checked:</b> ${esc(SCOPE_NAMES[item.hint.scope])} &middot; ${esc(item.hint.why)}</p>` : "") + hint;
+    (item.hint ? `<p class="hint"><b>Guess, not checked:</b> ${esc(item.kind === "longer" ? (item.hint.have === "yes" ? "nothing new" : "several sketches") : SCOPE_NAMES[item.hint.scope])} &middot; ${esc(item.hint.why)}</p>` : "") + hint;
   play(m);
   $("#copies").innerHTML = item.members.map((x) =>
     `<tr data-v="${x.video_id}" class="${x.video_id === st.canon ? "canon" : ""} ${st.bad.includes(x.video_id) ? "bad" : ""}">` +

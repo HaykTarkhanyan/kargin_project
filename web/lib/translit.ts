@@ -34,23 +34,29 @@ const CYRILLIC: Scheme = {
   },
 };
 
+/** The scheme as a table by character code: every text of the archive goes through this
+ *  twice before the first search, and a lookup by string cost four times as much. */
+function table({ digraphs, single }: Scheme) {
+  const one: (string | undefined)[] = [];
+  for (const [ch, tr] of Object.entries(single)) one[ch.charCodeAt(0)] = tr;
+  const pairs = new Map<number, Array<[second: number, tr: string]>>();
+  for (const [arm, tr] of digraphs) {
+    if (arm.length === 1) one[arm.charCodeAt(0)] = tr;               // և is one character
+    else pairs.set(arm.charCodeAt(0), [...(pairs.get(arm.charCodeAt(0)) ?? []), [arm.charCodeAt(1), tr]]);
+  }
+  return { one, pairs };
+}
+const TABLES = new Map<Scheme, ReturnType<typeof table>>([[LATIN, table(LATIN)], [CYRILLIC, table(CYRILLIC)]]);
+
 function transliterate(s: string, scheme: Scheme): string {
   const input = s.normalize("NFC").toLowerCase();
+  const { one, pairs } = TABLES.get(scheme)!;
   let out = "";
-  for (let i = 0; i < input.length; ) {
-    let matched = false;
-    for (const [arm, tr] of scheme.digraphs) {
-      if (input.startsWith(arm, i)) {
-        out += tr;
-        i += arm.length;
-        matched = true;
-        break;
-      }
-    }
-    if (matched) continue;
-    const ch = input[i];
-    out += Object.prototype.hasOwnProperty.call(scheme.single, ch) ? scheme.single[ch] : ch;
-    i++;
+  for (let i = 0; i < input.length; i++) {
+    const code = input.charCodeAt(i);
+    const pair = pairs.get(code)?.find(([second]) => second === input.charCodeAt(i + 1));
+    if (pair) { out += pair[1]; i++; }
+    else out += one[code] ?? input[i];
   }
   return out;
 }

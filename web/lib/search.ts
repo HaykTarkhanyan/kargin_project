@@ -84,25 +84,34 @@ function passesFilters(s: Sketch, f: Filters): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Per-sketch normalized index, computed ONCE (memoized by sketch object).
-//   combined = normalized Armenian + romanized + cyrillized text (one .includes target)
-//   fields   = [normalizedFieldValue, weight] for weighting matches
-// This keeps each keystroke to cheap `.includes` on cached strings — no per-key NFC.
+// The index. Queries come in Armenian, Latin ("gna frfra") or Cyrillic, and each is
+// matched against the text in its own script. Armenian is prepared first; the two
+// transliterations only when a query needs them, or in the background before that.
+// Preparing all three before the first search took 2-5 s on a slow laptop (2026-12-24).
 // ---------------------------------------------------------------------------
-interface SketchIndex { combined: string; fields: Array<[string, number]> }
+type Script = "raw" | "latin" | "cyrillic";
+const IN_SCRIPT: Record<Script, (s: string) => string> = { raw: (s) => s, latin: romanize, cyrillic: cyrillize };
+const scriptOf = (word: string): Script =>
+  /\p{Script=Latin}/u.test(word) ? "latin" : /\p{Script=Cyrillic}/u.test(word) ? "cyrillic" : "raw";
+/** The scripts to search for these words. A mixed query also needs the text as written. */
+function scriptsOf(words: string[]): Script[] {
+  const found = new Set(words.map(scriptOf));
+  if (found.size !== 1) found.add("raw");
+  return [...found];
+}
+
+/** Between two fields, so that no phrase matches across them. A query has no line breaks,
+ *  and it is longer than PHRASE_GAP. */
+const FIELD_BREAK = "\n".repeat(PHRASE_GAP + 1);
+
+interface SketchIndex { text: { raw: string; latin?: string; cyrillic?: string }; fields: Array<[string, number]> }
 const _indexCache = new WeakMap<Sketch, SketchIndex>();
 
 function getIndex(s: Sketch): SketchIndex {
   let idx = _indexCache.get(s);
   if (idx) return idx;
   const fields: Array<[string, number]> = [];
-  const parts: string[] = [];
-  const add = (v: string, w: number) => {
-    fields.push([normalize(v), w]);
-    parts.push(v);
-    const rom = romanize(v); if (rom !== v) parts.push(rom);          // Latin queries
-    const cyr = cyrillize(v); if (cyr !== v && cyr !== rom) parts.push(cyr); // Cyrillic queries
-  };
+  const add = (v: string, w: number) => { fields.push([normalize(v), w]); };
   for (const [field, w] of FIELDS) {
     const v = s[field];
     if (typeof v === "string" && v) add(v, w);
@@ -123,68 +132,102 @@ function getIndex(s: Sketch): SketchIndex {
       VISUAL_WEIGHT,
     );
   }
-  idx = { combined: normalize(parts.join(" ")), fields };
+  idx = { text: { raw: fields.map(([v]) => v).join(FIELD_BREAK) }, fields };
   _indexCache.set(s, idx);
   return idx;
 }
 
+/** Everything searchable about a sketch, in one script. A lone "ը" becomes nothing in the
+ *  others and would leave a double space behind. */
+function textIn(s: Sketch, script: Script): string {
+  const { text } = getIndex(s);
+  return text[script] ??= IN_SCRIPT[script](text.raw).replace(/ {2,}/g, " ");
+}
+
+/** ...in several at once, for a query that mixes them. */
+const textFor = (s: Sketch, scripts: Script[]): string =>
+  scripts.length === 1 ? textIn(s, scripts[0]) : scripts.map((x) => textIn(s, x)).join(FIELD_BREAK);
+
 // ---------------------------------------------------------------------------
-// Word index — every unique word mapped back to the sketches containing it,
-// plus the vocabulary bucketed by word length so a misspelling only has to be
-// compared against words that could plausibly be it. Built once per dataset: in the
-// browser ahead of the first search (prepareSearch), elsewhere when a query needs it.
+// Word index: every word as written, mapped to the sketches containing it, plus per script
+// the vocabulary bucketed by word length, so a misspelling only has to be compared against
+// words that could plausibly be it.
 // ---------------------------------------------------------------------------
 let _indexedData: Sketch[] | null = null;
 let _indexedCount = 0;
-let _wordToIds: Map<string, Set<string>> = new Map();
-let _wordsByLength: Map<number, string[]> = new Map();
-let _byId: Map<string, Sketch> = new Map();
+let _sketchesWith: Map<string, Sketch[]> = new Map();
+let _vocabulary: Partial<Record<Script, Map<number, Array<[form: string, word: string]>>>> = {};
 
 function buildWordIndex(data: Sketch[], until = data.length): void {
   if (_indexedData !== data) {
     _indexedData = data;
     _indexedCount = 0;
-    _wordToIds = new Map();
-    _wordsByLength = new Map();
-    _byId = new Map();
+    _sketchesWith = new Map();
+    _vocabulary = {};
   }
   for (; _indexedCount < until; _indexedCount++) {
     const s = data[_indexedCount];
-    _byId.set(s.id, s);
     // Split on punctuation, not spaces: a plain space split leaves "երկու," and
     // "երկու" as different entries, which the word lookups could not reconcile.
-    for (const word of toWords(getIndex(s).combined)) {
-      if (word.length < 2) continue;
-      let set = _wordToIds.get(word);
-      if (!set) {
-        set = new Set();
-        _wordToIds.set(word, set);
-        const bucket = _wordsByLength.get(word.length);
-        if (bucket) bucket.push(word);
-        else _wordsByLength.set(word.length, [word]);
-      }
-      set.add(s.id);
+    for (const word of new Set(toWords(getIndex(s).text.raw))) {
+      const have = _sketchesWith.get(word);
+      if (have) have.push(s);
+      else _sketchesWith.set(word, [s]);
     }
   }
 }
 
-/** True once a search over `data` has nothing left to build. */
-export const searchReady = (data: Sketch[]): boolean => _indexedData === data && _indexedCount === data.length;
+function vocabulary(data: Sketch[], script: Script): Map<number, Array<[form: string, word: string]>> {
+  buildWordIndex(data);
+  let buckets = _vocabulary[script];
+  if (buckets) return buckets;
+  buckets = new Map();
+  for (const word of _sketchesWith.keys()) {
+    const form = IN_SCRIPT[script](word);
+    if (form.length < 2) continue;
+    const bucket = buckets.get(form.length);
+    if (bucket) bucket.push([form, word]);
+    else buckets.set(form.length, [[form, word]]);
+  }
+  return (_vocabulary[script] = buckets);
+}
+
+let _scriptsReady: { data: Sketch[] | null; scripts: Set<Script> } = { data: null, scripts: new Set() };
+
+/** True once searching `data` for `query` has nothing left to prepare. */
+export function searchReady(data: Sketch[], query = ""): boolean {
+  return _scriptsReady.data === data
+    && scriptsOf(toWords(normalize(query))).every((x) => _scriptsReady.scripts.has(x));
+}
 
 /**
- * Build both indexes ahead of the first search, ~10 ms at a time so typing stays smooth.
- * In one go it takes over a second on a slow machine, and the page is frozen meanwhile.
+ * Prepare the index ahead of the first search, in steps short enough that typing stays
+ * smooth: Armenian, then Latin, then Cyrillic, with a call to `onReady` after each.
  * Returns a function that stops it; a later call carries on from there.
  */
-export function prepareSearch(data: Sketch[], onReady: () => void): () => void {
+export function prepareSearch(data: Sketch[], onReady: () => void, stepMs = 12): () => void {
+  if (_scriptsReady.data !== data) _scriptsReady = { data, scripts: new Set() };
+  const todo = (["raw", "latin", "cyrillic"] as const).filter((x) => !_scriptsReady.scripts.has(x));
+  let i = 0;
   let timer: ReturnType<typeof setTimeout>;
   const next = () => {
-    const stop = performance.now() + 10;
-    while (!searchReady(data) && performance.now() < stop) {
-      buildWordIndex(data, (_indexedData === data ? _indexedCount : 0) + 1);
+    const script = todo[0];
+    if (!script) return;
+    const stop = performance.now() + stepMs;
+    while (i < data.length) {
+      if (script === "raw") buildWordIndex(data, Math.max(_indexedData === data ? _indexedCount : 0, i + 1));
+      else textIn(data[i], script);
+      i++;
+      if (performance.now() >= stop) break;              // checked after the work: every step gets somewhere
     }
-    if (searchReady(data)) onReady();
-    else timer = setTimeout(next, 0);
+    if (i === data.length) {
+      vocabulary(data, script);
+      _scriptsReady.scripts.add(script);
+      todo.shift();
+      i = 0;
+      onReady();
+    }
+    timer = setTimeout(next, 0);
   };
   timer = setTimeout(next, 0);
   return () => clearTimeout(timer);
@@ -274,16 +317,15 @@ function rarestWordIndex(words: string[], hit: Array<Map<Sketch, number>>, total
  * within one edit, and its score could not tell them apart.
  */
 function nearSpellings(word: string, data: Sketch[]): Map<Sketch, number> {
-  buildWordIndex(data);
+  const words = vocabulary(data, scriptOf(word));
   const tolerance = fuzzyTolerance(word);
   const out = new Map<Sketch, number>();
   for (let len = word.length - tolerance; len <= word.length + tolerance; len++) {
-    for (const candidate of _wordsByLength.get(len) ?? []) {
-      const away = editDistance(word, candidate, tolerance);
+    for (const [form, asWritten] of words.get(len) ?? []) {
+      const away = editDistance(word, form, tolerance);
       if (away > tolerance || away === 0) continue;
-      for (const id of _wordToIds.get(candidate) ?? []) {
-        const s = _byId.get(id);
-        if (s && away < (out.get(s) ?? Infinity)) out.set(s, away);
+      for (const s of _sketchesWith.get(asWritten) ?? []) {
+        if (away < (out.get(s) ?? Infinity)) out.set(s, away);
       }
     }
   }
@@ -292,6 +334,8 @@ function nearSpellings(word: string, data: Sketch[]): Map<Sketch, number> {
 
 export function searchSketches(query: string, data: Sketch[], filters: Filters, sort: SortKey = "views"): Sketch[] {
   const q = normalize(query);
+  const qWords = [...new Set(toWords(q))];               // a repeated word is no extra evidence
+  const scripts = scriptsOf(qWords);
 
   // --- Step 1: exact (substring) match over cached normalized text ---
   const exactIds = new Set<string>();
@@ -300,7 +344,7 @@ export function searchSketches(query: string, data: Sketch[], filters: Filters, 
     if (!passesFilters(s, filters)) continue;
     if (!q) { scored.push({ s, score: 0 }); continue; }
     const idx = getIndex(s);
-    if (!idx.combined.includes(q)) continue;            // cheap: cached normalized string
+    if (!textFor(s, scripts).includes(q)) continue;     // cheap: cached normalized string
     let score = 0;
     for (const [val, w] of idx.fields) if (val.includes(q)) score += w;
     if (score === 0) score = 1;                          // matched only via romanized/cyrillic form
@@ -312,7 +356,6 @@ export function searchSketches(query: string, data: Sketch[], filters: Filters, 
   // Someone recalling a line types it as they remember it; the archive stores it
   // with different commas and filler, so the exact pass above finds nothing.
   // Match on the words instead, and rank by how many hit and how close together.
-  const qWords = [...new Set(toWords(q))];               // a repeated word is no extra evidence
   const seen = new Set(exactIds);
   const widen = qWords.length >= 2 && scored.length < SPARSE_RESULTS;
 
@@ -329,7 +372,7 @@ export function searchSketches(query: string, data: Sketch[], filters: Filters, 
   if (widen) {
     for (const s of data) {
       if (!passesFilters(s, filters)) continue;
-      const hay = getIndex(s).combined;
+      const hay = textFor(s, scripts);
       qWords.forEach((w, i) => { if (hay.includes(w)) hit[i].set(s, 1); });
     }
     qWords.forEach((_, i) => { trueCount[i] = hit[i].size; });
@@ -390,7 +433,7 @@ export function searchSketches(query: string, data: Sketch[], filters: Filters, 
         const nearby =
           rank < PROXIMITY_LIMIT &&
           share > 0.999 &&
-          orderedWithin(getIndex(s).combined, qWords, PHRASE_GAP);
+          orderedWithin(textFor(s, scripts), qWords, PHRASE_GAP);
         // 0.5..0.95 — always under the exact pass's floor of 1, so a literal
         // match never loses to a scattered one.
         scored.push({ s, score: 0.5 + share * 0.25 + (nearby ? 0.2 : 0) });

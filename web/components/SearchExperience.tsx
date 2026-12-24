@@ -137,7 +137,7 @@ export default function SearchExperience({ children, facets, total, withDialogue
   }, []);
 
   // a list without words needs no index
-  const searchable = !!sketches && (!debouncedQuery.trim() || searchReady(sketches));
+  const searchable = !!sketches && (!debouncedQuery.trim() || searchReady(sketches, debouncedQuery));
   const found = useMemo(
     () => (searchable ? searchSketches(debouncedQuery, sketches!, filters, sort) : null),
     [searchable, sketches, debouncedQuery, filters, sort],

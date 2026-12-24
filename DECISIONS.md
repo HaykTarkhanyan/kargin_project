@@ -16,7 +16,8 @@ Re-cut copies count as one recording (`same_recording`). An upload that holds an
 plus 40 s or more goes to the triage as `longer`, and is saved. A whole copy is preferred to an
 excerpt, which adds one step to the owner's Q8 order (after "official first", before HD).
 `data/candidates/hints.csv` holds guesses made from frames and titles; the page preselects
-them and the owner still confirms each one.
+them and the owner still confirms each one. For 13 of the 23 longer copies the guess is that
+only the duo's opening or closing chat is extra; in 6 there is another scene.
 
 **Why.** The queue went from 305 to 278 clusters: 9 were archive sketches, the rest joined
 another cluster. 23 archive sketches turned out to have a longer copy, none of it saved. 33
@@ -99,7 +100,8 @@ be reviewing ... do good work"), so any of it may be reopened.
    visitor's action writes the address, and before a link is followed, never after: a write
    during a navigation makes the Next router drop it.
 6. **The search index is built in ~10 ms steps** before the first search runs, so the page
-   never freezes. The archive's address carries a hash of its content (`next.config.ts`), so
+   never freezes: Armenian first (0.3 s on this laptop), Latin and Cyrillic after it (0.75 s
+   for all, 2.0 s when all three were built together). The archive's address carries a hash of its content (`next.config.ts`), so
    a page can't pair up with an older cached archive.
 
 **Why.**

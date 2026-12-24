@@ -18,8 +18,8 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 ## Waiting on the owner
 
 1. **Triage (D1):** `uv run --group review python scripts/non_essential/triage_ui.py`, then
-   http://127.0.0.1:5056. First the 23 longer copies of sketches we have, then 278 new ones, 32 of
-   them with a guess to confirm. Videos play from this laptop. If weeks have passed, first run `fetch_candidate_status.py` and
+   http://127.0.0.1:5056. First the 23 longer copies of sketches we have (19 with a guess), then 278
+   new ones (32 with a guess), then 30 spot checks of the engine, which can be skipped. Videos play from this laptop. If weeks have passed, first run `fetch_candidate_status.py` and
    `match_candidates.py`: fan uploads disappear.
 2. **D6, yes or no:** Gemini transcripts with times for the ~460 sketches without them, about $3.50.
    Checked on one sketch with known captions: nearly the same words, times off by about 1 s.

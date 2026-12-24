@@ -9,7 +9,7 @@ every copy between 3 Nov and 24 Dec 2026), so refresh first: fetch_candidate_sta
 then match_candidates.py. The chosen copy (A5) plays from data/candidates/video/ when it was
 saved (backup_candidates.py), else in a YouTube embed; the alternates are listed and can be
 picked instead. build_strips.py adds a strip of frames per video, and data/candidates/hints.csv
-(video_id, scope, why) a guess that preselects the scope: Enter confirms it.
+(video_id, scope, why, shape, have) a guess that preselects the buttons: Enter confirms it.
 
 Each save APPENDS a row to data/candidates/decisions.csv (the latest row per cluster
 wins), so closing the tab never loses work. Binds to 127.0.0.1 only.
@@ -69,7 +69,7 @@ _CACHE: dict = {"mtime": None, "items": []}
 
 
 def load_hints() -> dict[str, dict]:
-    """{video_id: {scope, why}}: guesses made beforehand, shown as guesses."""
+    """{video_id: {scope, why, shape?, have?}}: guesses made beforehand, shown as guesses."""
     path = CAND / "hints.csv"
     if not path.exists():
         return {}
@@ -77,6 +77,9 @@ def load_hints() -> dict[str, dict]:
     wrong = {v: h["scope"] for v, h in hints.items() if h["scope"] not in SCOPES}
     if wrong:
         raise ValueError(f"hints.csv: scope must be one of {sorted(SCOPES)}: {dict(list(wrong.items())[:5])}")
+    wrong = {v: h["shape"] for v, h in hints.items() if (h.get("shape") or "one_sketch") not in SHAPES}
+    if wrong:
+        raise ValueError(f"hints.csv: shape must be one of {sorted(SHAPES)}: {dict(list(wrong.items())[:5])}")
     return hints
 
 
@@ -120,7 +123,7 @@ def _build_items() -> list[dict]:
     log.info(f"left out {n_dead} new clusters: every copy is gone from YouTube")
     # Official uploads first, then the most-copied (popular) sketches, then the rest, and
     # the ones with a guess together at the end: mostly one Enter each.
-    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", x["hint"] is not None, x["kind"] != "longer", (x["hint"] or {}).get("why", ""),
+    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", x["kind"] != "longer", x["hint"] is not None, (x["hint"] or {}).get("why", ""),
                             not x["official"], -x["size"], x["cluster_id"]))
     return out
 
