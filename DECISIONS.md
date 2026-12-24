@@ -6,6 +6,30 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #24 - Candidates are saved locally before triage, and dead ones leave the queue
+
+**Date:** 2026-12-24 · **Status:** active
+
+**Decision.** `backup_candidates.py` keeps a 360p copy of one upload per `new` cluster in
+`data/candidates/video/` (gitignored) before the owner has judged it (owner, Q28).
+`triage_ui.py` leaves out clusters whose every copy is gone from YouTube, and counts them in
+its log. A `new` cluster that matches the archive only after slowing it to tempo 0.90 or
+0.95 becomes `have`, with the tempo recorded (`speed_pass.py`, owner Q29, reversing Q26).
+
+**Why.** 258 of 1,936 videos died in 51 days, the whole Kargin Club channel (223) among
+them, and 92 of 418 `new` clusters lost their last copy
+(`_learnings/2026-12-24-1340_fan-uploads-vanish-by-the-channel.md`). For the speed pass: 6 of
+the 9 Kargin Tube uploads that name an archive sketch number had been filed as `new`.
+
+**Alternatives rejected.** Downloading after triage only: smaller, but it loses whatever
+dies in between. The full 28-speed grid: 10 of its 12 hits in November sat at 0.90, so it
+costs 14 times as much for the last one or two.
+
+**What would change this.** Free disk under 5 GB (the script stops there). A numbered fan
+upload found as `new` at some other speed (then add that tempo).
+
+---
+
 ## #23 - The "No Comment" stage show is out of scope
 
 **Date:** 2026-11-04 · **Status:** active
@@ -127,8 +151,21 @@ evidence like any other channel. The next gate run should drop the Kaset excepti
 ## #21 — audfprint2 finds audio anywhere; matched hashes per query second decide
 
 **Date:** 2026-11-03 · **Status:** active, **revisited 2026-11-03** (the threshold now scores
-per archive sketch, and the speed claim was withdrawn) and **2026-11-04** (hit caps; the
-speed sweep found speed-shifted fan copies, 12 of 100)
+per archive sketch, and the speed claim was withdrawn), **2026-11-04** (hit caps; the
+speed sweep found speed-shifted fan copies, 12 of 100) and **2026-12-24** (checked against
+titles and dialogue; duplicates no longer add up)
+
+**Checked independently, 2026-12-24.** Two tests that don't use audio:
+- **Numbered titles:** 25 matched uploads name a sketch number. 21 matched exactly that
+  sketch; the other 4 carry a fan's or KarginTV's own wrong number (score 7.5-12.4/s).
+- **Dialogue:** a word of the upload's Armenian title occurs in the matched sketch's own
+  dialogue for 342 of 444 matches (77%), against 5% for a random sketch. The 36 weakest
+  matches, built from many small stretches, still reach 58% against 3%, so the lenient
+  per-sketch sum stays: a stricter rule tried that day would have dropped them.
+
+One fix: two uploads of one sketch are now scored separately and the better one counts.
+Summing them counted the same audio twice (45 rows) and mixed two timelines. One verdict
+moved (`kJP-4EiRnlQ`, a "best moments" cut: `have` → `new`).
 
 **Revisited the same evening, after an independent methodology review.** Two claims
 below did not hold on real fan data.

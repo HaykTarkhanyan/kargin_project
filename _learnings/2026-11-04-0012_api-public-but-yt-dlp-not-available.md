@@ -9,6 +9,10 @@ yt-dlp 2026.10.26 and deno installed.
 **What the API says.** `videos.list` (data/candidates/status.csv, same day): privacy public,
 embeddable, not age-restricted, playable in AM and DE (2jr-BeWAfXc is blocked only in RU).
 
+**Cause, found 2026-12-24:** the missing `yt-dlp-ejs` package, see
+`2026-12-24-1340_yt-dlp-needs-its-challenge-solver-package.md`. Both videos resolve now. What
+follows is the original note.
+
 **Cause.** Unknown. Probably not a stale yt-dlp: the same version fetched the other 254
 in-scope pool videos, and the bump to 2026.10.26 had fixed the 403s seen with the older one.
 
