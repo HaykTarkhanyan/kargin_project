@@ -18,11 +18,11 @@ done = [
     "Archive: 12 official KarginTV videos that were missing (rows 703-714: sketches 176, 177, 194, 195 and all eight Kargin Multer), with audio, video, Gemini transcripts, scene records, topics, similarity links, music (16 clips of 712-714 still to do).",
     "Codex reviewed the first version (31 findings, gpt-6.3-astra xhigh); nearly all fixed, see _learnings/2026-12-24-155*.md. Not taken: a web worker for search, and removing four mild insults that quote the sketch.",
     "Speed pass finished: 31 clusters are sped-up copies of archive sketches. Triage queue: 375 clusters, 305 with a living copy.",
+    "backup_candidates.py finished: all 305 clusters of the triage queue that still have a living copy are saved in data/candidates/video/ (this laptop only).",
     "Deployed (CI run 51581986442) and checked on karginhaghordum.am: search, a new sketch's player, the Multer collection, no failed requests.",
 ]
 
 pending = [
-    "backup_candidates.py is running (about 315 clusters, a few hours). Resume: .venv/Scripts/python.exe -u scripts/non_essential/backup_candidates.py",
     "Music for the last 16 clips of 712-714 (Shazam started refusing): uv run --no-project --python 3.11 --with shazamio==0.8.1 --with pandas scripts/recognize_songs.py --concurrency 1 --ids=kvqWC7Ey0Z0,TY0cLmLbOBE,2RB5VkAzeKE, then build_site_data.py",
     "The running Telegram bot is the old version; its code now shows fan names and lists each recording once (scripts/deploy_bot.py).",
     "CLAUDE.md has an uncommitted 'Tasks (kachayt)' section written by another session.",
