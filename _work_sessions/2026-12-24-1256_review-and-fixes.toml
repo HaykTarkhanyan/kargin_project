@@ -1,0 +1,34 @@
+title = "Review of the November archive-extension work: fixes, rescue of new sketches, site changes, to-do list"
+date = "2026-12-24"
+time = "12:56"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["scripts", "scripts/non_essential", "scripts/review_templates", "tests", "web", "data/candidates", "docs", "_learnings", "DECISIONS.md"]
+
+done = [
+    "The .venv had vanished (default Python is now 3.14); restored with uv sync --python 3.11 --group review --group firebase --group match.",
+    "Checked November's verdicts without audio: 21 of 25 numbered titles matched exactly that sketch (other 4 mislabelled); title words found in the matched sketch's dialogue 77% vs 5% at random. A stricter scoring rule was tried and rejected: it would have dropped 36 matches that look right.",
+    "Fixes: yt-dlp[default]==2026.12.12 (JS-challenge solver, cause of the random 403s), bot check with a curly apostrophe (4 scripts), duplicates counted twice, triage queue without dead clusters, decisions that survive a renamed cluster.",
+    "Refreshed status.csv: 258 of 1,936 videos died since 3 Nov, Kargin Club (223) entirely; 92 of 418 new clusters lost every copy. All 702 archive videos are fine.",
+    "New: backup_candidates.py (owner Q28) and speed_pass.py (owner Q29, reverses Q26), DECISIONS #24.",
+    "Site (owner Q30): dialogue on sketch pages, own title/description/thumbnail per sketch, sitemap.xml, robots.txt, changelog entry. Component tests fixed for Node 25+.",
+    "docs/2026-12-24-review-and-todo.md: the review and a prioritised to-do list (D/C/U ids).",
+]
+
+pending = [
+    "backup_candidates.py is running (about 315 clusters, a few hours). Resume: .venv/Scripts/python.exe -u scripts/non_essential/backup_candidates.py",
+    "speed_pass.py waits for 2.5 GB of free RAM, then runs (~1 h) and is followed by match_candidates.py. Then commit data/candidates/matches_speed.jsonl and matches.csv. Resume: .venv/Scripts/python.exe -u scripts/non_essential/speed_pass.py, then match_candidates.py",
+    "CLAUDE.md has an uncommitted 'Tasks (kachayt)' section written by another session.",
+]
+
+next = "Owner's triage (D1), after the speed pass has shortened the queue. Then the owner picks from docs/2026-12-24-review-and-todo.md."
+
+files = ["scripts/audio_index.py", "scripts/non_essential/{match_candidates,triage_ui,screen_audio,gate_unclear,backup_candidates,speed_pass}.py",
+         "web/lib/{meta,segments,changelog}.ts", "web/components/WatchView.tsx", "web/app/{sitemap,robots}.ts", "docs/2026-12-24-review-and-todo.md"]
+commits = ["fix(scripts): review of the archive-extension pipeline", "51c6856 (push 92abccb..51c6856): with feat(web) dialogue/previews/sitemap and docs", "then this log, HANDOFF.md and the to-do list"]
+
+notes = """
+November's 28-speed sweep script lived only in a temp folder and is gone, so its '12 of 100'
+can't be re-run; speed_pass.py replaces it.
+The laptop was out of RAM most of the session (another session was transcribing a meeting):
+vitest and next build need ~2.5 GB free or they time out.
+"""
