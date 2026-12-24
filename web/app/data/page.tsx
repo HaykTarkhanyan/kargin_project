@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import DataTable from "@/components/DataTable";
 import { ALL } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Տվյալները — Կարգին Արխիվ",
-  description: "Արխիվի ամբողջ աղյուսակը՝ զտիչներով, դասավորությամբ և ներբեռնումով։",
-};
+export const metadata = pageMetadata("Տվյալները", "Արխիվի ամբողջ աղյուսակը՝ զտիչներով, դասավորությամբ և ներբեռնումով։", "/data/");
 
 export default function DataPage() {
   const withText = ALL.filter((s) => s.text).length;

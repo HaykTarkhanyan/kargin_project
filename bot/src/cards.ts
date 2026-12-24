@@ -7,8 +7,9 @@ import { InlineKeyboard } from "grammy";
 import { type Filters, searchSketches } from "../../web/lib/search";
 import { formatDuration, formatViews } from "../../web/lib/format";
 import { SITE_ORIGIN } from "../../web/lib/site";
+import { displayName } from "../../web/lib/title";
 import type { Sketch } from "../../web/lib/types";
-import { ACTORS, ALL, LOCATIONS } from "./data";
+import { ACTORS, ALL, byId, LOCATIONS } from "./data";
 
 export const PAGE = 6;
 
@@ -73,7 +74,8 @@ export function escapeHtml(s: string): string {
 /** The sketch card (HTML parse mode). The bare youtu.be URL makes Telegram
  *  render its in-chat video player, so the sketch plays without leaving the app. */
 export function cardText(s: Sketch): string {
-  const lines = [`🎬 <b>${escapeHtml(s.title)}</b>`];
+  const lines = [`🎬 <b>${escapeHtml(displayName(s))}</b>`];
+  if (displayName(s) !== s.title) lines.push(escapeHtml(s.title));
   if (s.textCommon) lines.push("", `★ «${escapeHtml(s.textCommon)}»`);
   lines.push(
     "",
@@ -89,13 +91,17 @@ export function siteUrl(s: Sketch): string {
   return `${SITE_ORIGIN}/sketch/${s.id}/`;
 }
 
+/** What finds this recording in inline mode: the listed upload's title (a second upload is
+ *  not listed, and one of them is titled just like fifty others). */
+export const shareQuery = (s: Sketch): string => (byId(s.dupOf ?? s.id) ?? s).title;
+
 export function cardKeyboard(s: Sketch): InlineKeyboard {
   // switchInline opens Telegram's chat picker and pre-fills "@bot <title>" —
   // the exact title ranks the sketch first (title weight 4), so the tapped
   // sketch is what lands in the chosen chat.
   return new InlineKeyboard()
     .url("🌐 Կայքում", siteUrl(s))
-    .switchInline("📤 Կիսվել", s.title)
+    .switchInline("📤 Կիսվել", shareQuery(s))
     .row()
     .text("🎲 Էլի մեկը", "r");
 }
@@ -113,7 +119,7 @@ function clip(v: string, max: number): string {
 function resultEntry(n: number, s: Sketch): string {
   const hook = s.textCommon ? `★ «${escapeHtml(clip(s.textCommon, 60))}»` : `👥 ${escapeHtml(s.actors.join(", ") || "—")}`;
   return [
-    `<b>${n}.</b> ${escapeHtml(clip(s.title, 70))}`,
+    `<b>${n}.</b> ${escapeHtml(clip(displayName(s), 70))}`,
     `${hook} · ⏱ ${formatDuration(s.durationSec)} · 👁 ${formatViews(s.viewCount)}`,
   ].join("\n");
 }

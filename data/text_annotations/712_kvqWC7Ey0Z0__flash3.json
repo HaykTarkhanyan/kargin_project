@@ -1,0 +1,73 @@
+{
+  "video_id": "kvqWC7Ey0Z0",
+  "seq": 712,
+  "kargin_id": 712,
+  "title": "Kargin Multer-Tarakanner (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "712_Kargin_Multer-Tarakanner_Hayko_Mko_kvqWC7Ey0Z0.hy.json",
+    "visual": true
+  },
+  "input_chars": 2254,
+  "gen_sec": 12.16,
+  "prompt_tokens": 2266,
+  "output_tokens": 636,
+  "thoughts_tokens": 1004,
+  "cost_usd": 0.006053,
+  "annotation": {
+    "title_hy": "Տարականների դեմ պայքարը",
+    "title_en": "Fighting the Cockroaches",
+    "summary_en": "A man tormented by a household of impudent cockroaches tries a bizarre psychological tactic suggested by his neighbor to evict them.",
+    "summary_detailed_en": "The sketch is set in a cartoon-style apartment where a man wearing glasses is being bullied by a gang of anthropomorphic cockroaches. The insects have taken over the home, eating his food, demanding mayonnaise, and even mocking his attempt to use insect spray while he wears a gas mask. One cockroach even messes with a portrait of the man's grandfather. Distraught, the man meets his bald, bearded neighbor in the stairwell and laments that the pests have ruined his life, claiming they even caused his wife to leave him. The neighbor suggests a 'Hitler method': go inside, stand on a stool, and with a dead serious face, sternly order them all to leave, warning that the man must absolutely not laugh. The man follows the instructions perfectly, delivering the eviction notice with dramatic intensity. To his shock, the cockroaches actually pack up and march out. However, standing in his now empty and silent wrecked flat, the man suddenly feels a pang of loneliness. He runs to the window and shouts for them to come back, claiming it was all just a joke.",
+    "keywords_hy": [
+      "տարական",
+      "հարևան",
+      "մայոնեզ",
+      "մուլտ",
+      "մեթոդ",
+      "միջատ",
+      "խոհանոց",
+      "աթոռ"
+    ],
+    "keywords_en": [
+      "cockroaches",
+      "neighbor",
+      "cartoon",
+      "infestation",
+      "mayonnaise",
+      "gas mask",
+      "apartment",
+      "pest control"
+    ],
+    "keywords_translit": [
+      "tarakan",
+      "harevan",
+      "mayonez",
+      "mult",
+      "metod",
+      "mijat",
+      "xohanoc",
+      "ator"
+    ],
+    "catchphrases": [
+      "Արա, մայոնեզը տվեք, արա:",
+      "Բա Հիտլերի մեթոդը փորձե՞լ ես:",
+      "Հերիք եղավ, բոլ եղավ:",
+      "Արա տղերք, էսի կատակ էր անում, հետ եկեք:"
+    ],
+    "topics": [
+      "neighbors",
+      "family",
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "situational"
+    ]
+  }
+}

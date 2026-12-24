@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/meta";
 import Soundboard from "@/components/Soundboard";
 import { STATS } from "@/lib/stats-data";
 import { buildPhraseTiles } from "@/lib/soundboard";
 
-export const metadata = {
-  title: "Ֆրազների պատ — Կարգին Արխիվ",
-  description: "Կարգինի ստորագիր արտահայտությունները՝ մեկ տեղում։",
-};
+export const metadata = pageMetadata("Ֆրազների պատ", "Կարգինի ստորագիր արտահայտությունները՝ մեկ տեղում։", "/soundboard/");
 
 export default function SoundboardPage() {
   // Computed at build time (server) — the full dataset stays out of the client bundle.

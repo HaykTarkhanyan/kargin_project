@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Sketch } from "@/lib/types";
 import { formatViews, formatDuration } from "@/lib/format";
 import { curatedLines, transcriptLines, type TimedLine } from "@/lib/lines";
-import { displayName, officialTitle } from "@/lib/title";
+import { displayName, nameSource, officialTitle } from "@/lib/title";
+import { topicLabel } from "@/lib/topics";
 import { OTHER_LOCATION } from "@/lib/facets";
 import { related } from "@/lib/related";
 import { ALL } from "@/lib/data";
@@ -20,18 +21,18 @@ import SeekButton from "./SeekButton";
 export default function WatchView({ s }: { s: Sketch }) {
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-1 gap-0 p-4 sm:p-6 md:grid-cols-[1.35fr_1fr]">
-      <div className="md:border-r-2 md:border-ink md:pr-6">
-        <SketchPlayer videoId={s.videoId} title={s.title} />
+      <div className="pb-6 md:border-r-2 md:border-ink md:pb-0 md:pr-6">
+        <SketchPlayer key={s.id} videoId={s.videoId} title={s.title} />
         <h1 className="mt-5 text-2xl font-extrabold leading-tight">{displayName(s)}</h1>
         {officialTitle(s) && (
           <p className="mt-1 text-xs font-semibold text-muted">
-            <span title="Այսպես են այս սքեթչն անվանում երկրպագուներն իրենց տեսանյութերում">երկրպագուների տված անունը</span> · {officialTitle(s)}
+            {nameSource(s) && `${nameSource(s)} · `}{officialTitle(s)}
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-2.5">
           <a className="k-border rounded-lg bg-korange px-4 py-2.5 text-sm font-bold" href={s.url} target="_blank" rel="noreferrer">▶ Դիտել YouTube-ում</a>
           <ShareButton url={`${SITE_ORIGIN}/sketch/${s.id}/`} title={displayName(s)} />
-          <HeartButton sketchId={s.id} source="watch" size="lg" />
+          <HeartButton sketchId={s.dupOf ?? s.id} source="watch" size="lg" />
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-4 border-t-2 border-ink pt-5 text-sm">
           {s.location !== OTHER_LOCATION &&
@@ -59,6 +60,9 @@ export default function WatchView({ s }: { s: Sketch }) {
           {s.location !== OTHER_LOCATION && (
             <Link href={`/?location=${encodeURIComponent(s.location)}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-kblue bg-kblue px-3 text-xs font-bold text-white">📍 {s.location}</Link>
           )}
+          {s.topics?.map((t) => (
+            <Link key={t} href={`/?topic=${t}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-surface px-3 text-xs font-bold hover:bg-ink hover:text-paper">{topicLabel(t)}</Link>
+          ))}
           {collectionsForSketch(s.id).map((c) => (
             <Link key={c.slug} href={`/collections/${c.slug}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-korange px-3 text-xs font-bold hover:bg-ink hover:text-paper">{c.name}</Link>
           ))}

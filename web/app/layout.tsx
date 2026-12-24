@@ -24,12 +24,15 @@ export const metadata: Metadata = {
 
 // Apply the saved theme before paint to avoid a flash.
 const THEME_INIT = `try{if(localStorage.getItem('kargin_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
+// A shared search opens on the home page's ready-made cards, which are not its results: hide
+// them until SearchExperience has read the address (globals.css, .searching).
+const SEARCH_INIT = `if(/[?&](q|actor|location|language|topic|sort)=/.test(location.search))document.documentElement.classList.add('searching')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hy" suppressHydrationWarning className={`${anton.variable} ${inter.variable} ${arm.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: `${THEME_INIT};${SEARCH_INIT}` }} />
         <Header />{children}
       </body>
     </html>

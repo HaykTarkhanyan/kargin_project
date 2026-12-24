@@ -42,3 +42,6 @@ body{ -webkit-tap-highlight-color:transparent; }
   --paper:#0B0B0F; --paper2:#18181f; --card:#17171e; --surface:#1f1f27; --ink:#F2F2F5; --muted:#9a9aa6;
   --red:#FF4655; --blue:#6ea8fe; --orange:#F2A800;
 }
+
+/* set before first paint in layout.tsx, removed by SearchExperience */
+.searching .first-view { visibility: hidden; }

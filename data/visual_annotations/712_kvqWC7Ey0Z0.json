@@ -1,0 +1,34 @@
+{
+  "video_id": "kvqWC7Ey0Z0",
+  "indoor_outdoor": "indoor",
+  "day_night": "day",
+  "people_count": "2",
+  "has_crowd_or_extras": false,
+  "animals": [
+    "cockroaches"
+  ],
+  "vehicles": [],
+  "location_fine": "cartoon flat overrun by cockroaches and its stairwell",
+  "character_types": [
+    "man with glasses",
+    "bald bearded neighbour",
+    "cockroaches"
+  ],
+  "drag": false,
+  "key_props": [
+    "insect spray",
+    "gas mask",
+    "fridge",
+    "stool",
+    "television"
+  ],
+  "physicality": "physical",
+  "scene_structure": {
+    "settings": 2,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: a man comes home to a flat full of cockroaches that eat his food and laugh at his spray. A neighbour on the stairs tells him to be firm, so he orders them out, and they go, but the empty wrecked flat is too quiet and he calls them back.",
+  "best_frame_ts": "00:53",
+  "confidence": "high",
+  "needs_audio": true
+}

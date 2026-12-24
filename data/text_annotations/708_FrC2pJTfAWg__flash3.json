@@ -1,0 +1,75 @@
+{
+  "video_id": "FrC2pJTfAWg",
+  "seq": 708,
+  "kargin_id": 708,
+  "title": "Kargin Multer- Kavboye (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "708_Kargin_Multer-_Kavboye_Hayko_Mko_FrC2pJTfAWg.hy.json",
+    "visual": true
+  },
+  "input_chars": 1651,
+  "gen_sec": 11.96,
+  "prompt_tokens": 1947,
+  "output_tokens": 679,
+  "thoughts_tokens": 952,
+  "cost_usd": 0.005867,
+  "annotation": {
+    "title_hy": "Կովբոյն ու խոսացող ձին",
+    "title_en": "The Cowboy and the Talking Horse",
+    "summary_en": "A cowboy visits his mistress in the Wild West while his talking horse complains about the weather and its worn-out horseshoes.",
+    "summary_detailed_en": "In this animated sketch, a cowboy rides a talking horse through a cartoon Wild West landscape. The horse is reluctant and argumentative, suggesting they visit a woman named Sima in the Charbakh district instead because he has his eye on her mule. The cowboy insists on visiting Matilda and insults the horse, calling it a 'pedal horse.' Upon arriving at Matilda's house, the cowboy obsessively checks his reflection and fixes his hair before entering. The horse remains outside, grumbling about the impending rain and the fact that its horseshoes are worn smooth ('bald'), making it dangerous to ride. Inside the bedroom with a blonde woman, the cowboy hears a noise and worries about her husband. He brags that if the husband appears, he will jump out the window and land perfectly in the horse's saddle for a quick getaway. However, the horse interrupts the romantic moment by appearing at the window to tell the woman to inform the 'Chef' that since it is raining, the horse is going to wait in the cafe across the street.",
+    "keywords_hy": [
+      "կարգին մուլտեր",
+      "կովբոյ",
+      "խոսացող ձի",
+      "Մատիլդա",
+      "անձրև",
+      "թամբ",
+      "նալեր",
+      "արևմուտք",
+      "մուլտֆիլմ"
+    ],
+    "keywords_en": [
+      "Kargin Multer",
+      "cowboy",
+      "talking horse",
+      "Matilda",
+      "Wild West",
+      "cartoon",
+      "rain",
+      "horseshoes",
+      "mistress"
+    ],
+    "keywords_translit": [
+      "kargin multer",
+      "kavboy",
+      "khosacogh dzi",
+      "Matilda",
+      "andzrev",
+      "tamb",
+      "naler",
+      "arevmutq",
+      "multfilm"
+    ],
+    "catchphrases": [
+      "Այ էշ, ուի, պեդալով ձի, արագացրու:",
+      "Շեֆ ջան, մենակ շուտ արա էլի, աչքիս անձրև ա գալու",
+      "Պատուհանից կդառնամ ուղիղ ձիու թամբին:"
+    ],
+    "topics": [
+      "romance",
+      "leisure_outing",
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "situational"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL, UNIQUE } from "../data";
+import { findByName } from "../findName";
 import { curatedLines, transcriptLines } from "../lines";
 import { related } from "../related";
 import { searchSketches } from "../search";
@@ -11,7 +12,9 @@ describe("fan names and second uploads", () => {
     const named = ALL.find((s) => s.fanName)!;
     expect(displayName(named)).toBe(named.fanName);
     expect(officialTitle(named)).toBe(named.title);
-    const plain = ALL.find((s) => !s.fanName)!;
+    const ai = ALL.find((s) => s.aiTitle)!;                          // only where no fan named it
+    expect([ai.fanName, displayName(ai)]).toEqual([undefined, ai.aiTitle]);
+    const plain = ALL.find((s) => !s.fanName && !s.aiTitle)!;
     expect(displayName(plain)).toBe(plain.title);
     expect(officialTitle(plain)).toBeUndefined();
   });
@@ -21,6 +24,18 @@ describe("fan names and second uploads", () => {
       expect(searchSketches(q, ALL, {})[0].fanName).toBe("Գնա ֆրֆրա");
     }
   }, 30_000);                          // the first search indexes the whole archive
+
+  it("finds a hidden upload's own title, through the upload that is listed", () => {
+    const hidden = ALL.find((s) => s.title === "Kargin Haghordum sketch 107 (Hayko Mko)")!;
+    expect(hidden.dupOf).toBeTruthy();
+    expect(searchSketches(hidden.title, ALL, {})[0].id).toBe(hidden.dupOf);
+  }, 30_000);
+
+  it("finds a name typed only in a hidden upload's dialogue", () => {
+    const ids = findByName("Այծեմնիկ", ALL).map((m) => m.sketch.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.every((id) => UNIQUE.some((s) => s.id === id))).toBe(true);
+  });
 
   it("shows each recording once, in results and beside itself", () => {
     const ids = new Set(searchSketches("", ALL, {}).map((s) => s.id));

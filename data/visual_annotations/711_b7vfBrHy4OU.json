@@ -1,0 +1,35 @@
+{
+  "video_id": "b7vfBrHy4OU",
+  "indoor_outdoor": "outdoor",
+  "day_night": "day",
+  "people_count": "5+",
+  "has_crowd_or_extras": true,
+  "animals": [],
+  "vehicles": [
+    "rubber dinghy"
+  ],
+  "location_fine": "cartoon sea and tropical island",
+  "character_types": [
+    "two runaway tourists",
+    "island tribesmen",
+    "tribal cook",
+    "chief"
+  ],
+  "drag": false,
+  "key_props": [
+    "rubber boat",
+    "hotel bathrobes",
+    "spears",
+    "cauldron",
+    "drums"
+  ],
+  "physicality": "physical",
+  "scene_structure": {
+    "settings": 3,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: two men crossing the sea in a rubber dinghy land on an island, are caught by a tribe and put in a cauldron over a fire. As they boil, an old man with a cross on his drum turns out to be Armenian too, and just as hungry.",
+  "best_frame_ts": "01:46",
+  "confidence": "high",
+  "needs_audio": true
+}

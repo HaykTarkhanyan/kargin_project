@@ -1,0 +1,69 @@
+{
+  "video_id": "-zu4LV_Iuvs",
+  "seq": 706,
+  "kargin_id": 706,
+  "title": "Kargin Haghordum sketch 195 (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "706_Kargin_Haghordum_sketch_195_Hayko_Mko_-zu4LV_Iuvs.hy.json",
+    "visual": true
+  },
+  "input_chars": 879,
+  "gen_sec": 12.4,
+  "prompt_tokens": 1414,
+  "output_tokens": 605,
+  "thoughts_tokens": 887,
+  "cost_usd": 0.005183,
+  "annotation": {
+    "title_hy": "Շաշացած աչքեր և երկվորյակներ",
+    "title_en": "Double Vision and the Twins",
+    "summary_en": "A disheveled man in a park believes he is losing his mind or sight when he encounters identical twin sisters dressed in matching outfits.",
+    "summary_detailed_en": "The sketch takes place in an outdoor park setting during the day. A ragged man, wearing a knotted handkerchief on his head as a makeshift hat, staggers down a set of park steps looking extremely disoriented. He squints intensely at his own hands and the world around him, clearly suffering from a perceived visual impairment or intoxication. He comes across a park bench where two young women are sitting. The women are identical twins, wearing identical white dresses and reading the exact same magazine. Terrified that his eyes have 'gone cross-eyed' or failed him completely, the man pleads with them. One of the twins breaks the fourth wall, telling the audience that if they think their eyes are failing, not to worry because they truly are identical. The man, still seeing double, confusedly asks if 'all four' of them are the same, suggesting his double vision is compounding the situation. The twins laugh and walk off, leaving the man to collapse onto the bench in a state of total mental exhaustion and confusion.",
+    "keywords_hy": [
+      "երկվորյակներ",
+      "այգի",
+      "նստարան",
+      "շաշ",
+      "աչքեր",
+      "տեսողություն",
+      "կատակ",
+      "Կարգին հաղորդում"
+    ],
+    "keywords_en": [
+      "twins",
+      "park bench",
+      "double vision",
+      "identical sisters",
+      "ragged man",
+      "handkerchief hat",
+      "hallucination",
+      "Kargin Haghordum"
+    ],
+    "keywords_translit": [
+      "erkvoryakner",
+      "aygi",
+      "nstaran",
+      "shash",
+      "achker",
+      "tesoxutyun",
+      "katak",
+      "Kargin Haghordum"
+    ],
+    "catchphrases": [
+      "Հայեր, եթե դուք մտածում եք, որ ձեր աչքերը շաշացել են",
+      "Ոնց ա, չորսդ էլ?"
+    ],
+    "topics": [
+      "leisure_outing"
+    ],
+    "humor_type": [
+      "misunderstanding",
+      "situational"
+    ]
+  }
+}

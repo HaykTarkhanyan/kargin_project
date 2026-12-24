@@ -1,0 +1,73 @@
+{
+  "video_id": "nDIlino_NSk",
+  "seq": 705,
+  "kargin_id": 705,
+  "title": "Kargin Haghordum sketch 194 (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "705_Kargin_Haghordum_sketch_194_Hayko_Mko_nDIlino_NSk.hy.json",
+    "visual": true
+  },
+  "input_chars": 1706,
+  "gen_sec": 14.12,
+  "prompt_tokens": 1943,
+  "output_tokens": 703,
+  "thoughts_tokens": 900,
+  "cost_usd": 0.005781,
+  "annotation": {
+    "title_hy": "Զույգ եղբայրները զինկոմիսարիատում",
+    "title_en": "Twins at the Draft Office",
+    "summary_en": "Two identical twins try to cheat the military medical exam by having the one with poor eyesight go in twice to get both disqualified.",
+    "summary_detailed_en": "The sketch is set in a military enlistment office where identical twin brothers, Karen and Aren Arakelyan, are being processed for the draft. Karen enters the medical board office first, wearing a blue polo shirt. He is met by a gruff, aggressive army officer who scolds him for saying 'hello' instead of stating his name and mocks the twins for prioritizing a school exam over their military summons. The doctor orders Karen to strip down for an eye examination. When Karen returns to the waiting room, he informs his brother Aren that his eyesight was found to be very poor. To save Aren from being drafted, they hatch a plan: they swap shirts so that Karen can go back in pretending to be Aren, hoping the doctor will record the same poor vision for both. Now wearing the pink polo, Karen re-enters as his brother. Despite the officer's irritation at the repetitive greetings and the doctor's haste to finish their work, the second examination is completed. However, the scheme fails in the final punchline when the officer bluntly tells the second 'brother' that he is being drafted regardless.",
+    "keywords_hy": [
+      "զինկոմիսարիատ",
+      "բանակ",
+      "բժշկական ստուգում",
+      "զույգ եղբայրներ",
+      "վայենկոմատ",
+      "զորակոչիկ",
+      "ակնաբույժ",
+      "Կարգին հաղորդում"
+    ],
+    "keywords_en": [
+      "military draft",
+      "army",
+      "medical exam",
+      "identical twins",
+      "conscription",
+      "doctor",
+      "enlistment office",
+      "eye test"
+    ],
+    "keywords_translit": [
+      "zinkomisariat",
+      "banak",
+      "bjshkakan stugum",
+      "zuyg eghbayrner",
+      "vayenkomat",
+      "zorakochik",
+      "aknabuyj",
+      "Kargin haghordum"
+    ],
+    "catchphrases": [
+      "Արա, ինչ բարև, անուն ազգանունդ ասա։",
+      "Հանվի արա, հեսա աչքերիցդ կսկսեմ։",
+      "բարևն աստծունն ա",
+      "Քել մայկեքով փոխվենք, որ չջոկեն։"
+    ],
+    "topics": [
+      "army",
+      "medical",
+      "bureaucracy"
+    ],
+    "humor_type": [
+      "situational",
+      "misunderstanding"
+    ]
+  }
+}

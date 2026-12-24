@@ -1,0 +1,74 @@
+{
+  "video_id": "7Gb2OgNQmdo",
+  "seq": 709,
+  "kargin_id": 709,
+  "title": "Kargin Multer- Kci Mci (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "709_Kargin_Multer-_Kci_Mci_Hayko_Mko_7Gb2OgNQmdo.hy.json",
+    "visual": true
+  },
+  "input_chars": 1491,
+  "gen_sec": 14.24,
+  "prompt_tokens": 1751,
+  "output_tokens": 672,
+  "thoughts_tokens": 1241,
+  "cost_usd": 0.006615,
+  "annotation": {
+    "title_hy": "Դևը և անտարբեր տղերքը",
+    "title_en": "The Dragon and the Indifferent Guys",
+    "summary_en": "After a TV reporter insults dragons as stupid and non-existent, an enraged dragon destroys world capitals and heads for Yerevan, where two local loafers remain unimpressed.",
+    "summary_detailed_en": "This animated sketch begins in a dark cave where a dragon is watching television. A TV reporter on screen mocks the legends of ancient demons, calling any dragon that would hide in a cave for centuries 'aimless,' 'stupid,' and a 'sheep.' Offended by these insults, the dragon flies out of its cave and begins a global rampage, flattening major world cities and burning them to the ground. A news anchor tracks the monster's destructive path on a map as it approaches Armenia. The scene shifts to a sunny street in Yerevan, where two stereotypical local loafers, played by the series' main actors, sit on the curb wearing sunglasses. While the city descends into chaos and crowds of people run past them in terror to escape the approaching beast, the two men remain perfectly calm and cynical. They lazily discuss their boredom, comparing their life to a vacuum cleaner sucking up nonsense. As the massive dragon looms over them, their only reaction is a mild, dismissive concern that the 'beast' might 'bite or something' (kci mci).",
+    "keywords_hy": [
+      "դև",
+      "վիշապ",
+      "հեռուստացույց",
+      "լրագրող",
+      "Երևան",
+      "փախչել",
+      "փոշեկուլ",
+      "անտարբերություն",
+      "մուլտ"
+    ],
+    "keywords_en": [
+      "dragon",
+      "monster",
+      "TV reporter",
+      "Yerevan",
+      "indifference",
+      "street loafers",
+      "destruction",
+      "animation",
+      "satire"
+    ],
+    "keywords_translit": [
+      "dev",
+      "vishap",
+      "herustacuyc",
+      "lragrogh",
+      "Yerevan",
+      "pakhchel",
+      "poshekul",
+      "antarberutyun",
+      "multer"
+    ],
+    "catchphrases": [
+      "Աննպատակ ու ես կասեի ոչխար դևի հետ",
+      "Ոնց որ փոշեկուլ լինենք, ինչքան ախմախ բան կա քաշում ենք",
+      "Ախպեր էս տավարը կարող ա մեզ կծի մծի"
+    ],
+    "topics": [
+      "media_showbiz",
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "satire"
+    ]
+  }
+}

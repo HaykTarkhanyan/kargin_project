@@ -67,8 +67,8 @@ function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<str
 export function related(target: Sketch, all: Sketch[], limit = 6): Sketch[] {
   const lookup = byId(all);
   const semantic = (target.similar ?? [])
-    .map((n) => lookup.get(n.id))
-    .filter((s): s is Sketch => s !== undefined && !s.dupOf && !same(s, target))
+    .map((n) => lookup.get(lookup.get(n.id)?.dupOf ?? n.id))       // the upload that is listed
+    .filter((s, i, list): s is Sketch => s !== undefined && !same(s, target) && list.indexOf(s) === i)
     .slice(0, limit);
 
   if (semantic.length >= limit) return semantic;

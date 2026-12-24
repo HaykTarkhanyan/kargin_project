@@ -1,0 +1,74 @@
+{
+  "video_id": "b7vfBrHy4OU",
+  "seq": 711,
+  "kargin_id": 711,
+  "title": "Kargin Multer-Shat Sovac Em (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "711_Kargin_Multer-Shat_Sovac_Em_Hayko_Mko_b7vfBrHy4OU.hy.json",
+    "visual": true
+  },
+  "input_chars": 1905,
+  "gen_sec": 10.27,
+  "prompt_tokens": 2091,
+  "output_tokens": 588,
+  "thoughts_tokens": 1685,
+  "cost_usd": 0.007864,
+  "annotation": {
+    "title_hy": "Մարդակերների կղզում",
+    "title_en": "On the Cannibal Island",
+    "summary_en": "Two men escaping to America via a tropical island are captured by a tribe of cannibals, only to discover the cook is also Armenian.",
+    "summary_detailed_en": "In this animated sketch, two men in white hotel bathrobes are traveling across the sea in a small rubber dinghy. They discuss their plan to stay on a nearby island overnight before heading to America, where one man hopes to make money via the internet. Despite warnings from a sea captain about cannibals on the island, the men dismiss the threat as a myth designed to stop illegal migrants. Upon landing, they are immediately surrounded by tribesmen with spears and thrown into a giant cauldron over a fire. In a desperate attempt to bond with their captors, one man mentions Armenian landmarks like Mount Ararat and asks if they know a local Armenian tough guy named 'Bluetooth.' The tension shifts when the tribal cook, wearing a cross and tribal paint, reveals that he is also Armenian. The captives are briefly relieved, thinking they won't be eaten, until the fellow Armenian admits he is 'besamt sovac' (extremely hungry), leaving their survival in doubt.",
+    "keywords_hy": [
+      "կղզի",
+      "մարդակեր",
+      "խալաթ",
+      "Ամերիկա",
+      "կաթսա",
+      "Հայաստան",
+      "նավակ",
+      "սոված",
+      "մուլտեր"
+    ],
+    "keywords_en": [
+      "island",
+      "cannibal",
+      "bathrobe",
+      "America",
+      "cauldron",
+      "Armenia",
+      "boat",
+      "hungry",
+      "cartoon"
+    ],
+    "keywords_translit": [
+      "kghzi",
+      "mardaker",
+      "khalat",
+      "Amerika",
+      "katsa",
+      "Hayastan",
+      "navak",
+      "sovac",
+      "multer"
+    ],
+    "catchphrases": [
+      "ես գիտեի, որ հում ենք մնալու",
+      "Տղերք ջան հայ եմ, բայց բեսամթ սոված եմ"
+    ],
+    "topics": [
+      "transport",
+      "money",
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "situational"
+    ]
+  }
+}

@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { allCollections, sketchesFor } from "@/lib/collections";
 import CollectionTile from "@/components/CollectionTile";
 
-export const metadata: Metadata = {
-  title: "Հավաքածուներ — Կարգին Արխիվ",
-  description: "Ձեռքով հավաքված սքեթչեր՝ ըստ իրավիճակի։",
-};
+export const metadata = pageMetadata("Հավաքածուներ", "Ձեռքով հավաքված սքեթչեր՝ ըստ իրավիճակի։", "/collections/");
 
 // Server component: the whole list is computed at build time.
 const collections = allCollections();

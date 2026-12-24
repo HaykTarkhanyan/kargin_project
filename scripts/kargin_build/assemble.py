@@ -7,6 +7,7 @@ from .transcripts import load_transcripts, novelty
 from .visual import load_visual
 from .neighbors import load_neighbors
 from .fan_names import load_fan_names
+from .annotations import add_annotations, load_annotations
 
 # Seed from the known cast; refined empirically from top non-allowlist tokens (Task 4).
 ACTOR_ALLOWLIST = {
@@ -62,6 +63,9 @@ def row_to_sketch(row, allowlist, typos, songs=None, transcripts=None, visual=No
         "viewCount": int(row["view_count"]) if not pd.isna(row["view_count"]) else None,
         "uploadDate": _fmt_date(row.get("upload_date")),
     }
+    series = _s(row.get("series"))
+    if series and series != "haghordum":       # the default is not worth a field on every row
+        out["series"] = series
     # Omitted when empty rather than shipped as [] on all 702 rows: song
     # recognition covers only part of the archive, and an always-empty field is
     # exactly what the 2026-06-22 payload cleanup removed.
@@ -98,24 +102,62 @@ def row_to_sketch(row, allowlist, typos, songs=None, transcripts=None, visual=No
     return out
 
 
+def _groups(by_id, duplicate_of):
+    """Uploads of one recording, following every link: A-B and B-C are one group of three."""
+    left, groups = set(by_id), []
+    links = {v: set() for v in by_id}
+    for v, others in duplicate_of.items():
+        for d in others:
+            if v in links and d in links:
+                links[v].add(d)
+                links[d].add(v)
+    for v in by_id:
+        if v not in left or not links[v]:
+            continue
+        group, todo = [], [v]
+        while todo:
+            x = todo.pop()
+            if x in left:
+                left.remove(x)
+                group.append(x)
+                todo += links[x]
+        groups.append([by_id[x] for x in by_id if x in set(group)])
+    return groups
+
+
 def mark_duplicates(sketches, duplicate_of):
     """Point every second upload of a recording at the one to show: the most viewed.
 
     duplicate_of: {id: [ids]} from the symmetric `duplicate_of` column. A marked sketch
-    keeps its page and its data; lists, search and the counts show the recording once."""
+    keeps its page and its data; lists, search and the counts show the recording once, so
+    the shown upload takes over what was curated only on the others. Words that differ go
+    into `otherUploads`, which is searched but never displayed: without it "sketch 107",
+    a hidden upload's title, found nothing."""
     by_id = {s["id"]: s for s in sketches}
-    for s in sketches:
-        group = [s["id"], *[d for d in duplicate_of.get(s["id"], []) if d in by_id]]
-        if len(group) < 2:
-            continue
-        best = max(group, key=lambda v: (by_id[v]["viewCount"] or 0, v))
-        if best != s["id"]:
-            s["dupOf"] = best
+    for group in _groups(by_id, duplicate_of):
+        best = max(group, key=lambda s: (s["viewCount"] or 0, s["id"]))
+        rest = [s for s in group if s is not best]
+        for s in rest:
+            s["dupOf"] = best["id"]
+        for field in ("actors", "languages"):
+            best[field] = list(dict.fromkeys(v for s in [best, *rest] for v in s[field]))
+        for field in ("text", "textCommon", "songs", "topics", "visual"):
+            if not best.get(field):
+                have = next((s[field] for s in rest if s.get(field)), None)
+                if have:
+                    best[field] = have
+        if best["location"] == "Այլ":
+            best["location"] = next((s["location"] for s in rest if s["location"] != "Այլ"), "Այլ")
         # one recording, one name: a fan copy was matched to only one of the uploads
         for field in ("fanName", "alsoKnownAs"):
-            have = next((by_id[v][field] for v in group if by_id[v].get(field)), None)
+            have = next((s[field] for s in [best, *rest] if s.get(field)), None)
             if have:
-                s[field] = have
+                for s in group:
+                    s[field] = have
+        words = lambda s: [s["title"], s["textCommon"], s["text"], s["rolesNames"], (s.get("transcript") or {}).get("text", "")]
+        own = set(words(best))
+        other = [w for s in rest for w in words(s) if w and w not in own]
+        best["otherUploads"] = "\n".join(dict.fromkeys(other))
 
 
 _METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date"]
@@ -123,7 +165,7 @@ _METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date"]
 
 def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_TYPOS,
               songs_csv=None, transcripts_dir=None, visual_dir=None, neighbors_json=None,
-              fan_names_csv=None):
+              fan_names_csv=None, annotations_dir=None, title_fixes_csv=None):
     k = pd.read_csv(kargin_csv)
     m = pd.read_csv(metadata_csv)
     missing = [c for c in _METADATA_COLS if c not in m.columns]
@@ -154,6 +196,9 @@ def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_T
     if "duplicate_of" in df.columns:
         mark_duplicates(sketches, {v: [extract_video_id(u) for u in _s(d).split(";") if u.strip()]
                                    for v, d in zip(df["video_id"], df["duplicate_of"])})
+    if annotations_dir:       # after the fan names and duplicates: an AI title is the last resort
+        add_annotations(sketches, load_annotations(annotations_dir, title_fixes_csv,
+                                                   [f"{s['text']} {s['textCommon']}" for s in sketches]))
     # A neighbour id that is not itself a sketch would silently vanish in the UI.
     known = {s["id"] for s in sketches}
     dangling = {n["id"] for s in sketches for n in s.get("similar", [])} - known

@@ -331,6 +331,14 @@ def main() -> None:
                 df.loc[who, col] = val
             n_speed += bool(who.any())
         log.info(f"clusters that match only at another speed: {n_speed}")
+    # A candidate that was added to the archive (rows 703 on) is its own match. The rule below
+    # then takes its copies out of the triage as well.
+    added = df.video_id.isin(k.index) & (df.verdict == "new")
+    df["archive_ref"] = df["archive_ref"].astype(object).where(~added, df.video_id)
+    df["archive_id"] = df["archive_id"].astype(object).where(~added, df.video_id.map(k["id"]))
+    df["archive_title"] = df["archive_title"].astype(object).where(~added, df.title)
+    df.loc[added, "verdict"] = "have"
+    log.info(f"candidates that are archive rows by now: {int(added.sum())}")
     sizes = df.groupby("cluster_id").size()
     df["cluster_size"] = df["cluster_id"].map(sizes)
     have_clusters = set(df.loc[df.verdict == "have", "cluster_id"])

@@ -1,0 +1,34 @@
+{
+  "video_id": "e5D0ilPBsiw",
+  "indoor_outdoor": "indoor",
+  "day_night": "day",
+  "people_count": "5+",
+  "has_crowd_or_extras": false,
+  "animals": [],
+  "vehicles": [],
+  "location_fine": "family living room",
+  "character_types": [
+    "father with camera",
+    "old man with glasses",
+    "mother",
+    "baby",
+    "young woman filming"
+  ],
+  "drag": false,
+  "key_props": [
+    "camcorder",
+    "digital camera",
+    "red baby suit",
+    "table with tools for the first-tooth ceremony",
+    "pacifier"
+  ],
+  "physicality": "physical",
+  "scene_structure": {
+    "settings": 1,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "A family films a baby's first-tooth party: first as shaky black-and-white camcorder footage, then in colour, with relatives crowding round a table of objects for the baby to choose from. The baby is passed from hand to hand while everyone points a camera at it.",
+  "best_frame_ts": "02:12",
+  "confidence": "high",
+  "needs_audio": true
+}

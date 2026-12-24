@@ -1,0 +1,34 @@
+{
+  "video_id": "FrC2pJTfAWg",
+  "indoor_outdoor": "both",
+  "day_night": "mixed",
+  "people_count": "2",
+  "has_crowd_or_extras": false,
+  "animals": [
+    "horse"
+  ],
+  "vehicles": [],
+  "location_fine": "cartoon wild west town and a bedroom",
+  "character_types": [
+    "cowboy",
+    "talking horse",
+    "blonde woman"
+  ],
+  "drag": false,
+  "key_props": [
+    "cowboy hat",
+    "saddle",
+    "iron gate",
+    "road sign to matilda",
+    "bed"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 3,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: a cowboy rides his reluctant talking horse through the desert to a blonde woman's house and leaves it tied outside in a thunderstorm. When someone knocks he jumps from the bed for the window, but it is only the horse at the door with a message.",
+  "best_frame_ts": "00:57",
+  "confidence": "high",
+  "needs_audio": true
+}

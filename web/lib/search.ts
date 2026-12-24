@@ -3,7 +3,7 @@ import { romanize, cyrillize } from "./translit";
 import { normalize } from "./normalize";
 
 export interface Filters {
-  location?: string[]; actors?: string[]; language?: string[]; duration?: "<2" | "2-4" | "4+";
+  location?: string[]; actors?: string[]; language?: string[]; topics?: string[]; duration?: "<2" | "2-4" | "4+";
 }
 export type SortKey = "views" | "newest" | "random";
 
@@ -13,7 +13,7 @@ export { normalize };
 
 // Field weights: catchphrase + title rank highest, then dialogue, then people/place.
 const FIELDS: Array<[keyof Sketch, number]> = [
-  ["textCommon", 5], ["fanName", 5], ["title", 4], ["alsoKnownAs", 4], ["text", 3], ["actorsRaw", 2], ["rolesNames", 1], ["location", 1],
+  ["textCommon", 5], ["fanName", 5], ["title", 4], ["alsoKnownAs", 4], ["aiTitle", 3], ["text", 3], ["actorsRaw", 2], ["otherUploads", 2], ["rolesNames", 1], ["location", 1],
 ];
 
 // Below curated dialogue (3): a transcript is machine output, so a hit in it is
@@ -78,6 +78,7 @@ function passesFilters(s: Sketch, f: Filters): boolean {
   if (f.location?.length && !f.location.includes(s.location)) return false;
   if (f.actors?.length && !f.actors.some((a) => s.actors.includes(a))) return false;
   if (f.language?.length && !f.language.some((l) => s.languages.includes(l))) return false;
+  if (f.topics?.length && !f.topics.some((t) => s.topics?.includes(t))) return false;
   if (f.duration && !durationOk(s.durationSec, f.duration)) return false;
   return true;
 }
@@ -127,40 +128,28 @@ function getIndex(s: Sketch): SketchIndex {
   return idx;
 }
 
-/**
- * Index the archive ahead of the first search, a few sketches at a time so the page stays
- * responsive. Left to the first keystroke, all 702 were transliterated in one go and the
- * box froze under the visitor's fingers. Returns a function that stops it.
- */
-export function warmIndex(data: Sketch[], step = 20): () => void {
-  let i = 0;
-  let timer: ReturnType<typeof setTimeout>;
-  const next = () => {
-    for (const end = Math.min(i + step, data.length); i < end; i++) getIndex(data[i]);
-    if (i < data.length) timer = setTimeout(next, 0);
-  };
-  timer = setTimeout(next, 0);
-  return () => clearTimeout(timer);
-}
-
 // ---------------------------------------------------------------------------
 // Word index — every unique word mapped back to the sketches containing it,
 // plus the vocabulary bucketed by word length so a misspelling only has to be
-// compared against words that could plausibly be it. Built once per dataset,
-// and only when a query actually needs it: most never get past the exact pass.
+// compared against words that could plausibly be it. Built once per dataset: in the
+// browser ahead of the first search (prepareSearch), elsewhere when a query needs it.
 // ---------------------------------------------------------------------------
 let _indexedData: Sketch[] | null = null;
+let _indexedCount = 0;
 let _wordToIds: Map<string, Set<string>> = new Map();
 let _wordsByLength: Map<number, string[]> = new Map();
 let _byId: Map<string, Sketch> = new Map();
 
-function buildWordIndex(data: Sketch[]): void {
-  if (_indexedData === data) return;
-  _indexedData = data;
-  _wordToIds = new Map();
-  _wordsByLength = new Map();
-  _byId = new Map();
-  for (const s of data) {
+function buildWordIndex(data: Sketch[], until = data.length): void {
+  if (_indexedData !== data) {
+    _indexedData = data;
+    _indexedCount = 0;
+    _wordToIds = new Map();
+    _wordsByLength = new Map();
+    _byId = new Map();
+  }
+  for (; _indexedCount < until; _indexedCount++) {
+    const s = data[_indexedCount];
     _byId.set(s.id, s);
     // Split on punctuation, not spaces: a plain space split leaves "երկու," and
     // "երկու" as different entries, which the word lookups could not reconcile.
@@ -177,6 +166,28 @@ function buildWordIndex(data: Sketch[]): void {
       set.add(s.id);
     }
   }
+}
+
+/** True once a search over `data` has nothing left to build. */
+export const searchReady = (data: Sketch[]): boolean => _indexedData === data && _indexedCount === data.length;
+
+/**
+ * Build both indexes ahead of the first search, ~10 ms at a time so typing stays smooth.
+ * In one go it takes over a second on a slow machine, and the page is frozen meanwhile.
+ * Returns a function that stops it; a later call carries on from there.
+ */
+export function prepareSearch(data: Sketch[], onReady: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout>;
+  const next = () => {
+    const stop = performance.now() + 10;
+    while (!searchReady(data) && performance.now() < stop) {
+      buildWordIndex(data, (_indexedData === data ? _indexedCount : 0) + 1);
+    }
+    if (searchReady(data)) onReady();
+    else timer = setTimeout(next, 0);
+  };
+  timer = setTimeout(next, 0);
+  return () => clearTimeout(timer);
 }
 
 const SPARSE_RESULTS = 12; // below this, widen the search rather than show almost nothing
@@ -301,7 +312,7 @@ export function searchSketches(query: string, data: Sketch[], filters: Filters, 
   // Someone recalling a line types it as they remember it; the archive stores it
   // with different commas and filler, so the exact pass above finds nothing.
   // Match on the words instead, and rank by how many hit and how close together.
-  const qWords = toWords(q);
+  const qWords = [...new Set(toWords(q))];               // a repeated word is no extra evidence
   const seen = new Set(exactIds);
   const widen = qWords.length >= 2 && scored.length < SPARSE_RESULTS;
 

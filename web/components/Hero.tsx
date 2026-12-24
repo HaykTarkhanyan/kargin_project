@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { formatViews } from "@/lib/format";
+import { MAX_QUERY } from "@/lib/searchUrl";
 import { BOT_URL, BOT_USERNAME } from "@/lib/site";
 import FeedbackBox from "./FeedbackBox";
 
@@ -12,6 +13,11 @@ export default function Hero({ total, withDialogue, totalViews, totalHours, onSe
   // Focus on desktop only. Plain autoFocus opens the on-screen keyboard the
   // moment a phone loads the page, hiding the results underneath it and
   // scrolling the visitor somewhere they did not ask to go.
+  useEffect(() => {
+    // Typed before the script had loaded: the box is ours now, so take it over.
+    if (input.current?.value) onSearch(input.current.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) input.current?.focus();
   }, []);
@@ -29,7 +35,7 @@ export default function Hero({ total, withDialogue, totalViews, totalHours, onSe
         <span className="flex items-center pl-5 pr-1 text-xl font-bold text-kred">⌕</span>
         {/* text-[17px]: anything under 16px makes iOS Safari zoom the page on focus. */}
         <input ref={input} value={query} onChange={(e) => onSearch(e.target.value)}
-          type="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="none"
+          type="search" aria-label="Որոնում" maxLength={MAX_QUERY} enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="none"
           placeholder="որոնիր երկխոսություն, դերասան, վայր…"
           className="min-w-0 flex-1 bg-transparent px-2 py-4 text-[17px] outline-none! [&::-webkit-search-cancel-button]:appearance-none" />
       </div>

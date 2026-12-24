@@ -1,0 +1,29 @@
+{
+  "video_id": "-zu4LV_Iuvs",
+  "indoor_outdoor": "outdoor",
+  "day_night": "day",
+  "people_count": "3",
+  "has_crowd_or_extras": false,
+  "animals": [],
+  "vehicles": [],
+  "location_fine": "park path with a bench",
+  "character_types": [
+    "ragged man in a knotted handkerchief hat",
+    "twin young women"
+  ],
+  "drag": false,
+  "key_props": [
+    "handkerchief hat",
+    "magazines",
+    "park bench"
+  ],
+  "physicality": "physical",
+  "scene_structure": {
+    "settings": 1,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "A ragged man staggers down park steps, squinting at his own hands as if seeing double, then meets twin women in matching dresses reading the same magazine on a bench. Convinced his eyes are failing he pleads with them; they laugh, explain and walk off, and he collapses on the bench.",
+  "best_frame_ts": "01:04",
+  "confidence": "high",
+  "needs_audio": false
+}

@@ -1,0 +1,36 @@
+{
+  "video_id": "2RB5VkAzeKE",
+  "indoor_outdoor": "both",
+  "day_night": "mixed",
+  "people_count": "3",
+  "has_crowd_or_extras": false,
+  "animals": [
+    "pig"
+  ],
+  "vehicles": [
+    "motorcycle with sidecar"
+  ],
+  "location_fine": "cartoon market stall and village house",
+  "character_types": [
+    "pig seller",
+    "red-haired farmer",
+    "farmer's wife"
+  ],
+  "drag": false,
+  "key_props": [
+    "pink pig",
+    "motorcycle helmet",
+    "market kiosk",
+    "bench",
+    "calendar"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 4,
+    "repeating_gag": true
+  },
+  "visual_synopsis": "Cartoon: a red-haired farmer buys a pig on condition that he brings it back to the seller's boar every so often. Night after night he drives it over in his sidecar, until one morning the pig is already sitting on the motorcycle with a helmet on, waiting for him.",
+  "best_frame_ts": "04:19",
+  "confidence": "high",
+  "needs_audio": true
+}

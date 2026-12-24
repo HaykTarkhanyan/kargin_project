@@ -1,0 +1,74 @@
+{
+  "video_id": "2RB5VkAzeKE",
+  "seq": 714,
+  "kargin_id": 714,
+  "title": "Kargin Multer-Xozy (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "714_Kargin_Multer-Xozy_Hayko_Mko_2RB5VkAzeKE.hy.json",
+    "visual": true
+  },
+  "input_chars": 1646,
+  "gen_sec": 9.8,
+  "prompt_tokens": 1908,
+  "output_tokens": 663,
+  "thoughts_tokens": 1146,
+  "cost_usd": 0.006381,
+  "annotation": {
+    "title_hy": "Խոզն ու մոտոցիկլետը",
+    "title_en": "The Pig and the Motorcycle",
+    "summary_en": "A farmer buys a pig under the condition that he must bring it back for breeding whenever its tail curls, but the pig soon becomes so eager for the trips that it waits on the motorcycle itself.",
+    "summary_detailed_en": "In this animated sketch, a red-haired farmer buys a pink pig from a market stall seller. The seller explains that for the meat to be tasty, the pig needs to visit 'ekier' (sows) at least once a week. He offers a two-month 'service guarantee,' telling the farmer to bring the pig back whenever its tail curls, signifying that the 'boy' wants to have some fun and 'perezhivat.' The farmer agrees and takes the pig home. Shortly after, he notices the pig's tail is curled, so he loads it into his motorcycle sidecar and drives it back to the seller for its 'visit.' This happens repeatedly night after night. One morning, the farmer, named Varshampet, asks his wife to check if the pig's tail is curled again to see if they need to go. The wife replies that she doesn't know about the tail, but the pig has already put on a motorcycle helmet and is sitting on the bike waiting for him. The joke centers on the pig's unexpected enthusiasm and human-like anticipation for its romantic excursions.",
+    "keywords_hy": [
+      "խոզ",
+      "պոչ",
+      "մոտոցիկլետ",
+      "էքեր",
+      "շուկա",
+      "գյուղացի",
+      "կասկա",
+      "երաշխիք",
+      "մուլտ"
+    ],
+    "keywords_en": [
+      "pig",
+      "tail",
+      "motorcycle",
+      "breeding",
+      "market",
+      "farmer",
+      "helmet",
+      "guarantee",
+      "animation"
+    ],
+    "keywords_translit": [
+      "xoz",
+      "poch",
+      "motociklet",
+      "eqer",
+      "shuka",
+      "gyughaci",
+      "kaska",
+      "erashxiq",
+      "mult"
+    ],
+    "catchphrases": [
+      "պոչը սենց ոլորել ա",
+      "տղեն ուզում ա մի քիչ զվարճանա",
+      "կասկեն հագել, նստել ա մոտոցիկլետդ քեզ ա սպասում"
+    ],
+    "topics": [
+      "village",
+      "leisure_outing"
+    ],
+    "humor_type": [
+      "situational",
+      "absurd"
+    ]
+  }
+}

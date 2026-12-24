@@ -39,6 +39,17 @@ export interface Sketch {
    * of the 702. Show it through displayName(), never alone: it is not KarginTV's name.
    */
   fanName?: string;
+  /**
+   * A title an AI wrote from the dialogue and the picture, present only when the sketch has
+   * no other name than a number (scripts/kargin_build/annotations.py). Same rule: labelled.
+   */
+  aiTitle?: string;
+  /** What only the recording's other uploads say (titles, wording). Searched, never shown. */
+  otherUploads?: string;
+  /** Set only outside Kargin Haghordum, which is nearly everything. */
+  series?: "multer" | "kaset";
+  /** What it is about: 1-3 keys of lib/topics.ts, machine-tagged. */
+  topics?: string[];
   /** Other fan spellings, ";"-separated. For search only. */
   alsoKnownAs?: string;
   /**
@@ -73,9 +84,10 @@ export interface Transcript {
   text: string;
   /**
    * "batch_reupload" — we re-uploaded the audio with the language forced to
-   * Armenian; "youtube_fetch" — the sketch's own page already had hy captions.
+   * Armenian; "youtube_fetch" — the sketch's own page already had hy captions;
+   * "gemini" — transcribed by a Gemini model (scripts/non_essential/transcribe_gemini.py).
    */
-  source: "batch_reupload" | "youtube_fetch";
+  source: "batch_reupload" | "youtube_fetch" | "gemini";
   events: number;
   armenianChars: number;
   /** Fraction of its sentences that the curated `text` does not already say. */

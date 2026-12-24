@@ -1,0 +1,71 @@
+{
+  "video_id": "TY0cLmLbOBE",
+  "seq": 713,
+  "kargin_id": 713,
+  "title": "Kargin Multer-Voske Dzkniky (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "713_Kargin_Multer-Voske_Dzkniky_Hayko_Mko_TY0cLmLbOBE.hy.json",
+    "visual": true
+  },
+  "input_chars": 1572,
+  "gen_sec": 11.25,
+  "prompt_tokens": 1852,
+  "output_tokens": 623,
+  "thoughts_tokens": 1219,
+  "cost_usd": 0.006452,
+  "annotation": {
+    "title_hy": "Ոսկե ձկնիկն ու հիմար աղջիկը",
+    "title_en": "The Goldfish and the Foolish Girl",
+    "summary_en": "A lazy, unattractive girl catches a magic goldfish and uses her three wishes to make herself even uglier, much to the fish's bewilderment.",
+    "summary_detailed_en": "In this animated sketch, a bearded father berates his idle, plain-looking daughter for sitting in an armchair and watching television instead of getting married and providing him with grandchildren. He tasks her with fetching a bowl of water to water the house plants. She heads to a jetty at the lake, where she accidentally catches a talking golden fish wearing a crown. The goldfish offers to grant her three most precious wishes in exchange for its freedom. For her first wish, she asks for a massive nose covered in warts. For her second, she requests huge, hairy ears. Finally, for her third wish, she asks for crooked legs, with one significantly shorter than the other. After the transformation is complete, the baffled goldfish points out that she was already unattractive and unintelligent, asking why she didn't simply wish to be beautiful, slender, and smart. The daughter looks shocked and asks the punchline: 'Wait, was that allowed?' realizing she wasted the magic through pure stupidity.",
+    "keywords_hy": [
+      "կարգին մուլտեր",
+      "ոսկե ձկնիկ",
+      "ցանկություն",
+      "հիմար",
+      "հեքիաթ",
+      "հայր և աղջիկ",
+      "մուլտֆիլմ",
+      "գեշ"
+    ],
+    "keywords_en": [
+      "Kargin Multer",
+      "goldfish",
+      "three wishes",
+      "stupid girl",
+      "fairy tale parody",
+      "animation",
+      "ugly",
+      "cartoon"
+    ],
+    "keywords_translit": [
+      "kargin multer",
+      "voske dzknik",
+      "cankutyun",
+      "himar",
+      "heqiat",
+      "hayr ev axjik",
+      "multfilm",
+      "gesh"
+    ],
+    "catchphrases": [
+      "Բաց թող ինձ, աղջիկ, և ես կկատարեմ քո երեք ամենանվիրական ցանկությունները",
+      "Ընդհի՞ կարելի էր"
+    ],
+    "topics": [
+      "family",
+      "village",
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "situational"
+    ]
+  }
+}

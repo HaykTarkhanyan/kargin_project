@@ -3,7 +3,7 @@ import { Suspense, useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useSketches } from "@/lib/useSketches";
-import { displayName } from "@/lib/title";
+import { displayName, officialTitle } from "@/lib/title";
 import { OTHER_LOCATION } from "@/lib/facets";
 import { STATS } from "@/lib/stats-data";
 import { findByName } from "@/lib/findName";
@@ -25,7 +25,7 @@ function Finder() {
   }, [name]);
   const chips = useMemo(() => [...CAST, ...STATS.nameSuggestions.map((x) => x.name)], []);
   const { sketches, failed, retry } = useSketches();
-  const results = useMemo(() => (dq.trim() && sketches ? findByName(dq, sketches).filter((r) => !r.sketch.dupOf) : []), [dq, sketches]);
+  const results = useMemo(() => (dq.trim() && sketches ? findByName(dq, sketches) : []), [dq, sketches]);
 
   useEffect(() => {
     if (dq.trim().length < 2 || !sketches) return;
@@ -38,14 +38,14 @@ function Finder() {
     <main>
       <section className="border-b-2 border-ink px-4 py-8 text-center sm:px-7 sm:py-10">
         <h1 className="font-display text-4xl sm:text-5xl">Գտի՛ր <span className="text-kred">քո անունը</span></h1>
-        <p className="mx-auto mt-3 max-w-[46ch] text-muted">Որ սքեթչներում է հնչում քո անունը — դերասանի, դերի կամ երկխոսության մեջ։</p>
+        <p className="mx-auto mt-3 max-w-[46ch] text-muted">Որ սքեթչներում է հնչում քո անունը՝ դերասանի, դերի կամ երկխոսության մեջ։</p>
         <div className="mx-auto mt-5 flex max-w-md k-border k-shadow rounded-lg bg-surface">
           <span className="flex items-center pl-4 pr-1 text-lg">🔎</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} autoFocus className="w-full bg-transparent px-2 py-3.5 text-lg font-bold outline-none" placeholder="անուն…" />
+          <input value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-label="Անուն" maxLength={60} className="w-full bg-transparent px-2 py-3.5 text-lg font-bold outline-none" placeholder="անուն…" />
         </div>
         <div className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2">
           {chips.map((c) => (
-            <button key={c} onClick={() => setName(c)} className={`min-h-9 rounded-full border-2 border-ink px-3 py-1.5 text-sm font-bold ${name === c ? "bg-kred text-white" : "bg-surface"}`}>{c}</button>
+            <button key={c} onClick={() => setName(c)} aria-pressed={name === c} className={`min-h-9 rounded-full border-2 border-ink px-3 py-1.5 text-sm font-bold ${name === c ? "bg-kred text-white" : "bg-surface"}`}>{c}</button>
           ))}
         </div>
       </section>
@@ -55,8 +55,8 @@ function Finder() {
           <p className="text-muted">{failed ? "Արխիվը չբեռնվեց։ " : "Բեռնում ենք արխիվը…"}
             {failed && <button onClick={retry} className="font-bold underline">Նորից փորձել</button>}</p>
         )}
-        {name.trim() && sketches && (
-          <div className="mb-4 font-display text-2xl"><span className="text-kred">«{name}»</span> — {results.length} սքեթչ</div>
+        {dq.trim() && sketches && (
+          <div className="mb-4 font-display text-2xl" aria-live="polite"><span className="text-kred">«{dq.trim()}»</span>՝ {results.length} սքեթչ</div>
         )}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {results.map(({ sketch: s, kind, snippet }) => (
@@ -65,14 +65,15 @@ function Finder() {
                 <span className={`absolute left-2 top-2 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[10.5px] font-extrabold ${kind === "actor" ? "bg-korange" : "bg-surface"}`}>{kind === "actor" ? "🎭 Դերասան" : "💬 Հիշատակվում"}</span>
               </div>
               <div className="p-3.5">
-                <div className="mb-1.5 text-sm font-bold">{displayName(s)}</div>
+                <div className="mb-1.5 text-sm font-bold">{displayName(s)}
+                  {officialTitle(s) && <div className="text-[11px] font-semibold text-muted">{officialTitle(s)}</div>}</div>
                 {kind === "mention" && snippet && <div className="mb-2 border-l-[3px] border-korange pl-2.5 text-xs opacity-80">«{snippet.slice(0, 90)}»</div>}
                 <div className="text-[11px] font-semibold text-muted">{s.location !== OTHER_LOCATION && `${s.location} · `}{formatViews(s.viewCount)} դիտում</div>
               </div>
             </Link>
           ))}
         </div>
-        {name.trim() && sketches && results.length === 0 && <p className="text-muted">Չգտնվեց։ Փորձիր մեկ այլ անուն։</p>}
+        {dq.trim() && sketches && results.length === 0 && <p className="text-muted">Չգտնվեց։ Փորձիր մեկ այլ անուն։</p>}
       </div>
     </main>
   );

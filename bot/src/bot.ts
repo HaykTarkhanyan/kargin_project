@@ -1,5 +1,6 @@
 import { Bot, InlineKeyboard, InlineQueryResultBuilder } from "grammy";
 import type { Sketch } from "../../web/lib/types";
+import { displayName } from "../../web/lib/title";
 import { byId, randomSketch } from "./data";
 import {
   cardKeyboard, cardText, decodeState, feedbackPrompt, inlineDescription, isFeedbackPrompt,
@@ -147,7 +148,7 @@ export function createBot(token: string): Bot {
   bot.on("inline_query", async (ctx) => {
     const q = ctx.inlineQuery.query.trim();
     const results = searchTop(q).slice(0, 10).map((s) =>
-      InlineQueryResultBuilder.article(s.id, s.title, {
+      InlineQueryResultBuilder.article(s.id, displayName(s), {
         description: inlineDescription(s),
         thumbnail_url: s.thumbnail || undefined,
         reply_markup: new InlineKeyboard().url("🌐 Բացել կայքում", siteUrl(s)),

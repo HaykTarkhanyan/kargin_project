@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { BOT_URL, BOT_USERNAME } from "@/lib/site";
-import { ALL } from "@/lib/data";
+import { UNIQUE } from "@/lib/data";
 
 /**
  * Every number on this page is computed from the shipped data or taken from
@@ -11,13 +11,13 @@ import { ALL } from "@/lib/data";
 export const metadata = pageMetadata("Մասին", "Ինչ է Կարգին Արխիվը և ինչպես է այն պատրաստված։", "/about/");
 
 export default function About() {
-  const total = ALL.length;
-  const withText = ALL.filter((s) => s.text).length;
-  const withTranscript = ALL.filter((s) => s.transcript).length;
-  const transcriptOnly = ALL.filter((s) => s.transcript && !s.text).length;
-  const withSongs = ALL.filter((s) => s.songs?.length).length;
-  const songCount = ALL.reduce((n, s) => n + (s.songs?.length ?? 0), 0);
-  const withVisual = ALL.filter((s) => s.visual).length;
+  const total = UNIQUE.length;
+  const withText = UNIQUE.filter((s) => s.text).length;
+  const withTranscript = UNIQUE.filter((s) => s.transcript).length;
+  const transcriptOnly = UNIQUE.filter((s) => s.transcript && !s.text).length;
+  const withSongs = UNIQUE.filter((s) => s.songs?.length).length;
+  const songCount = UNIQUE.reduce((n, s) => n + (s.songs?.length ?? 0), 0);
+  const withVisual = UNIQUE.filter((s) => s.visual).length;
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10 sm:px-8 sm:py-14">

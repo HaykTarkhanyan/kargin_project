@@ -1,0 +1,37 @@
+{
+  "video_id": "-TfXo50-YtQ",
+  "indoor_outdoor": "both",
+  "day_night": "day",
+  "people_count": "3",
+  "has_crowd_or_extras": false,
+  "animals": [
+    "bear",
+    "wolf",
+    "wild boar"
+  ],
+  "vehicles": [],
+  "location_fine": "cartoon bear's cabin in the forest",
+  "character_types": [
+    "bear",
+    "wolf",
+    "wild boar"
+  ],
+  "drag": false,
+  "key_props": [
+    "honey jar",
+    "television",
+    "paintbrush",
+    "ladder",
+    "axe",
+    "bed"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 2,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: before hibernating, a bear orders a wolf and a boar to renovate his cabin by spring. They do the work badly, watch TV and eat all his honey; he wakes up, goes for an axe, and the two blame each other.",
+  "best_frame_ts": "02:14",
+  "confidence": "high",
+  "needs_audio": true
+}

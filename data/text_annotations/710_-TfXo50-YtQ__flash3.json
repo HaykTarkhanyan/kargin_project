@@ -1,0 +1,75 @@
+{
+  "video_id": "-TfXo50-YtQ",
+  "seq": 710,
+  "kargin_id": 710,
+  "title": "Kargin Multer- Mexr (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "710_Kargin_Multer-_Mexr_Hayko_Mko_-TfXo50-YtQ.hy.json",
+    "visual": true
+  },
+  "input_chars": 2119,
+  "gen_sec": 10.15,
+  "prompt_tokens": 2246,
+  "output_tokens": 721,
+  "thoughts_tokens": 999,
+  "cost_usd": 0.006283,
+  "annotation": {
+    "title_hy": "Մեղրը և բեռլոգի ռեմոնտը",
+    "title_en": "The Honey and the Lair Renovation",
+    "summary_en": "A bear hires a wolf and a wild boar to renovate his lair while he hibernates, specifically warning them not to eat his honey, but they can't resist the temptation.",
+    "summary_detailed_en": "In this 'Kargin Multer' cartoon sketch, a bear acting as a boss gives instructions to a wolf and a wild boar before he begins his winter hibernation. He explains that he wants his lair (berlog) fully renovated by the time he wakes up in the spring, specifically requesting the walls be painted a 'pleasant honey color.' He gives them one strict rule: do not touch the honey in the cupboard, as he wants to eat it the moment he wakes up. Once the bear is asleep, the wolf and boar begin working with paintbrushes and ladders, but they quickly grow hungry. The wolf convinces a hesitant boar, whom he calls 'Khozo,' to eat the honey, promising to handle the bear if there are any issues. The two spend the winter watching TV and finishing the honey. When the bear wakes up in spring, he initially praises their 'jewelry-level' work. However, upon finding the honey jar empty, he flies into a rage, grabbing an axe. The wolf tells the boar to stay silent and just look at him, but then uses the boar's silence to frame him, asking why he is just staring instead of answering the bear's questions.",
+    "keywords_hy": [
+      "մեղր",
+      "արջ",
+      "գայլ",
+      "խոզ",
+      "բեռլոգ",
+      "ռեմոնտ",
+      "ձմեռային քուն",
+      "Հայկո Մկո",
+      "մուլտեր"
+    ],
+    "keywords_en": [
+      "honey",
+      "bear",
+      "wolf",
+      "wild boar",
+      "hibernation",
+      "renovation",
+      "forest cabin",
+      "Kargin Multer",
+      "cartoon"
+    ],
+    "keywords_translit": [
+      "mexr",
+      "arj",
+      "gayl",
+      "xoz",
+      "berlog",
+      "remont",
+      "dzmerayin qun",
+      "Hayko Mko",
+      "multer"
+    ],
+    "catchphrases": [
+      "Շեֆ ջան, բա պատերը ի՞նչ գույն ներկենք:",
+      "Դե տենց պրիյատնի մեղրագույն էլի:",
+      "Յուվելիրնի գործ եք արել:",
+      "Ի՞նչ ես աչքերդ չռել վրես նայում, մարդը հարց ա տալիս պատասխանի:"
+    ],
+    "topics": [
+      "work",
+      "other"
+    ],
+    "humor_type": [
+      "situational",
+      "absurd"
+    ]
+  }
+}

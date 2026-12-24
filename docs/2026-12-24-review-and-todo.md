@@ -3,6 +3,19 @@
 24 December 2026. The review covers the archive-extension pipeline (3-4 November), the data it
 produced, and the live site. Every number below was measured today unless it says "guess".
 
+## Where it stands (24 December, evening)
+
+Aik asked Claude to carry on alone, so most of the list below is done. The text of each item
+is kept as it was written.
+
+| | Items |
+|---|---|
+| **Done** | D2, D5, C1, C4 (letters on the way to a word), U1 (for sketches with timed text), U2, U3, U4, U5, U7, U9, U10 |
+| **Partly** | D3 (the 12 official videos are in, rows 703-714; fan uploads wait for D1), C3 (Node 24 is in, the audio test isn't), C7 (scripts moved, Python pinned), U8 (the phone menu is two columns, half as tall, but still eleven items) |
+| **Needs you** | D1 (triage), D6 (about $3.50, yes or no), D8 (a second copy of the videos) |
+| **Open, Claude can do** | D4 with C6, D7, C2, C5, U6, U11 |
+| **New** | N1: put the bot live again. Its code now shows fan names and skips second uploads, but the running bot is the old version |
+
 ## If you only do five things
 
 1. **D1** Triage the new sketches. Everything else about growing the archive waits for it.

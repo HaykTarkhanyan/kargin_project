@@ -42,6 +42,19 @@ function write(ids: Set<string>): void {
   }
 }
 
+/**
+ * Second uploads are no longer listed, so a heart given to one moves to the upload that is.
+ * Not logged: the visitor did nothing.
+ */
+export function moveHearts(sketches: { id: string; dupOf?: string }[]): void {
+  const ids = readHearts();
+  const moved = sketches.filter((s) => s.dupOf && ids.has(s.id));
+  if (!moved.length) return;
+  for (const s of moved) { ids.delete(s.id); ids.add(s.dupOf!); }
+  write(ids);
+  window.dispatchEvent(new CustomEvent(HEARTS_CHANGED));
+}
+
 /** Toggle one sketch and announce the change. Returns the new state. */
 export function toggleHeart(sketchId: string, source: string): boolean {
   const ids = readHearts();

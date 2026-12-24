@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   cardKeyboard, cardText, decodeState, DURATIONS, encodeState, escapeHtml, EXAMPLES,
   feedbackPrompt, inlineDescription, isFeedbackPrompt, newState, PAGE, queryFromPrompt,
-  resultsMessage, runSearch, searchTop, siteUrl, startKeyboard, startText, type ViewState,
+  resultsMessage, runSearch, searchTop, shareQuery, siteUrl, startKeyboard, startText, type ViewState,
 } from "../cards";
-import { ACTORS, ALL, byId, LOCATIONS, randomSketch } from "../data";
+import { ACTORS, ALL, byId, LOCATIONS, randomSketch, UNIQUE } from "../data";
 import type { Sketch } from "../../../web/lib/types";
 
 const sketch = (over: Partial<Sketch> = {}): Sketch => ({
@@ -36,8 +36,18 @@ describe("shared search through the bot path", () => {
   });
   it("empty query returns everything, most-viewed first", () => {
     const all = searchTop("");
-    expect(all.length).toBe(ALL.length);
+    expect(all.length).toBe(UNIQUE.length);
     expect((all[0].viewCount ?? 0) >= (all[1].viewCount ?? 0)).toBe(true);
+  });
+});
+
+describe("sharing", () => {
+  // The share button searches for the card's title, and an old button can still open a
+  // second upload: both must lead to the recording it shows.
+  it("leads from a second upload to the listed one", () => {
+    const second = ALL.filter((s) => s.dupOf);
+    expect(second.length).toBeGreaterThan(0);
+    for (const s of second) expect(searchTop(shareQuery(s))[0]?.id).toBe(s.dupOf);
   });
 });
 

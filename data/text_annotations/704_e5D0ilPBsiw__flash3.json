@@ -1,0 +1,70 @@
+{
+  "video_id": "e5D0ilPBsiw",
+  "seq": 704,
+  "kargin_id": 704,
+  "title": "Kargin Haghordum sketch 177 (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "704_Kargin_Haghordum_sketch_177_Hayko_Mko_e5D0ilPBsiw.hy.json",
+    "visual": true
+  },
+  "input_chars": 1637,
+  "gen_sec": 14.49,
+  "prompt_tokens": 1895,
+  "output_tokens": 611,
+  "thoughts_tokens": 1024,
+  "cost_usd": 0.005853,
+  "annotation": {
+    "title_hy": "Բալիկի ատամհատիկը",
+    "title_en": "The Baby's First Tooth Ceremony",
+    "summary_en": "A family obsessively films and photographs their baby's Atamhatik ceremony while trying to predict the child's future profession.",
+    "summary_detailed_en": "The sketch is set in a family living room during an 'Atamhatik,' the traditional Armenian celebration for a baby's first tooth. The scene opens with a young woman and a father figure frantically documenting every second of the event using a camcorder and a digital camera. They treat the infant, dressed in a festive red suit, like a professional model, shouting out directions for 'smiles' and 'happy faces.' The older family members, including a man with glasses and an elderly grandmother, grow impatient with the constant filming as they wait for the ritual to begin. A table is prepared with various objects that the baby must choose from to determine its future career. The father coordinates the start, telling the others to spin the baby around quickly so it can make a definitive choice. Amidst the chaos of cameras and shouting, a relative looks at the child and confidently declares that the baby is destined to become a government minister. The punchline mocks bureaucracy, suggesting the child's messy appearance and behavior already match that of a high-ranking official.",
+    "keywords_hy": [
+      "ատամհատիկ",
+      "բալիկ",
+      "նախարար",
+      "ընտանիք",
+      "նկարահանում",
+      "տոնակատարություն",
+      "Կարգին հաղորդում",
+      "Հայկո Մկո"
+    ],
+    "keywords_en": [
+      "Atamhatik",
+      "first tooth ceremony",
+      "baby",
+      "minister",
+      "family",
+      "filming",
+      "celebration",
+      "Kargin Haghordum"
+    ],
+    "keywords_translit": [
+      "atamhatik",
+      "balik",
+      "naxarar",
+      "yntaniq",
+      "nkarahanum",
+      "tonakatarutyun",
+      "Kargin Haghordum",
+      "Hayko Mko"
+    ],
+    "catchphrases": [
+      "Ատամհատիկ, ատամհատիկ։",
+      "Երեխես նախարար ա դառնալու։"
+    ],
+    "topics": [
+      "family",
+      "party_guests"
+    ],
+    "humor_type": [
+      "situational",
+      "satire"
+    ]
+  }
+}

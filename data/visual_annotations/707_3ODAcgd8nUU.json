@@ -1,0 +1,34 @@
+{
+  "video_id": "3ODAcgd8nUU",
+  "indoor_outdoor": "outdoor",
+  "day_night": "day",
+  "people_count": "2",
+  "has_crowd_or_extras": true,
+  "animals": [
+    "rabbit",
+    "lion"
+  ],
+  "vehicles": [],
+  "location_fine": "cartoon forest with a deep pit",
+  "character_types": [
+    "rabbit",
+    "lion"
+  ],
+  "drag": false,
+  "key_props": [
+    "polaroid camera",
+    "barrel",
+    "bomb",
+    "quiz show stage",
+    "photograph"
+  ],
+  "physicality": "physical",
+  "scene_structure": {
+    "settings": 2,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: a rabbit finds a lion trapped in a pit, checks that nobody else is around, and torments it from above with taunts, a game show, a barrel and a bomb. He takes a photo to show the whole forest, slips, and falls in next to the lion.",
+  "best_frame_ts": "03:13",
+  "confidence": "high",
+  "needs_audio": true
+}

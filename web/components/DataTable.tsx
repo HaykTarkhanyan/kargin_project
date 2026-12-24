@@ -35,7 +35,7 @@ const value = (s: Sketch, k: SortKey): string | number | null => {
     case "seq": return s.seq;                 // 104 sketches have none
     case "durationSec": return s.durationSec;
     case "viewCount": return s.viewCount;
-    case "title": return s.title;
+    case "title": return displayName(s);
     case "location": return s.location;
     case "uploadDate": return s.uploadDate || null;
   }
@@ -144,16 +144,16 @@ function Table({ ALL }: { ALL: Sketch[] }) {
     <>
       <div className="k-border k-shadow mb-5 rounded-lg bg-paper2 p-4">
         <input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
-          type="search" placeholder="Զտիր ըստ տեքստի, դերասանի, վայրի…"
+          type="search" aria-label="Զտել աղյուսակը" placeholder="Զտիր ըստ տեքստի, դերասանի, վայրի…"
           // 16px minimum or iOS Safari zooms the page on focus.
           className="k-border w-full rounded-lg bg-surface px-4 py-3 text-[16px] outline-none" />
         <div className="mt-3 flex flex-wrap gap-2">
-          <select value={loc} onChange={(e) => { setLoc(e.target.value); setLimit(PAGE); }}
+          <select value={loc} aria-label="Վայր" onChange={(e) => { setLoc(e.target.value); setLimit(PAGE); }}
             className="k-border min-h-9 rounded-lg bg-surface px-2 text-sm font-semibold">
             <option value="">Բոլոր վայրերը</option>
             {locations.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
-          <select value={actor} onChange={(e) => { setActor(e.target.value); setLimit(PAGE); }}
+          <select value={actor} aria-label="Դերասան" onChange={(e) => { setActor(e.target.value); setLimit(PAGE); }}
             className="k-border min-h-9 rounded-lg bg-surface px-2 text-sm font-semibold">
             <option value="">Բոլոր դերասանները</option>
             {actors.map((a) => <option key={a} value={a}>{a}</option>)}
@@ -185,9 +185,11 @@ function Table({ ALL }: { ALL: Sketch[] }) {
           <thead>
             <tr className="border-b-2 border-ink bg-paper2">
               {COLUMNS.map((c) => (
-                <th key={c.key} onClick={() => toggleSort(c.key)}
-                  className={`cursor-pointer select-none px-2 py-2 text-[11px] font-extrabold uppercase tracking-wider ${c.numeric ? "text-right" : "text-left"} hover:text-kred`}>
-                  {c.label}{sort === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}
+                <th key={c.key} aria-sort={sort === c.key ? (dir === "asc" ? "ascending" : "descending") : undefined} className="p-0">
+                  <button onClick={() => toggleSort(c.key)}
+                    className={`w-full cursor-pointer select-none px-2 py-2 text-[11px] font-extrabold uppercase tracking-wider -outline-offset-2 ${c.numeric ? "text-right" : "text-left"} hover:text-kred`}>
+                    {c.label}<span aria-hidden>{sort === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}</span>
+                  </button>
                 </th>
               ))}
             </tr>
@@ -200,6 +202,7 @@ function Table({ ALL }: { ALL: Sketch[] }) {
                   <Link href={`/sketch/${s.id}`} className="font-semibold underline-offset-2 hover:underline">
                     {displayName(s)}
                   </Link>
+                  {s.dupOf && <div className="text-xs text-muted">նույն սքեթչի մեկ այլ վերբեռնում</div>}
                   {s.textCommon && <div className="truncate text-xs text-muted">«{s.textCommon}»</div>}
                 </td>
                 <td className="px-2 py-2">{s.location}</td>

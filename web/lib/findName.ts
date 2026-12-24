@@ -37,5 +37,14 @@ export function findByName(name: string, all: Sketch[]): NameMatch[] {
       out.push({ sketch: s, kind: "mention", snippet: snippetOf(name, s) });
     }
   }
-  return out.sort((a, b) => (b.sketch.viewCount ?? 0) - (a.sketch.viewCount ?? 0));
+  // One recording once, under the upload the site lists. A name may be typed only in the
+  // text of the other upload, so that one is searched too.
+  const listed = new Map(all.map((s) => [s.id, s]));
+  const once = new Map<string, NameMatch>();
+  for (const m of out) {
+    const sketch = listed.get(m.sketch.dupOf ?? m.sketch.id) ?? m.sketch;
+    const had = once.get(sketch.id);
+    if (!had || (had.kind === "mention" && m.kind === "actor")) once.set(sketch.id, { ...m, sketch });
+  }
+  return [...once.values()].sort((a, b) => (b.sketch.viewCount ?? 0) - (a.sketch.viewCount ?? 0));
 }

@@ -1,0 +1,38 @@
+{
+  "video_id": "7Gb2OgNQmdo",
+  "indoor_outdoor": "both",
+  "day_night": "mixed",
+  "people_count": "5+",
+  "has_crowd_or_extras": true,
+  "animals": [
+    "dragon"
+  ],
+  "vehicles": [
+    "ship",
+    "car"
+  ],
+  "location_fine": "cartoon cave, burning cities and a yerevan street",
+  "character_types": [
+    "dragon",
+    "tv reporter",
+    "news anchor",
+    "street loafers"
+  ],
+  "drag": false,
+  "key_props": [
+    "television",
+    "microphone",
+    "news map",
+    "yerevan road sign",
+    "sunglasses"
+  ],
+  "physicality": "fight",
+  "scene_structure": {
+    "settings": 7,
+    "repeating_gag": true
+  },
+  "visual_synopsis": "Cartoon: a dragon in a cave sees a TV reporter call its kind stupid and sets off to flatten one world capital after another while a news anchor tracks it on a map. It reaches Yerevan, where two loafers on the kerb watch people run and are not impressed.",
+  "best_frame_ts": "01:41",
+  "confidence": "high",
+  "needs_audio": true
+}

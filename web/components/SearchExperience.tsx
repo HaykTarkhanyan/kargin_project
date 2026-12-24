@@ -1,15 +1,15 @@
 "use client";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { searchSketches, warmIndex, type Filters, type SortKey } from "@/lib/search";
+import { prepareSearch, searchReady, searchSketches, type Filters, type SortKey } from "@/lib/search";
 import type { Facets } from "@/lib/facets";
-import { fromParams, toParams } from "@/lib/searchUrl";
+import { fromParams, toParams, type SearchState } from "@/lib/searchUrl";
 import { useSketches } from "@/lib/useSketches";
 import { logEvent } from "@/lib/log";
-import { HEARTS_CHANGED, readHearts } from "@/lib/hearts";
+import { HEARTS_CHANGED, moveHearts, readHearts } from "@/lib/hearts";
 import Hero from "./Hero";
-import HeroFilters from "./HeroFilters";
+import HeroFilters, { activeFilters as active, without } from "./HeroFilters";
 import SketchCard from "./SketchCard";
 import FeedbackBox from "./FeedbackBox";
 
@@ -39,6 +39,11 @@ function UrlWatcher({ onChange }: { onChange: (raw: string) => void }) {
   return null;
 }
 
+/** Where a search was when a link was followed, so "back" returns to the same place in it. */
+let left: { params: string; limit: number; y: number } | null = null;
+let backAt = 0;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { backAt = Date.now(); });
+
 export default function SearchExperience({ children, facets, total, withDialogue, totalViews, totalHours, suggestions }: HomeProps) {
   const { sketches, failed, retry } = useSketches();
   const [query, setQuery] = useState("");
@@ -46,33 +51,78 @@ export default function SearchExperience({ children, facets, total, withDialogue
   const [filters, setFilters] = useState<Filters>({});
   const [sort, setSort] = useState<SortKey>("views");
   const [limit, setLimit] = useState(PAGE);
-  useEffect(() => (sketches ? warmIndex(sketches) : undefined), [sketches]);
+  const [, indexed] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
-    const t = setTimeout(() => setDebouncedQuery(query), 180); // search after typing pauses
-    return () => clearTimeout(t);
-  }, [query]);
+    if (!sketches) return;
+    moveHearts(sketches);
+    return prepareSearch(sketches, indexed);
+  }, [sketches]);
 
   // The search lives in the address bar: it can be sent to someone, and "back" from a
-  // sketch returns to it. `written` is the last address either side produced, so our own
-  // update coming back through the router is not mistaken for a new one.
-  const written = useRef<string | null>(null);
+  // sketch returns to it. Only something the visitor does writes it (`change`), a moment
+  // later so typing doesn't write every letter; only the router moving reads it (`onUrl`).
+  const wanted = useRef<SearchState>({ q: "", filters: {}, sort: "views" });
+  const written = useRef<string | null>(null);       // the address as either side last left it
+  const read = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const commit = useCallback(() => {
+    if (timer.current === undefined) return;
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    setDebouncedQuery(wanted.current.q);
+    const params = toParams(wanted.current);
+    if (params === written.current) return;
+    written.current = params;
+    window.history.replaceState(null, "", params ? `/?${params}` : "/");
+  }, []);
+  const change = useCallback((next: Partial<SearchState>) => {
+    wanted.current = { ...wanted.current, ...next };
+    setQuery(wanted.current.q);
+    setFilters(wanted.current.filters);
+    setSort(wanted.current.sort);
+    setLimit(PAGE);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(commit, next.q === undefined ? 0 : 180);
+  }, [commit]);
   const onUrl = useCallback((raw: string) => {
+    document.documentElement.classList.remove("searching");
     const next = fromParams(raw);
-    const same = toParams(next) === written.current;
-    written.current = toParams(next);
-    if (same) return;
+    const params = toParams(next);
+    const first = !read.current;
+    read.current = true;
+    if (params === written.current) return;            // our own update, coming back
+    if (first && timer.current !== undefined) return;  // typed while the page was still loading
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    written.current = params;
+    wanted.current = next;
     setQuery(next.q);
     setDebouncedQuery(next.q);
     setFilters(next.filters);
     setSort(next.sort);
-    setLimit(PAGE);
+    const back = left?.params === params && Date.now() - backAt < 3000 ? left : null;
+    setLimit(back?.limit ?? PAGE);
+    // two frames: the cards have to be there before the page is tall enough to scroll
+    if (back) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, back.y)));
   }, []);
+  const limitNow = useRef(limit);
+  useEffect(() => { limitNow.current = limit; }, [limit]);
   useEffect(() => {
-    const params = toParams({ q: debouncedQuery, filters, sort });
-    if (written.current === null || params === written.current) return;
-    written.current = params;
-    window.history.replaceState(null, "", params ? `/?${params}` : "/");
-  }, [debouncedQuery, filters, sort]);
+    // Before the router sees the click: a write after it would cancel the navigation.
+    const leaving = (e: MouseEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest("a[href]")) return;
+      commit();
+      left = { params: written.current ?? "", limit: limitNow.current, y: window.scrollY };
+    };
+    const moved = () => { clearTimeout(timer.current); timer.current = undefined; };
+    document.addEventListener("click", leaving, true);
+    window.addEventListener("popstate", moved);
+    return () => {
+      document.removeEventListener("click", leaving, true);
+      window.removeEventListener("popstate", moved);
+      moved();
+    };
+  }, [commit]);
 
   // The visitor's own hearts, so the button is worth pressing: without somewhere
   // to see them back, hearting is a gesture into the void. Read after mount —
@@ -86,44 +136,57 @@ export default function SearchExperience({ children, facets, total, withDialogue
     return () => window.removeEventListener(HEARTS_CHANGED, sync);
   }, []);
 
+  // a list without words needs no index
+  const searchable = !!sketches && (!debouncedQuery.trim() || searchReady(sketches));
   const found = useMemo(
-    () => (sketches ? searchSketches(debouncedQuery, sketches, filters, sort) : null),
-    [sketches, debouncedQuery, filters, sort],
+    () => (searchable ? searchSketches(debouncedQuery, sketches!, filters, sort) : null),
+    [searchable, sketches, debouncedQuery, filters, sort],
   );
   const results = useMemo(
     () => (found && onlyHearts ? found.filter((s) => hearts.has(s.id)) : found),
     [found, onlyHearts, hearts],
   );
-  const activeFilters = (filters.location?.length ?? 0) + (filters.actors?.length ?? 0) + (filters.language?.length ?? 0);
+  const chips = active(filters);
+  const activeFilters = chips.length;
   const searching = debouncedQuery.trim() !== "" || activeFilters > 0;
-  /** Nothing asked for yet: exactly what the build-time cards show. */
-  const untouched = !searching && sort === "views" && !onlyHearts && limit === PAGE;
+  /** Nothing asked for: the list the build-time cards are the start of. */
+  const plain = !searching && sort === "views" && !onlyHearts;
+  const untouched = plain && limit === PAGE;
 
   // Usage logging (a no-op unless the build names a Firebase project). A search is logged
   // when typing rests, or when the visitor leaves the page with it on screen.
   const pending = useRef<(() => void) | null>(null);
   const resultCount = results?.length;
+  const countNow = useRef(resultCount);
+  useEffect(() => { countNow.current = resultCount; }, [resultCount]);
   useEffect(() => {
     const q = debouncedQuery.trim();
-    if (!q || resultCount === undefined) return;
+    pending.current = null;
+    if (!q || !searchable) return;
     const send = () => {
       pending.current = null;
-      logEvent("search", { query: q, mode: "exact", resultCount, source: "home" });
+      logEvent("search", { query: q, mode: "exact", resultCount: countNow.current, source: "home" });
     };
     pending.current = send;
     const t = setTimeout(send, LOG_AFTER_MS);
     return () => clearTimeout(t);
-    // the count belongs to this query; a heart toggled later is not another search
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedQuery, sketches]);
-  useEffect(() => () => pending.current?.(), []);
+  }, [debouncedQuery, searchable]);
+  useEffect(() => {
+    // capture: ahead of the log's own listener, which sends what is queued by then
+    const hidden = () => { if (document.visibilityState === "hidden") pending.current?.(); };
+    document.addEventListener("visibilitychange", hidden, true);
+    return () => {
+      document.removeEventListener("visibilitychange", hidden, true);
+      pending.current?.();
+    };
+  }, []);
   useEffect(() => {
     if (activeFilters > 0 && resultCount !== undefined) logEvent("filter", { filters, resultCount, source: "home" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, sketches]);
 
-  const type = (q: string) => { setQuery(q); setLimit(PAGE); };
-  const count = untouched ? total : results?.length;
+  const type = (q: string) => change({ q });
+  const count = plain ? total : results?.length;
 
   return (
     <>
@@ -131,9 +194,9 @@ export default function SearchExperience({ children, facets, total, withDialogue
       <section className="grid grid-cols-1 gap-4 border-b-2 border-ink px-4 py-6 sm:gap-6 sm:px-8 sm:py-12 lg:grid-cols-[1fr_320px]">
         <Hero total={total} withDialogue={withDialogue} totalViews={totalViews} totalHours={totalHours}
           onSearch={type} query={query} busy={query.trim() !== ""} />
-        <HeroFilters facets={facets} filters={filters} setFilters={(f) => { setFilters(f); setLimit(PAGE); }} />
+        <HeroFilters facets={facets} filters={filters} setFilters={(f) => change({ filters: f })} />
       </section>
-      <main className="px-4 py-6 sm:px-8">
+      <main className="first-view px-4 py-6 sm:px-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
           <div className="whitespace-nowrap font-display text-xl sm:text-2xl" aria-live="polite">
             {count === undefined
@@ -149,21 +212,32 @@ export default function SearchExperience({ children, facets, total, withDialogue
               ❤️ Իմ սիրածները ({hearts.size})
             </button>
           )}
-          <select value={sort} aria-label="Դասավորել" onChange={(e) => { setSort(e.target.value as SortKey); setLimit(PAGE); }}
+          <select value={sort} aria-label="Դասավորել" onChange={(e) => change({ sort: e.target.value as SortKey })}
             className="k-border min-h-11 min-w-0 rounded-lg bg-surface px-3 py-2 text-sm font-bold">
             <option value="views">Ըստ դիտումների</option><option value="newest">Ամենանորը</option><option value="random">Պատահական</option>
           </select>
         </div>
+        {chips.length > 0 && (
+          <div className="mb-5 flex flex-wrap gap-2">
+            {chips.map(({ key, value, label }) => (
+              <button key={key + value} onClick={() => change({ filters: without(filters, key, value) })} aria-label={`Հանել զտիչը՝ ${label}`}
+                className="min-h-9 rounded-full border-2 border-ink bg-kblue px-3 text-xs font-bold text-white">{label} <span aria-hidden>✕</span></button>
+            ))}
+            <button onClick={() => change({ filters: {} })} className="min-h-9 px-2 text-xs font-bold underline">Մաքրել զտիչները</button>
+          </div>
+        )}
         {untouched
           ? <>
               {children}
               {total > PAGE && <More left={total - PAGE} onClick={() => setLimit(PAGE * 2)} />}
             </>
+          : plain && !results
+          ? <>{/* asked for more before the archive arrived: keep what is on screen */}
+              {children}
+              <Loading failed={failed} retry={retry} />
+            </>
           : !results
-          ? <div className="k-border mx-auto max-w-xl rounded-lg bg-card p-6 text-center sm:p-10" role="status">
-              <p className="text-muted">{failed ? "Արխիվը չբեռնվեց։ Ստուգիր ինտերնետը և նորից փորձիր։" : "Բեռնում ենք արխիվը…"}</p>
-              {failed && <button onClick={retry} className="k-border mt-4 min-h-11 rounded-lg bg-surface px-5 text-sm font-bold">Նորից փորձել</button>}
-            </div>
+          ? <Loading failed={failed} retry={retry} />
           : results.length === 0 && onlyHearts
           ? <div className="k-border mx-auto max-w-xl rounded-lg bg-card p-6 text-center sm:p-10">
               {/* Not a failed search — their hearts simply do not match this
@@ -178,12 +252,12 @@ export default function SearchExperience({ children, facets, total, withDialogue
           ? <div className="k-border mx-auto max-w-xl rounded-lg bg-card p-6 text-center sm:p-10">
               <p className="text-muted">Արդյունք չկա։ Փորձիր ավելի քիչ բառ{activeFilters > 0 ? " կամ մաքրիր զտիչները" : ""}։</p>
               {activeFilters > 0 && (
-                <button onClick={() => setFilters({})} className="k-border mt-4 min-h-11 rounded-lg bg-surface px-5 text-sm font-bold">Մաքրել զտիչները</button>
+                <button onClick={() => change({ filters: {} })} className="k-border mt-4 min-h-11 rounded-lg bg-surface px-5 text-sm font-bold">Մաքրել զտիչները</button>
               )}
               <div className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">Կամ՝ սրանցից մեկը</div>
               <div className="mt-2 flex flex-wrap justify-center gap-2">
                 {suggestions.map((s) => (
-                  <button key={s} onClick={() => { type(s); setFilters({}); }}
+                  <button key={s} onClick={() => change({ q: s, filters: {} })}
                     className="min-h-9 rounded-full border-2 border-ink bg-surface px-3 text-xs font-bold hover:bg-ink hover:text-paper">{s}</button>
                 ))}
                 <Link href="/collections" className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-korange px-3 text-xs font-bold">Հավաքածուներ</Link>
@@ -202,6 +276,15 @@ export default function SearchExperience({ children, facets, total, withDialogue
             </>}
       </main>
     </>
+  );
+}
+
+function Loading({ failed, retry }: { failed: boolean; retry: () => void }) {
+  return (
+    <div className="k-border mx-auto mt-8 max-w-xl rounded-lg bg-card p-6 text-center first:mt-0 sm:p-10" role="status">
+      <p className="text-muted">{failed ? "Արխիվը չբեռնվեց։ Ստուգիր ինտերնետը և նորից փորձիր։" : "Բեռնում ենք արխիվը…"}</p>
+      {failed && <button onClick={retry} className="k-border mt-4 min-h-11 rounded-lg bg-surface px-5 text-sm font-bold">Նորից փորձել</button>}
+    </div>
   );
 }
 

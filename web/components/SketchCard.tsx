@@ -60,7 +60,8 @@ export default function SketchCard({
       {/* The link is stretched over the card instead of wrapping it, so the
           heart can sit on top as a sibling. A <button> inside an <a> is invalid
           HTML and taps it would also navigate. */}
-      <Link href={`/sketch/${s.id}`} aria-label={displayName(s)} className="absolute inset-0 z-10" />
+      <Link href={`/sketch/${s.id}`} aria-label={[displayName(s), officialTitle(s)].filter(Boolean).join(" · ")}
+        className="absolute inset-0 z-10 rounded-xl -outline-offset-4" />
       <div className="relative aspect-video border-b-2 border-ink bg-paper2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={s.thumbnail} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />

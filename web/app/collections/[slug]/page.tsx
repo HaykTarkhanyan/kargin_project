@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export async function generateMetadata(
   const { slug } = await params;
   const collection = collectionBySlug(slug);
   if (!collection) return {};
-  return { title: `${collection.name} — Կարգին Արխիվ`, description: collection.description };
+  return pageMetadata(collection.name, collection.description, `/collections/${slug}/`);
 }
 
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {

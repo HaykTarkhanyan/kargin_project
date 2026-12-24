@@ -1,0 +1,67 @@
+{
+  "video_id": "hwnIK9YIZeY",
+  "seq": 703,
+  "kargin_id": 703,
+  "title": "Kargin Haghordum sketch 176 (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "703_Kargin_Haghordum_sketch_176_Hayko_Mko_hwnIK9YIZeY.hy.json",
+    "visual": true
+  },
+  "input_chars": 1183,
+  "gen_sec": 14.04,
+  "prompt_tokens": 1617,
+  "output_tokens": 572,
+  "thoughts_tokens": 1229,
+  "cost_usd": 0.006212,
+  "annotation": {
+    "title_hy": "Առաջին ամուսնական գիշերը Ամստերդամում",
+    "title_en": "First Wedding Night in Amsterdam",
+    "summary_en": "A newlywed couple celebrates their first night together in Amsterdam with a romantic stroll that culminates in an absurd stargazing metaphor.",
+    "summary_detailed_en": "In this sketch, a couple celebrates their first wedding night as tourists in the night streets of Amsterdam. The man, dressed in a flat cap and leather coat, is joined by his blonde wife (played by a male actor in drag). The visual sequence shows them enjoying typical tourist highlights: they ride in a pedicab, stop at a pastry stall, take photos near a stone lion statue, and walk past shop mannequins and a canal while holding white flowers. The man expresses his happiness and asks his wife if she enjoyed the evening. They eventually stop by the water to look up at the stars. The man attempts to be deeply romantic, pointing out specific stars and personifying them. He identifies one star as his wife and the adjacent one as himself. The sentimental moment is undercut by the absurd closing punchline when he points to a star 'on top' of another and identifies it as himself on top of a man named Metso, referencing a bizarre previous encounter.",
+    "keywords_hy": [
+      "Ամստերդամ",
+      "ամուսնական գիշեր",
+      "աստղեր",
+      "ռոմանտիկա",
+      "զբոսաշրջիկ",
+      "մեղրամիս",
+      "Մեծո"
+    ],
+    "keywords_en": [
+      "Amsterdam",
+      "wedding night",
+      "stars",
+      "romance",
+      "tourist",
+      "honeymoon",
+      "Metso"
+    ],
+    "keywords_translit": [
+      "Amsterdam",
+      "amusnakan gisher",
+      "astgher",
+      "romantika",
+      "zbosashrjik",
+      "meghramis",
+      "Metso"
+    ],
+    "catchphrases": [
+      "Էսօր մեր առաջին ամուսնական գիշերն է",
+      "Էդ ես եմ Մեծոյի վրա"
+    ],
+    "topics": [
+      "romance",
+      "leisure_outing"
+    ],
+    "humor_type": [
+      "situational",
+      "absurd"
+    ]
+  }
+}

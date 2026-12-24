@@ -1,12 +1,13 @@
 import { pageMetadata } from "@/lib/meta";
+import { displayName } from "@/lib/title";
 import Link from "next/link";
-import { ALL } from "@/lib/data";
+import { UNIQUE } from "@/lib/data";
 import { Card, BarList } from "@/components/stats/Charts";
 
 // Server component: everything below is computed once at build time from the
 // real payload, so no dataset and no aggregation reaches the client.
 
-const withSongs = ALL.filter((s) => s.songs?.length);
+const withSongs = UNIQUE.filter((s) => s.songs?.length);
 const pairs = withSongs.flatMap((s) => s.songs!.map((song) => ({ s, song })));
 
 function tally(items: string[]): { label: string; value: number }[] {
@@ -110,7 +111,7 @@ export default function SongsPage() {
           .map((s) => (
             <Link key={s.id} href={`/sketch/${s.id}`} className="k-border rounded-lg bg-card px-3 py-2 text-sm hover:bg-paper2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate font-bold">{s.title}</span>
+                <span className="truncate font-bold">{displayName(s)}</span>
                 <span className="shrink-0 rounded bg-korange px-1.5 py-0.5 text-[11px] font-bold text-[#1A1410]">🎵 {s.songs!.length}</span>
               </div>
               <div className="truncate text-xs text-muted">{s.songs!.map((x) => x.artist).join(" · ")}</div>

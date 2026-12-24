@@ -1,14 +1,14 @@
 import { pageMetadata } from "@/lib/meta";
 import { CHANGELOG, type ChangelogItem } from "@/lib/changelog";
-import { ALL } from "@/lib/data";
+import { UNIQUE } from "@/lib/data";
 
-// Server component: ALL is read at build time, so the figures below are real
+// Server component: UNIQUE is read at build time, so the figures below are real
 // and never drift, and none of the dataset reaches the client bundle.
 const COUNTS = {
-  sketches: ALL.length,
-  withText: ALL.filter((s) => s.text).length,
-  sketchesWithSongs: ALL.filter((s) => s.songs?.length).length,
-  songs: ALL.reduce((n, s) => n + (s.songs?.length ?? 0), 0),
+  sketches: UNIQUE.length,
+  withText: UNIQUE.filter((s) => s.text).length,
+  sketchesWithSongs: UNIQUE.filter((s) => s.songs?.length).length,
+  songs: UNIQUE.reduce((n, s) => n + (s.songs?.length ?? 0), 0),
 };
 
 const SUFFIX: Record<NonNullable<ChangelogItem["count"]>, (n: number) => string> = {

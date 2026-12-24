@@ -17,11 +17,14 @@ if (!Array.isArray(ALL) || ALL.length === 0) {
   throw new Error(`sketches.json at ${DATA_PATH} is empty or not a list`);
 }
 
+/** Each recording once: the lists, the filters and /random. Old buttons may still name the others. */
+export const UNIQUE: Sketch[] = ALL.filter((s) => !s.dupOf);
+
 const _byId = new Map(ALL.map((s) => [s.id, s]));
 export const byId = (id: string): Sketch | undefined => _byId.get(id);
 
 export function randomSketch(): Sketch {
-  return ALL[Math.floor(Math.random() * ALL.length)];
+  return UNIQUE[Math.floor(Math.random() * UNIQUE.length)];
 }
 
 /**
@@ -33,13 +36,13 @@ function byFrequency(counts: Map<string, number>): string[] {
   return [...counts].sort((a, b) => b[1] - a[1]).map(([v]) => v);
 }
 
-export const LOCATIONS: string[] = byFrequency(ALL.reduce((m, s) => {
+export const LOCATIONS: string[] = byFrequency(UNIQUE.reduce((m, s) => {
   m.set(s.location, (m.get(s.location) ?? 0) + 1);
   return m;
 }, new Map<string, number>()));
 
 // Top 7 = everyone with 22+ sketches; the tail (≤6 sketches each) isn't worth buttons.
-export const ACTORS: string[] = byFrequency(ALL.reduce((m, s) => {
+export const ACTORS: string[] = byFrequency(UNIQUE.reduce((m, s) => {
   for (const a of s.actors) m.set(a, (m.get(a) ?? 0) + 1);
   return m;
 }, new Map<string, number>())).slice(0, 7);

@@ -1,0 +1,74 @@
+{
+  "video_id": "3ODAcgd8nUU",
+  "seq": 707,
+  "kargin_id": 707,
+  "title": "Kargin Multer - Napy (Hayko Mko)",
+  "model": "gemini-3-flash-preview",
+  "model_short": "flash3",
+  "schema_version": 2,
+  "input_sources": {
+    "title": true,
+    "text": false,
+    "text_common": false,
+    "transcript": "707_Kargin_Multer_-_Napy_Hayko_Mko_3ODAcgd8nUU.hy.json",
+    "visual": true
+  },
+  "input_chars": 2030,
+  "gen_sec": 12.11,
+  "prompt_tokens": 2143,
+  "output_tokens": 713,
+  "thoughts_tokens": 1053,
+  "cost_usd": 0.00637,
+  "annotation": {
+    "title_hy": "Նապաստակը և առյուծի փոսը",
+    "title_en": "The Rabbit and the Lion's Pit",
+    "summary_en": "A rabbit finds a lion trapped in a deep pit and, after confirming the lion is truly helpless and alone, takes the opportunity to humiliate him for past bullying.",
+    "summary_detailed_en": "In this animated sketch set in a cartoon forest, a rabbit (Napo) discovers a lion trapped at the bottom of a deep pit. Initially pretending to be helpful, the rabbit asks about the whereabouts of other forest animals. The lion explains that the bear is looking for honey, the wolf is attending Little Red Riding Hood's grandmother's funeral, and the rest of the animals are at the hospital mocking the elephant's plastic surgery. Realizing the lion is completely isolated and unable to climb out, the rabbit’s demeanor shifts to vengeful mockery. He reminds the lion of a previous incident where the lion and a wolf crashed the rabbit's birthday party and ate the guests. The rabbit then stages an 'unprecedented show' titled 'Nap-Aryuts' (Rabbit-Lion) to humiliate the predator, using a polaroid camera to take photos of the lion's shame. After dropping a barrel and a bomb into the pit for further torment, the rabbit slips and falls into the hole right next to the furious lion. The sketch ends with the rabbit instantly changing his tone and apologizing.",
+    "keywords_hy": [
+      "նապաստակ",
+      "առյուծ",
+      "փոս",
+      "անտառ",
+      "մուլտֆիլմ",
+      "վրեժ",
+      "ծաղր",
+      "ծնունդ",
+      "Կարգին Մուլտեր"
+    ],
+    "keywords_en": [
+      "rabbit",
+      "lion",
+      "pit",
+      "forest",
+      "cartoon",
+      "revenge",
+      "mockery",
+      "birthday",
+      "Kargin Multer"
+    ],
+    "keywords_translit": [
+      "napastak",
+      "aryuts",
+      "p'os",
+      "antar",
+      "multfilm",
+      "vrezh",
+      "tsaghr",
+      "tsnund",
+      "Kargin Multer"
+    ],
+    "catchphrases": [
+      "Գնացել ա Կարմիր գլխարկի տատու թաղմանը:",
+      "Փղի քիթը պլաստիկ օպերացիա են արել, բոլորը գնացել են խնդալու:",
+      "Ճիշտ նկատեցիր՝ որ դուրս գաս:",
+      "Նապաստակը ստորացնում է առյուծին, կամ կարճ ասած՝ նապ-առյուծ:"
+    ],
+    "topics": [
+      "other"
+    ],
+    "humor_type": [
+      "absurd",
+      "situational"
+    ]
+  }
+}

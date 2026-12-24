@@ -1,0 +1,33 @@
+{
+  "video_id": "nDIlino_NSk",
+  "indoor_outdoor": "indoor",
+  "day_night": "day",
+  "people_count": "4",
+  "has_crowd_or_extras": true,
+  "animals": [],
+  "vehicles": [],
+  "location_fine": "military medical board office and waiting room",
+  "character_types": [
+    "identical twins",
+    "army officer",
+    "doctor",
+    "conscript"
+  ],
+  "drag": false,
+  "key_props": [
+    "polo shirts",
+    "stethoscope",
+    "clothes hooks",
+    "chair",
+    "papers"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 2,
+    "repeating_gag": true
+  },
+  "visual_synopsis": "Two identical-looking young men in a blue and a pink polo wait outside a draft medical board and go in one at a time before an officer and a doctor. Between turns they swap shirts, so the same man keeps going in as the other.",
+  "best_frame_ts": "01:19",
+  "confidence": "high",
+  "needs_audio": true
+}

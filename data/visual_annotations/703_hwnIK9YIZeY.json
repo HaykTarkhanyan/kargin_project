@@ -1,0 +1,41 @@
+{
+  "video_id": "hwnIK9YIZeY",
+  "indoor_outdoor": "outdoor",
+  "day_night": "night",
+  "people_count": "2",
+  "has_crowd_or_extras": true,
+  "animals": [
+    "dog"
+  ],
+  "vehicles": [
+    "pedicab",
+    "tram",
+    "bicycle",
+    "canal boat",
+    "car"
+  ],
+  "location_fine": "night streets of amsterdam",
+  "character_types": [
+    "tourist couple",
+    "blonde woman",
+    "pedicab driver",
+    "pastry seller"
+  ],
+  "drag": true,
+  "key_props": [
+    "white flowers",
+    "blonde wig",
+    "flat cap",
+    "leather coat",
+    "shop mannequins"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 6,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "A man in a flat cap and his blonde partner spend an evening in Amsterdam: a pedicab ride, a pastry stall, photos by a stone lion, flowers and a walk along the canal. They end by the water at night, where the romantic talk turns into something that makes them both look up.",
+  "best_frame_ts": "01:41",
+  "confidence": "high",
+  "needs_audio": true
+}

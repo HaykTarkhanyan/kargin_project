@@ -3,7 +3,10 @@ import type { Filters, SortKey } from "./search";
 /** What a search is, as it appears in the address bar, so it can be shared and gone back to. */
 export interface SearchState { q: string; filters: Filters; sort: SortKey }
 
-const LISTS = [["location", "location"], ["actor", "actors"], ["language", "language"]] as const;
+/** Longer than any line anybody remembers; a pasted page of text would only stall the search. */
+export const MAX_QUERY = 200;
+
+const LISTS = [["location", "location"], ["actor", "actors"], ["language", "language"], ["topic", "topics"]] as const;
 const SORTS: SortKey[] = ["views", "newest", "random"];
 
 export function toParams({ q, filters, sort }: SearchState): string {
@@ -22,5 +25,5 @@ export function fromParams(raw: string): SearchState {
     if (values.length) filters[key] = values;
   }
   const sort = p.get("sort") as SortKey;
-  return { q: p.get("q") ?? "", filters, sort: SORTS.includes(sort) ? sort : "views" };
+  return { q: (p.get("q") ?? "").slice(0, MAX_QUERY), filters, sort: SORTS.includes(sort) ? sort : "views" };
 }

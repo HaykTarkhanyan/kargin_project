@@ -1,0 +1,34 @@
+{
+  "video_id": "TY0cLmLbOBE",
+  "indoor_outdoor": "both",
+  "day_night": "day",
+  "people_count": "2",
+  "has_crowd_or_extras": false,
+  "animals": [
+    "goldfish"
+  ],
+  "vehicles": [],
+  "location_fine": "cartoon village house and lake jetty",
+  "character_types": [
+    "plain young woman",
+    "bearded father",
+    "golden fish with a crown"
+  ],
+  "drag": false,
+  "key_props": [
+    "bowl",
+    "armchair",
+    "flower pot",
+    "crown",
+    "jetty"
+  ],
+  "physicality": "talking",
+  "scene_structure": {
+    "settings": 2,
+    "repeating_gag": false
+  },
+  "visual_synopsis": "Cartoon: a father sends his idle, plain daughter to fetch water and she catches a crowned golden fish that offers three wishes. She wastes them on her nose and legs, and the fish scolds her for not simply asking to be beautiful and clever.",
+  "best_frame_ts": "01:39",
+  "confidence": "high",
+  "needs_audio": true
+}

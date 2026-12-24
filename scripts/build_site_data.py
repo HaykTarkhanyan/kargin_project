@@ -40,6 +40,8 @@ def main():
         visual_dir=ROOT / "data" / "visual_annotations",
         neighbors_json=ROOT / "data" / "embeddings" / "top_neighbors.json",
         fan_names_csv=ROOT / "data" / "fan_names.csv",
+        annotations_dir=ROOT / "data" / "text_annotations",
+        title_fixes_csv=ROOT / "data" / "ai_title_fixes.csv",
     )
 
     n = len(sketches)
@@ -73,6 +75,9 @@ def main():
     log.info("fan names: %d sketches show one; %d second uploads hidden behind their main one",
              sum(1 for s in sketches if s.get("fanName")), sum(1 for s in sketches if s.get("dupOf")))
 
+    log.info("AI titles: %d sketches with no other name; topics: %d sketches",
+             sum(1 for s in sketches if s.get("aiTitle")), sum(1 for s in sketches if s.get("topics")))
+
     # Surface unmapped actor tokens so the allowlist can be tightened (REQUIRED per spec 7.1).
     leftover = Counter(tok for s in sketches for tok in s["rolesNames"].split(", ") if tok and tok not in ACTOR_ALLOWLIST)
     log.info("top non-allowlist tokens in roles: %s", leftover.most_common(15))
@@ -88,7 +93,8 @@ def main():
     log.info("wrote %s (%.1f KB): %d sketches with timed lines; %d of %d typed lines have a time",
              lines_out, lines_out.stat().st_size / 1024, len(lines), sum(t is not None for t, _ in typed), len(typed))
 
-    stats = build_stats(sketches)
+    # each recording once, or the counts disagree with the pages they link to
+    stats = build_stats([s for s in sketches if not s.get("dupOf")])
     stats_out = OUT.parent / "stats.json"
     _atomic_write(stats_out, json.dumps(stats, ensure_ascii=False))
     log.info("wrote %s (%.1f KB)", stats_out, stats_out.stat().st_size / 1024)
