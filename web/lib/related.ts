@@ -23,12 +23,15 @@ function byId(all: Sketch[]): Map<string, Sketch> {
   return _byId;
 }
 
+/** The same recording, whichever of its uploads. */
+const same = (a: Sketch, b: Sketch) => (a.dupOf ?? a.id) === (b.dupOf ?? b.id);
+
 /** Actor-overlap ranking, rare co-stars weighted highest. The fallback since 2026-06. */
 function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<string>): Sketch[] {
   const freq = actorFreq(all);
 
   const scored = all
-    .filter((s) => s.id !== target.id && !exclude.has(s.id))
+    .filter((s) => !same(s, target) && !s.dupOf && !exclude.has(s.id))
     .map((s) => {
       let score = 0;
       for (const a of target.actors) if (s.actors.includes(a)) score += 1 / (freq[a] || 1);
@@ -45,7 +48,7 @@ function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<str
 
   const have = new Set([...exclude, ...hits.map((s) => s.id)]);
   const fill = all
-    .filter((s) => s.id !== target.id && !have.has(s.id))
+    .filter((s) => !same(s, target) && !s.dupOf && !have.has(s.id))
     .sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0))
     .slice(0, limit - hits.length);
   return [...hits, ...fill];
@@ -65,7 +68,7 @@ export function related(target: Sketch, all: Sketch[], limit = 6): Sketch[] {
   const lookup = byId(all);
   const semantic = (target.similar ?? [])
     .map((n) => lookup.get(n.id))
-    .filter((s): s is Sketch => s !== undefined && s.id !== target.id)
+    .filter((s): s is Sketch => s !== undefined && !s.dupOf && !same(s, target))
     .slice(0, limit);
 
   if (semantic.length >= limit) return semantic;

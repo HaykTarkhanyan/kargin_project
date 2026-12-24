@@ -33,6 +33,19 @@ export interface Sketch {
    * archive simply has no twin for them, and `related()` fills from actors.
    */
   similar?: { id: string; score: number }[];
+  /**
+   * What fans call it, from the titles of re-uploads the audio match recognised
+   * (data/fan_names.csv, DECISIONS.md #25). The official title is only a number for 598
+   * of the 702. Show it through displayName(), never alone: it is not KarginTV's name.
+   */
+  fanName?: string;
+  /** Other fan spellings, ";"-separated. For search only. */
+  alsoKnownAs?: string;
+  /**
+   * Set on a second upload of a recording: the id of the one to show. Lists, search and
+   * counts skip these; their own pages stay, because people have linked to them.
+   */
+  dupOf?: string;
 }
 
 /**

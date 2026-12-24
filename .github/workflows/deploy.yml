@@ -37,7 +37,7 @@ jobs:
         run: PYTHONPATH=scripts uv run python scripts/build_collections.py
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24        # 20 reached its end of life on 2026-04-30
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci

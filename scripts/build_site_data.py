@@ -7,6 +7,8 @@ from pathlib import Path
 
 from kargin_build.assemble import build_all, ACTOR_ALLOWLIST
 from kargin_build.stats import build_stats
+from kargin_build.timing import build_lines
+from kargin_build.transcripts import load_transcripts
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "public" / "data" / "sketches.json"
@@ -37,6 +39,7 @@ def main():
         transcripts_dir=ROOT / "data" / "transcripts",
         visual_dir=ROOT / "data" / "visual_annotations",
         neighbors_json=ROOT / "data" / "embeddings" / "top_neighbors.json",
+        fan_names_csv=ROOT / "data" / "fan_names.csv",
     )
 
     n = len(sketches)
@@ -67,6 +70,9 @@ def main():
              "(%d sketches have none and fall back to actor overlap)",
              len(with_sim), n_sim, n - len(with_sim))
 
+    log.info("fan names: %d sketches show one; %d second uploads hidden behind their main one",
+             sum(1 for s in sketches if s.get("fanName")), sum(1 for s in sketches if s.get("dupOf")))
+
     # Surface unmapped actor tokens so the allowlist can be tightened (REQUIRED per spec 7.1).
     leftover = Counter(tok for s in sketches for tok in s["rolesNames"].split(", ") if tok and tok not in ACTOR_ALLOWLIST)
     log.info("top non-allowlist tokens in roles: %s", leftover.most_common(15))
@@ -74,6 +80,13 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     _atomic_write(OUT, json.dumps(sketches, ensure_ascii=False, indent=None))
     log.info("wrote %s (%.1f KB)", OUT, OUT.stat().st_size / 1024)
+
+    lines = build_lines(sketches, load_transcripts(ROOT / "data" / "transcripts", with_events=True))
+    lines_out = OUT.parent / "lines.json"
+    _atomic_write(lines_out, json.dumps(lines, ensure_ascii=False, separators=(",", ":")))
+    typed = [x for v in lines.values() for x in v.get("text", [])]
+    log.info("wrote %s (%.1f KB): %d sketches with timed lines; %d of %d typed lines have a time",
+             lines_out, lines_out.stat().st_size / 1024, len(lines), sum(t is not None for t, _ in typed), len(typed))
 
     stats = build_stats(sketches)
     stats_out = OUT.parent / "stats.json"

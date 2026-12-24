@@ -1,12 +1,12 @@
 import type { Sketch } from "./types";
-import { ALL } from "./data";
+import { ALL, UNIQUE } from "./data";
 
 export function getActorNames(): string[] {
   return [...new Set(ALL.flatMap((s) => s.actors))].sort();
 }
 
 export function getSketchesForActor(name: string): Sketch[] {
-  return ALL.filter((s) => s.actors.includes(name));
+  return UNIQUE.filter((s) => s.actors.includes(name));
 }
 
 /** Returns co-star counts for an actor, sorted descending. */

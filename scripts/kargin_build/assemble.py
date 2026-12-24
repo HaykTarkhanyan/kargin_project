@@ -6,6 +6,7 @@ from .songs import load_songs
 from .transcripts import load_transcripts, novelty
 from .visual import load_visual
 from .neighbors import load_neighbors
+from .fan_names import load_fan_names
 
 # Seed from the known cast; refined empirically from top non-allowlist tokens (Task 4).
 ACTOR_ALLOWLIST = {
@@ -97,11 +98,32 @@ def row_to_sketch(row, allowlist, typos, songs=None, transcripts=None, visual=No
     return out
 
 
+def mark_duplicates(sketches, duplicate_of):
+    """Point every second upload of a recording at the one to show: the most viewed.
+
+    duplicate_of: {id: [ids]} from the symmetric `duplicate_of` column. A marked sketch
+    keeps its page and its data; lists, search and the counts show the recording once."""
+    by_id = {s["id"]: s for s in sketches}
+    for s in sketches:
+        group = [s["id"], *[d for d in duplicate_of.get(s["id"], []) if d in by_id]]
+        if len(group) < 2:
+            continue
+        best = max(group, key=lambda v: (by_id[v]["viewCount"] or 0, v))
+        if best != s["id"]:
+            s["dupOf"] = best
+        # one recording, one name: a fan copy was matched to only one of the uploads
+        for field in ("fanName", "alsoKnownAs"):
+            have = next((by_id[v][field] for v in group if by_id[v].get(field)), None)
+            if have:
+                s[field] = have
+
+
 _METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date"]
 
 
 def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_TYPOS,
-              songs_csv=None, transcripts_dir=None, visual_dir=None, neighbors_json=None):
+              songs_csv=None, transcripts_dir=None, visual_dir=None, neighbors_json=None,
+              fan_names_csv=None):
     k = pd.read_csv(kargin_csv)
     m = pd.read_csv(metadata_csv)
     missing = [c for c in _METADATA_COLS if c not in m.columns]
@@ -123,6 +145,15 @@ def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_T
     neighbors = load_neighbors(neighbors_json) if neighbors_json else {}
     sketches = [row_to_sketch(r, allowlist, typos, songs, transcripts, visual, neighbors)
                 for _, r in df.iterrows()]
+    names = load_fan_names(fan_names_csv) if fan_names_csv else {}
+    stray = set(names) - {s["id"] for s in sketches}
+    if stray:
+        raise ValueError(f"fan names for ids that are not sketches: {sorted(stray)[:10]}")  # loud fail
+    for s in sketches:
+        s.update(names.get(s["id"], {}))
+    if "duplicate_of" in df.columns:
+        mark_duplicates(sketches, {v: [extract_video_id(u) for u in _s(d).split(";") if u.strip()]
+                                   for v, d in zip(df["video_id"], df["duplicate_of"])})
     # A neighbour id that is not itself a sketch would silently vanish in the UI.
     known = {s["id"] for s in sketches}
     dangling = {n["id"] for s in sketches for n in s.get("similar", [])} - known

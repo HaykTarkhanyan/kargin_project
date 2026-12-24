@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ALL } from "@/lib/data";
+import { useSketches } from "@/lib/useSketches";
+import { displayName } from "@/lib/title";
 import { normalize } from "@/lib/normalize";
 import { formatDuration, formatViews } from "@/lib/format";
 import type { Sketch } from "@/lib/types";
@@ -17,7 +18,7 @@ function rowText(s: Sketch): string {
   let v = haystack.get(s);
   if (v === undefined) {
     v = normalize([
-      s.title, s.text, s.textCommon, s.actorsRaw, s.rolesNames, s.location,
+      s.title, s.fanName ?? "", s.alsoKnownAs ?? "", s.text, s.textCommon, s.actorsRaw, s.rolesNames, s.location,
       s.visual?.synopsis ?? "", s.visual?.locationFine ?? "",
       (s.songs ?? []).map((g) => `${g.artist} ${g.title}`).join(" "),
     ].join(" "));
@@ -64,6 +65,17 @@ function download(name: string, body: string, mime: string) {
 const csvCell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
 export default function DataTable() {
+  const { sketches, failed, retry } = useSketches();
+  if (sketches) return <Table ALL={sketches} />;
+  return (
+    <p className="text-muted" role="status">
+      {failed ? "Աղյուսակը չբեռնվեց։ " : "Բեռնում ենք աղյուսակը…"}
+      {failed && <button onClick={retry} className="font-bold underline">Նորից փորձել</button>}
+    </p>
+  );
+}
+
+function Table({ ALL }: { ALL: Sketch[] }) {
   const [q, setQ] = useState("");
   const [loc, setLoc] = useState("");
   const [actor, setActor] = useState("");
@@ -73,8 +85,8 @@ export default function DataTable() {
   const [dir, setDir] = useState<Dir>("desc");
   const [limit, setLimit] = useState(PAGE);
 
-  const locations = useMemo(() => [...new Set(ALL.map((s) => s.location))].sort(), []);
-  const actors = useMemo(() => [...new Set(ALL.flatMap((s) => s.actors))].sort(), []);
+  const locations = useMemo(() => [...new Set(ALL.map((s) => s.location))].sort(), [ALL]);
+  const actors = useMemo(() => [...new Set(ALL.flatMap((s) => s.actors))].sort(), [ALL]);
 
   const rows = useMemo(() => {
     const needle = normalize(q);
@@ -97,7 +109,7 @@ export default function DataTable() {
       if (typeof x === "number" && typeof y === "number") return (x - y) * sign;
       return String(x).localeCompare(String(y), "hy") * sign;
     });
-  }, [q, loc, actor, only, sort, dir]);
+  }, [ALL, q, loc, actor, only, sort, dir]);
 
   const toggleSort = (k: SortKey) => {
     if (k === sort) setDir(dir === "asc" ? "desc" : "asc");
@@ -106,7 +118,7 @@ export default function DataTable() {
   };
 
   const exportRows = () => rows.map((s) => ({
-    id: s.id, seq: s.seq, title: s.title, url: s.url, location: s.location,
+    id: s.id, seq: s.seq, title: s.title, fanName: s.fanName ?? "", sameAs: s.dupOf ?? "", url: s.url, location: s.location,
     actors: s.actors.join("|"), roles: s.rolesNames, languages: s.languages.join("|"),
     durationSec: s.durationSec, viewCount: s.viewCount, uploadDate: s.uploadDate,
     textCommon: s.textCommon, text: s.text,
@@ -186,7 +198,7 @@ export default function DataTable() {
                 <td className="px-2 py-2 text-right tabular-nums text-muted">{s.seq ?? "—"}</td>
                 <td className="px-2 py-2">
                   <Link href={`/sketch/${s.id}`} className="font-semibold underline-offset-2 hover:underline">
-                    {s.title}
+                    {displayName(s)}
                   </Link>
                   {s.textCommon && <div className="truncate text-xs text-muted">«{s.textCommon}»</div>}
                 </td>

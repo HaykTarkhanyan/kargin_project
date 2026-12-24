@@ -37,7 +37,7 @@ export default function HeartButton({
         big ? "min-h-11 gap-2 px-4 text-sm font-bold" : "h-9 w-9 text-base"
       } ${hearted ? "bg-kred text-white" : "bg-surface/90 hover:bg-surface"}`}
     >
-      <span aria-hidden>{hearted ? "❤️" : "🤍"}</span>
+      <span aria-hidden className={big ? "text-lg leading-none" : "text-xl leading-none"}>{hearted ? "♥" : "♡"}</span>
       {big && <span>{hearted ? "Սիրածներումս է" : "Սիրում եմ"}</span>}
     </button>
   );

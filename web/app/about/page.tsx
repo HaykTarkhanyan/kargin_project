@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { BOT_URL, BOT_USERNAME } from "@/lib/site";
 import { ALL } from "@/lib/data";
@@ -7,6 +8,8 @@ import { ALL } from "@/lib/data";
  * DECISIONS.md — nothing is stated from memory. Where a stage was evaluated but
  * not used (Gemini STT), the page says so rather than implying it ran.
  */
+export const metadata = pageMetadata("Մասին", "Ինչ է Կարգին Արխիվը և ինչպես է այն պատրաստված։", "/about/");
+
 export default function About() {
   const total = ALL.length;
   const withText = ALL.filter((s) => s.text).length;

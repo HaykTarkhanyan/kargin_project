@@ -65,7 +65,7 @@ def novelty(curated, transcript):
     return new / len(sents)
 
 
-def load_transcripts(dir_path):
+def load_transcripts(dir_path, with_events=False):
     """{video_id: {text, source, events, armenianChars}}.
 
     Returns {} when the directory is absent -- transcripts are an optional,
@@ -95,4 +95,6 @@ def load_transcripts(dir_path):
             "events": d.get("n_events", 0),
             "armenianChars": arm,
         }
+        if with_events:                 # for timing.py; never shipped as is
+            out[vid]["timeline"] = [(e["start"], e["text"]) for e in d.get("events") or [] if e["text"].strip()]
     return out

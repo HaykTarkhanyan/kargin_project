@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Sketch } from "./types";
 import { dialogueLines } from "./segments";
 import { formatDuration } from "./format";
+import { displayName, officialTitle } from "./title";
 
 const SITE_NAME = "Կարգին Արխիվ";
 /** Search engines and chat previews cut descriptions at about this length. */
@@ -24,6 +25,7 @@ export function clip(text: string, max = MAX): string {
  */
 export function sketchDescription(s: Sketch): string {
   const facts = [
+    officialTitle(s) ?? "",
     s.actors.length ? `Դերասաններ՝ ${s.actors.join(", ")}` : "",
     s.durationSec ? `տևողությունը՝ ${formatDuration(s.durationSec)}` : "",
   ].filter(Boolean).join(" · ");
@@ -34,17 +36,28 @@ export function sketchDescription(s: Sketch): string {
 }
 
 export function sketchMetadata(s: Sketch): Metadata {
-  const title = `${s.title} — ${SITE_NAME}`;
+  const title = `${displayName(s)} — ${SITE_NAME}`;
   const description = sketchDescription(s);
   // hqdefault exists for every video; maxresdefault is missing on the old SD uploads.
-  const image = { url: `https://img.youtube.com/vi/${s.videoId}/hqdefault.jpg`, width: 480, height: 360, alt: s.title };
+  const image = { url: `https://img.youtube.com/vi/${s.videoId}/hqdefault.jpg`, width: 480, height: 360, alt: displayName(s) };
   return {
     title,
     description,
     openGraph: {
       type: "video.other", siteName: SITE_NAME, locale: "hy_AM",
-      title: s.title, description, url: `/sketch/${s.id}/`, images: [image],
+      title: displayName(s), description, url: `/sketch/${s.dupOf ?? s.id}/`, images: [image],
     },
-    twitter: { card: "summary_large_image", title: s.title, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: displayName(s), description, images: [image.url] },
+    // two uploads of one recording: search engines should keep the main one
+    ...(s.dupOf ? { alternates: { canonical: `/sketch/${s.dupOf}/` } } : {}),
+  };
+}
+
+/** Title, description and share preview for an ordinary page. */
+export function pageMetadata(name: string, description: string, path: string): Metadata {
+  return {
+    title: `${name} — ${SITE_NAME}`,
+    description,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "hy_AM", title: name, description, url: path },
   };
 }

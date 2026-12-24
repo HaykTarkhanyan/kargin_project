@@ -6,6 +6,45 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #25 - The site leads with fan names, times its dialogue, and loads the archive after the page
+
+**Date:** 2026-12-24 · **Status:** active. Made by Claude while the owner was away ("I won't
+be reviewing ... do good work"), so any of it may be reopened.
+
+**Decision.**
+1. **Names.** `data/fan_names.csv` gives 331 number-only sketches the name fans use, taken
+   from the titles of re-uploads the audio match recognised. The site shows it first, with
+   the official title small beneath and labelled as a fan name. Other spellings are only
+   searchable. One name per sketch was picked by reading all of them; upload noise and jokes
+   about assault were left out.
+2. **Seconds.** `kargin_build/timing.py` places the hand-typed lines on the timed machine
+   transcript of the same sketch. A placed line gets a button that plays from there.
+3. **One recording, one entry.** 24 second uploads carry `dupOf` (the most viewed upload)
+   and are left out of lists, search and counts. Their pages stay, with a canonical link.
+4. **Loading.** The home page's first 48 cards are in its HTML, and `sketches.json` is
+   fetched afterwards. What only sketch pages need goes to `lines.json`, which no list loads.
+5. **The search is in the address bar**, and is logged once typing rests for 1.5 s.
+
+**Why.**
+- 598 of 702 titles say nothing, and a visitor who typed "gna fr" for sketch 657 got nothing.
+  For 248 of the 331 names, a word of the name is in the sketch's own dialogue.
+- Timing was tested against a control: 792 of 1,190 usable lines found their moment (67%),
+  against 10 (0.8%) in another sketch's transcript.
+- The home page said only "loading" until 793 KB of JavaScript (2.6 MB unpacked) had
+  arrived, and the archive is about to grow.
+- 228 of 896 logged searches were one or two letters on the way to a word.
+
+**Alternatives rejected.** Replacing the official titles: they are how KarginTV and YouTube
+name the videos. Showing a time only on the machine transcript: 142 sketches have better,
+hand-typed lines. YouTube's player API for seeking: a script on every page, and it can't
+start a video the visitor hasn't played. Deleting the duplicate rows: their URLs are shared.
+
+**What would change this.** Reports of wrong names or times through the site's own "report a
+mistake" box. An archive so large that the fetched file itself is slow: then split search
+text from card data.
+
+---
+
 ## #24 - Candidates are saved locally before triage, and dead ones leave the queue
 
 **Date:** 2026-12-24 · **Status:** active

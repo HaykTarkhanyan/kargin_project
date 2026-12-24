@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { ALL } from "@/lib/data";
 import { Card, BarList } from "@/components/stats/Charts";
@@ -52,6 +53,8 @@ const positions = tally(
 const distinctTracks = new Set(pairs.map((p) => `${p.song.artist}|${p.song.title}`)).size;
 const distinctArtists = new Set(pairs.map((p) => p.song.artist)).size;
 const totalMoments = pairs.reduce((n, p) => n + p.song.at.length, 0);
+
+export const metadata = pageMetadata("Երաժշտություն", "Ինչ երաժշտություն է հնչում Կարգին սքեթչերում, և որ վայրկյանին։", "/songs/");
 
 export default function SongsPage() {
   const stat: [string, string, string][] = [

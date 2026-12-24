@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Sketch } from "@/lib/types";
 import { formatViews, formatDuration } from "@/lib/format";
-import { dialogueLines } from "@/lib/segments";
+import { curatedLines, transcriptLines, type TimedLine } from "@/lib/lines";
+import { displayName, officialTitle } from "@/lib/title";
+import { OTHER_LOCATION } from "@/lib/facets";
 import { related } from "@/lib/related";
 import { ALL } from "@/lib/data";
 import CopyButton from "./CopyButton";
@@ -12,23 +14,28 @@ import HeartButton from "./HeartButton";
 import { SITE_ORIGIN } from "@/lib/site";
 import { collectionsForSketch } from "@/lib/collections";
 import SongList from "./SongList";
+import SketchPlayer from "./SketchPlayer";
+import SeekButton from "./SeekButton";
 
 export default function WatchView({ s }: { s: Sketch }) {
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-1 gap-0 p-4 sm:p-6 md:grid-cols-[1.35fr_1fr]">
       <div className="md:border-r-2 md:border-ink md:pr-6">
-        <div className="aspect-video overflow-hidden rounded-lg k-border k-shadow">
-          <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${s.videoId}`}
-            title={s.title} allowFullScreen
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
-        </div>
+        <SketchPlayer videoId={s.videoId} title={s.title} />
+        <h1 className="mt-5 text-2xl font-extrabold leading-tight">{displayName(s)}</h1>
+        {officialTitle(s) && (
+          <p className="mt-1 text-xs font-semibold text-muted">
+            <span title="Այսպես են այս սքեթչն անվանում երկրպագուներն իրենց տեսանյութերում">երկրպագուների տված անունը</span> · {officialTitle(s)}
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap gap-2.5">
           <a className="k-border rounded-lg bg-korange px-4 py-2.5 text-sm font-bold" href={s.url} target="_blank" rel="noreferrer">▶ Դիտել YouTube-ում</a>
-          <ShareButton url={`${SITE_ORIGIN}/sketch/${s.id}/`} title={s.title} />
+          <ShareButton url={`${SITE_ORIGIN}/sketch/${s.id}/`} title={displayName(s)} />
           <HeartButton sketchId={s.id} source="watch" size="lg" />
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-4 border-t-2 border-ink pt-5 text-sm">
-          <Meta k="Վայր" v={<span className="rounded-full bg-kblue px-2.5 py-0.5 font-bold text-white">{s.location}</span>} />
+          {s.location !== OTHER_LOCATION &&
+            <Meta k="Վայր" v={<span className="rounded-full bg-kblue px-2.5 py-0.5 font-bold text-white">{s.location}</span>} />}
           <Meta k="Տևողություն" v={formatDuration(s.durationSec)} />
           <Meta k="Դիտումներ" v={formatViews(s.viewCount)} />
           <Meta k="Վերբեռնված" v={s.uploadDate || "—"} />
@@ -49,7 +56,7 @@ export default function WatchView({ s }: { s: Sketch }) {
           {s.actors.map((a) => (
             <Link key={a} href={`/actor/${encodeURIComponent(a)}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-surface px-3 text-xs font-bold hover:bg-ink hover:text-paper">{a}</Link>
           ))}
-          {s.location !== "Այլ" && (
+          {s.location !== OTHER_LOCATION && (
             <Link href={`/?location=${encodeURIComponent(s.location)}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-kblue bg-kblue px-3 text-xs font-bold text-white">📍 {s.location}</Link>
           )}
           {collectionsForSketch(s.id).map((c) => (
@@ -60,27 +67,27 @@ export default function WatchView({ s }: { s: Sketch }) {
         {s.text && (
           <div className="mb-4">
             <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
-              <span className="font-display text-base tracking-wide">💬 ԵՐԿԽՈՍՈՒԹՅՈՒՆ</span>
+              <span className="whitespace-nowrap font-display text-base tracking-wide">💬 ԵՐԿԽՈՍՈՒԹՅՈՒՆ</span>
               <span className="text-[11px] font-semibold text-muted">ձեռքով համադրված</span>
             </div>
-            <LineList lines={dialogueLines(s.text)} all="Ամբողջ երկխոսությունը" />
+            <LineList lines={curatedLines(s)} all="Ամբողջ երկխոսությունը" />
           </div>
         )}
         {s.transcript && (
           <div className="mb-4">
             <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
-              <span className="font-display text-base tracking-wide">🤖 ՎԵՐԾԱՆՈՒՄ</span>
+              <span className="whitespace-nowrap font-display text-base tracking-wide">🤖 ՎԵՐԾԱՆՈՒՄ</span>
               <span className="text-[11px] font-semibold text-muted">
                 ավտոմատ ձայնաճանաչում — հնարավոր են սխալներ
               </span>
             </div>
-            <LineList lines={s.transcript.text.split("\n").filter(Boolean)} all="Ամբողջ վերծանումը" />
+            <LineList lines={transcriptLines(s)} all="Ամբողջ վերծանումը" />
           </div>
         )}
         {s.visual && (
           <div className="mb-4">
             <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
-              <span className="font-display text-base tracking-wide">🎬 ՏԵՍԱՐԱՆԸ</span>
+              <span className="whitespace-nowrap font-display text-base tracking-wide">🎬 ՏԵՍԱՐԱՆԸ</span>
               <span className="text-[11px] font-semibold text-muted">
                 AI-ի նկարագրությունը կադրերից, անգլերեն
               </span>
@@ -126,21 +133,29 @@ const HEAD_LINES = 8;
  * the swipe meant to scroll the page. A native <details> caps the height the
  * same way with no nested scroller and no JavaScript.
  */
-function LineList({ lines, all }: { lines: string[]; all: string }) {
+function LineList({ lines, all }: { lines: TimedLine[]; all: string }) {
   const rest = lines.slice(HEAD_LINES);
   return (
     <div className="space-y-1 rounded-md border-2 border-ink/25 bg-surface px-3 py-2.5 text-sm leading-relaxed">
-      {lines.slice(0, HEAD_LINES).map((line, i) => <p key={i}>{line}</p>)}
+      {lines.slice(0, HEAD_LINES).map((line, i) => <Line key={i} line={line} />)}
       {rest.length > 0 && (
         <details className="group">
           <summary className="flex min-h-11 cursor-pointer list-none items-center text-[11px] font-extrabold uppercase tracking-wider text-kred [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">▾ {all} ({lines.length} տող)</span>
             <span className="hidden group-open:inline">▴ Կրճատել</span>
           </summary>
-          <div className="space-y-1">{rest.map((line, i) => <p key={i}>{line}</p>)}</div>
+          <div className="space-y-1">{rest.map((line, i) => <Line key={i} line={line} />)}</div>
         </details>
       )}
     </div>
+  );
+}
+function Line({ line }: { line: TimedLine }) {
+  return (
+    <p className="flex items-start justify-between gap-2">
+      <span>{line.text}</span>
+      {line.at !== undefined && <SeekButton at={line.at} />}
+    </p>
   );
 }
 function Meta({ k, v }: { k: string; v: React.ReactNode }) {

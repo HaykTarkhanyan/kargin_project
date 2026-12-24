@@ -1,6 +1,10 @@
+import { pageMetadata } from "@/lib/meta";
 import { STATS } from "@/lib/stats-data";
+import { UNIQUE } from "@/lib/data";
 import { Card, BarList, Scatter, Heatmap, TrendLine, WordField, StackedBar } from "@/components/stats/Charts";
 import { formatViews } from "@/lib/format";
+
+export const metadata = pageMetadata("Վիճակագրություն", "Կարգին սքեթչերը թվերով՝ դերասաններ, վայրեր, դիտումներ, բառեր։", "/stats/");
 
 export default function StatsPage() {
   const s = STATS;
@@ -9,7 +13,7 @@ export default function StatsPage() {
       <h1 className="mb-4 font-display text-4xl">Վիճակագրություն</h1>
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {[["702", "սքեթչ"], [`${s.totals.hours}ժ`, "ընդհանուր"], [formatViews(s.totals.views), "դիտում"], [`${s.totals.actors}`, "դերասան"], ["10", "ամիս"]].map(([n, l], i) => (
+        {[[String(UNIQUE.length), "սքեթչ"], [`${s.totals.hours}ժ`, "ընդհանուր"], [formatViews(s.totals.views), "դիտում"], [`${s.totals.actors}`, "դերասան"], ["10", "ամիս"]].map(([n, l], i) => (
           <div key={l} className="k-border k-shadow rounded-lg bg-card p-3"><div className="font-display text-2xl" style={{ color: ["#D90012", "#0033A0", "#F2A800", "#D90012", "#0033A0"][i] }}>{n}</div><div className="text-[10px] font-bold uppercase tracking-widest text-muted">{l}</div></div>
         ))}
       </div>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Sketch } from "@/lib/types";
 import { formatViews, formatDuration } from "@/lib/format";
 import { segmentsFor, matchedFirst } from "@/lib/segments";
+import { displayName, officialTitle } from "@/lib/title";
+import { OTHER_LOCATION } from "@/lib/facets";
 import Highlight from "./Highlight";
 import HeartButton from "./HeartButton";
 
@@ -58,11 +60,12 @@ export default function SketchCard({
       {/* The link is stretched over the card instead of wrapping it, so the
           heart can sit on top as a sibling. A <button> inside an <a> is invalid
           HTML and taps it would also navigate. */}
-      <Link href={`/sketch/${s.id}`} aria-label={s.title} className="absolute inset-0 z-10" />
+      <Link href={`/sketch/${s.id}`} aria-label={displayName(s)} className="absolute inset-0 z-10" />
       <div className="relative aspect-video border-b-2 border-ink bg-paper2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={s.thumbnail} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        <span className="absolute left-2 top-2 rounded-full bg-kblue px-2.5 py-1 text-[11px] font-bold text-white">{s.location}</span>
+        {s.location !== OTHER_LOCATION &&
+          <span className="absolute left-2 top-2 rounded-full bg-kblue px-2.5 py-1 text-[11px] font-bold text-white">{s.location}</span>}
         <div className="absolute right-2 top-2 z-20">
           <HeartButton sketchId={s.id} source="card" />
         </div>
@@ -75,7 +78,10 @@ export default function SketchCard({
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-2 font-bold leading-snug">{s.title}</div>
+        <div className="mb-2 font-bold leading-snug">
+          {displayName(s)}
+          {officialTitle(s) && <div className="mt-0.5 text-[11px] font-semibold text-muted">{officialTitle(s)}</div>}
+        </div>
 
         {/* line-clamp keeps an unusually long catchphrase from setting the
             height of every card in its grid row. */}

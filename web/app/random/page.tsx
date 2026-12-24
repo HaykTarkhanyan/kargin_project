@@ -1,13 +1,7 @@
-"use client";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { ALL } from "@/lib/data";
+import RandomRedirect from "@/components/RandomRedirect";
+import { UNIQUE } from "@/lib/data";
+import { pageMetadata } from "@/lib/meta";
 
-export default function RandomPage() {
-  const router = useRouter();
-  useEffect(() => {
-    const s = ALL[Math.floor(Math.random() * ALL.length)];
-    router.replace(`/sketch/${s.id}`);
-  }, [router]);
-  return <p className="p-10 text-center text-muted">Բացում ենք պատահական սքեթչ…</p>;
-}
+export const metadata = pageMetadata("Պատահական սքեթչ", "Բացիր մի պատահական Կարգին սքեթչ։", "/random/");
+
+export default function RandomPage() { return <RandomRedirect ids={UNIQUE.map((s) => s.id)} />; }

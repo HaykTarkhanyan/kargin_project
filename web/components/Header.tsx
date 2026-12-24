@@ -45,13 +45,13 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav className="border-t-2 border-ink bg-paper xl:hidden">
+        <nav className="grid grid-cols-2 border-t-2 border-ink bg-paper xl:hidden">
           {NAV.map(([href, label]) => (
             <Link
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center border-b border-ink/20 px-4 text-sm font-semibold last:border-b-0 hover:bg-paper2"
+              className="flex min-h-12 items-center border-b border-ink/20 px-4 text-sm font-semibold odd:border-r hover:bg-paper2"
             >
               {label}
             </Link>

@@ -13,7 +13,7 @@ export { normalize };
 
 // Field weights: catchphrase + title rank highest, then dialogue, then people/place.
 const FIELDS: Array<[keyof Sketch, number]> = [
-  ["textCommon", 5], ["title", 4], ["text", 3], ["actorsRaw", 2], ["rolesNames", 1], ["location", 1],
+  ["textCommon", 5], ["fanName", 5], ["title", 4], ["alsoKnownAs", 4], ["text", 3], ["actorsRaw", 2], ["rolesNames", 1], ["location", 1],
 ];
 
 // Below curated dialogue (3): a transcript is machine output, so a hit in it is
@@ -74,6 +74,7 @@ function durationOk(sec: number | null, bucket?: Filters["duration"]): boolean {
 }
 
 function passesFilters(s: Sketch, f: Filters): boolean {
+  if (s.dupOf) return false;                 // the same recording is already in the results
   if (f.location?.length && !f.location.includes(s.location)) return false;
   if (f.actors?.length && !f.actors.some((a) => s.actors.includes(a))) return false;
   if (f.language?.length && !f.language.some((l) => s.languages.includes(l))) return false;
@@ -124,6 +125,22 @@ function getIndex(s: Sketch): SketchIndex {
   idx = { combined: normalize(parts.join(" ")), fields };
   _indexCache.set(s, idx);
   return idx;
+}
+
+/**
+ * Index the archive ahead of the first search, a few sketches at a time so the page stays
+ * responsive. Left to the first keystroke, all 702 were transliterated in one go and the
+ * box froze under the visitor's fingers. Returns a function that stops it.
+ */
+export function warmIndex(data: Sketch[], step = 20): () => void {
+  let i = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  const next = () => {
+    for (const end = Math.min(i + step, data.length); i < end; i++) getIndex(data[i]);
+    if (i < data.length) timer = setTimeout(next, 0);
+  };
+  timer = setTimeout(next, 0);
+  return () => clearTimeout(timer);
 }
 
 // ---------------------------------------------------------------------------

@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getActorNames, getSketchesForActor, getCoStars } from "@/lib/actors";
 import { formatViews } from "@/lib/format";
+import { pageMetadata } from "@/lib/meta";
 import SketchGrid from "@/components/SketchGrid";
 
 /** Cards drawn on an actor page before deferring to search. */
@@ -11,6 +13,12 @@ export function generateStaticParams() {
   // Return raw Armenian strings — Next.js handles URL-encoding in the output path.
   // Do NOT encodeURIComponent here; that would cause double-encoding at build time.
   return getActorNames().map((name) => ({ name }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ name: string }> }): Promise<Metadata> {
+  const name = decodeURIComponent((await params).name);
+  return pageMetadata(name, `${name}. բոլոր ${getSketchesForActor(name).length} սքեթչերը Կարգին Արխիվում։`,
+    `/actor/${encodeURIComponent(name)}/`);
 }
 
 export default async function ActorPage({ params }: { params: Promise<{ name: string }> }) {

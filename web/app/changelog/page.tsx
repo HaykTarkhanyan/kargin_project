@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/meta";
 import { CHANGELOG, type ChangelogItem } from "@/lib/changelog";
 import { ALL } from "@/lib/data";
 
@@ -16,6 +17,8 @@ const SUFFIX: Record<NonNullable<ChangelogItem["count"]>, (n: number) => string>
   sketches: (n) => `${n} սքեթչ`,
   withText: (n) => `${n} սքեթչում`,
 };
+
+export const metadata = pageMetadata("Նորություններ", "Ինչ է փոխվել Կարգին Արխիվում։", "/changelog/");
 
 export default function Changelog() {
   return (
