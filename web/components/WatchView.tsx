@@ -6,7 +6,7 @@ import { displayName, nameSource, officialTitle } from "@/lib/title";
 import { topicLabel } from "@/lib/topics";
 import { OTHER_LOCATION } from "@/lib/facets";
 import { related } from "@/lib/related";
-import { ALL } from "@/lib/data";
+import { ALL, byId } from "@/lib/data";
 import CopyButton from "./CopyButton";
 import ShareButton from "./ShareButton";
 import RelatedList from "./RelatedList";
@@ -67,6 +67,19 @@ export default function WatchView({ s }: { s: Sketch }) {
             <Link key={c.slug} href={`/collections/${c.slug}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-korange px-3 text-xs font-bold hover:bg-ink hover:text-paper">{c.name}</Link>
           ))}
         </div>
+        {s.contains && (
+          <div className="mb-4 border-t-2 border-ink pt-3">
+            <div className="mb-2 font-display text-base tracking-wide">🎞 ԱՅՍ ՏԵՍԱՆՅՈՒԹՈՒՄ {s.contains.length} ՍՔԵԹՉ ԿԱ</div>
+            <ol className="k-border space-y-1 rounded-lg bg-surface px-3 py-2.5 text-sm">
+              {s.contains.map((c) => (
+                <li key={c.id} className="flex items-baseline justify-between gap-3">
+                  <Link href={`/sketch/${c.id}`} className="font-semibold underline-offset-2 hover:underline">{displayName(byId(c.id)!)}</Link>
+                  <SeekButton at={c.start} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         {/* The person's transcription comes before the machine's (types.ts keeps them apart). */}
         {s.text && (
           <div className="mb-4">
@@ -89,14 +102,16 @@ export default function WatchView({ s }: { s: Sketch }) {
           </div>
         )}
         {s.visual && (
-          <div className="mb-4">
-            <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
+          <details className="group mb-4 border-t-2 border-ink pt-3">
+            {/* Folded: it is in English on an Armenian page, there mainly for the search. */}
+            <summary className="flex min-h-8 cursor-pointer list-none items-baseline gap-2 [&::-webkit-details-marker]:hidden">
               <span className="whitespace-nowrap font-display text-base tracking-wide">🎬 ՏԵՍԱՐԱՆԸ</span>
               <span className="text-[11px] font-semibold text-muted">
                 AI-ի նկարագրությունը կադրերից, անգլերեն
               </span>
-            </div>
-            <div className="rounded-md border-2 border-ink/25 bg-surface px-3 py-2.5 text-sm leading-relaxed">
+              <span aria-hidden className="ml-auto text-sm transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <div className="mt-2 rounded-md border-2 border-ink/25 bg-surface px-3 py-2.5 text-sm leading-relaxed">
               <p>{s.visual.synopsis}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <span className="rounded-full border border-ink/40 px-2 py-0.5 text-[11px] font-semibold">📍 {s.visual.locationFine}</span>
@@ -108,7 +123,7 @@ export default function WatchView({ s }: { s: Sketch }) {
                 ))}
               </div>
             </div>
-          </div>
+          </details>
         )}
         {s.songs && s.songs.length > 0 && (
           <div className="mb-4">

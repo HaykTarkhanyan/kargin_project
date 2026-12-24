@@ -171,3 +171,13 @@ def test_the_bot_check_is_recognised_with_either_apostrophe():
         assert reason_of(msg) == "bot_check"
         for mod in (da, dv, ft):
             assert any(k in msg for k in mod.BOT_DETECTION_MARKERS), mod.__name__
+
+
+def test_a_whole_copy_is_shown_before_an_excerpt():
+    from scripts.non_essential.match_candidates import canonical_order
+    base = {"status": "ok", "source": "fan", "channel_created": "20100101", "channel_videos": 5, "upload_date": "20120101"}
+    short = {**base, "video_id": "a", "definition": "hd", "duration_sec": "60"}
+    whole = {**base, "video_id": "b", "definition": "sd", "duration_sec": "185"}
+    trimmed = {**base, "video_id": "c", "definition": "hd", "duration_sec": "170"}      # no opening titles: still whole
+    assert [m["video_id"] for m in canonical_order([short, whole, trimmed])] == ["c", "b", "a"]
+    assert canonical_order([short, {**whole, "status": "gone"}])[0]["video_id"] == "a"   # it has to play

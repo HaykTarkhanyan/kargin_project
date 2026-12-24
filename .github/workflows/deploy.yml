@@ -26,7 +26,9 @@ jobs:
       # flask -- so tests/review/* failed to import and every deploy since the
       # review UI landed (2026-08-02) died at collection. Sync the groups the
       # test suite actually imports.
-      - run: uv sync --group review --group firebase
+      # `match` and ffmpeg: the audio engine's end-to-end test skipped itself here without them.
+      - run: uv sync --group review --group firebase --group match
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Python tests
         run: PYTHONPATH=. uv run pytest -q
       - name: Build site data (CSV -> sketches.json)

@@ -67,19 +67,18 @@ def clusters() -> list[list[str]]:
 
 def fetch(video_id: str) -> tuple[bool, str]:
     import yt_dlp
+    from yt_download import error_line, options
 
     # download_video.format_for caps the HEIGHT at 360, which gives a phone-shaped upload
     # 144x256. "res" is the shorter side, so 360 means 640x360 or 360x640.
-    opts = {"format": "b[ext=mp4][protocol=https]/bv*[vcodec^=avc1][protocol=https]+ba[ext=m4a]/b",
-            "format_sort": ["res:360"], "merge_output_format": "mp4",
-            "outtmpl": str(OUT / "%(id)s.%(ext)s"), "quiet": True, "logger": log,
-            "noprogress": True, "retries": 2, "fragment_retries": 2, "continuedl": True}
+    opts = options(log, format="b[ext=mp4][protocol=https]/bv*[vcodec^=avc1][protocol=https]+ba[ext=m4a]/b",
+                   format_sort=["res:360"], merge_output_format="mp4", outtmpl=str(OUT / "%(id)s.%(ext)s"))
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
         return True, f"{info.get('width', '?')}x{info.get('height', '?')} fmt {info.get('format_id')}"
     except yt_dlp.utils.DownloadError as e:
-        return False, (str(e).splitlines() or [""])[0][:300]
+        return False, error_line(e)
 
 
 def main() -> int:

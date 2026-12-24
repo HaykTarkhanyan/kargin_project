@@ -14,14 +14,14 @@ timestamps are still real and tied to speech segments.
 No video/audio download — just the caption text files.
 
 Output:
-    data/transcripts/{seq:03d}_{title}_{video_id}.{lang}.{ext}
+    data/transcripts_raw/{seq:03d}_{title}_{video_id}.{lang}.{ext}
         for each available caption track (json3 preferred, vtt fallback)
-    data/transcripts/{seq:03d}_{title}_{video_id}.no_captions
+    data/transcripts_raw/{seq:03d}_{title}_{video_id}.no_captions
         empty sentinel file if the video has no captions in the requested langs
         (so subsequent runs skip it instead of re-attempting)
 
 Resume-safe: any video_id that already has at least one matching file in
-data/transcripts/ is skipped. Single-threaded to avoid YouTube's bot
+data/transcripts_raw/ is skipped. Single-threaded to avoid YouTube's bot
 detection (per _learnings/ — concurrency triggers it, not request count).
 
 Usage:
@@ -42,6 +42,7 @@ import pandas as pd
 import yt_dlp
 
 from archive_ids import KARGIN_CSV, load_seq_of
+from yt_download import BOT_DETECTION_MARKERS, error_line, options
 
 
 LOG_DIR = Path("logs")
@@ -54,13 +55,6 @@ logging.basicConfig(
     handlers=[logging.FileHandler(LOG_FILE, encoding="utf-8"), logging.StreamHandler()],
 )
 
-
-BOT_DETECTION_MARKERS = (
-    # Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re), and
-    # then the run would not stop.
-    "not a bot",
-    "confirm your age",
-)
 
 SUB_LANGS = [".*-orig"]  # regex; yt-dlp tags source-lang STT with `<lang>-orig`
 SUB_FORMAT = "json3/vtt/srv3/srv2/srv1/ttml/best"
@@ -94,27 +88,14 @@ def fetch_one(video_id: str, output_dir: Path, seq: int) -> tuple[bool, str, lis
     on disk, so the caller can decide whether to drop a sentinel.
     """
     outtmpl = str(output_dir / f"{seq:03d}_%(title)s_%(id)s.%(ext)s")
-    ydl_opts = {
-        "skip_download": True,
-        "writesubtitles": True,
-        "writeautomaticsub": True,
-        "subtitleslangs": SUB_LANGS,
-        "subtitlesformat": SUB_FORMAT,
-        "outtmpl": outtmpl,
-        "restrictfilenames": True,
-        "quiet": True,
-        "no_warnings": True,
-        "noprogress": True,
-        "retries": 2,
-    }
+    ydl_opts = options(logging.getLogger("yt-dlp"), outtmpl=outtmpl, skip_download=True, writesubtitles=True,
+                       writeautomaticsub=True, subtitleslangs=SUB_LANGS, subtitlesformat=SUB_FORMAT)
     url = f"https://www.youtube.com/watch?v={video_id}"
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             ydl.extract_info(url, download=True)
     except yt_dlp.utils.DownloadError as e:
-        # `or [""]`: a messageless exception makes "".splitlines() == [], and
-        # indexing it would crash the handler that exists to report the failure.
-        return False, (str(e).splitlines() or [""])[0][:300], []
+        return False, error_line(e), []
 
     # yt-dlp doesn't return a clean list of written sub files in info, so scan disk.
     written: list[str] = []
@@ -222,7 +203,7 @@ def main(input_csv: Path, output_dir: Path, limit: int | None, sleep_sec: float)
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", default=Path("data/youtube_metadata.csv"), type=Path)
-    p.add_argument("--output", default=Path("data/transcripts"), type=Path)
+    p.add_argument("--output", default=Path("data/transcripts_raw"), type=Path)
     p.add_argument("--limit", type=int, default=None, help="for smoke testing")
     p.add_argument(
         "--sleep",

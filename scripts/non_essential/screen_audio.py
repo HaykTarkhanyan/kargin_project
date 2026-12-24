@@ -38,6 +38,9 @@ from pathlib import Path
 import pandas as pd
 import yt_dlp
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from yt_download import AGE_GATE, BOT_CHECK, error_line, options  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
     "candidates": (ROOT / "data" / "candidates" / "candidates.csv", ROOT / "data" / "candidates" / "audio", 90),
@@ -45,9 +48,6 @@ SETS = {
 }
 # Opus ~50 kbps, then AAC 48 kbps, then whatever is smallest.
 FORMAT = "249/139/worstaudio"
-# Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re not a bot).
-BOT_CHECK = "not a bot"
-AGE_GATE = "confirm your age"
 # Reasons recorded in <set>_failures.csv. Permanent ones are facts about the video; the
 # rest are retried (match_candidates.is_permanent_failure reads the message the same way).
 PERMANENT = (("not available", "unavailable"), ("private video", "private"), ("video unavailable", "unavailable"),
@@ -103,16 +103,7 @@ def trim_local(src: Path, seconds: int) -> None:
 
 
 def fetch(video_id: str, folder: Path, seconds: int | None) -> tuple[bool, str]:
-    opts = {
-        "format": FORMAT,
-        "outtmpl": str(folder / "%(id)s.%(ext)s"),
-        "quiet": True,
-        "logger": log,      # warnings say why a download will fail (a missing JS-challenge solver did)
-        "noprogress": True,
-        "retries": 2,
-        "fragment_retries": 2,
-        "continuedl": True,
-    }
+    opts = options(log, format=FORMAT, outtmpl=str(folder / "%(id)s.%(ext)s"))
     if seconds:
         opts["download_ranges"] = yt_dlp.utils.download_range_func([], [[0, seconds]])
     try:
@@ -120,7 +111,7 @@ def fetch(video_id: str, folder: Path, seconds: int | None) -> tuple[bool, str]:
             info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=True)
         return True, f"{info.get('ext', '?')} {info.get('abr') or info.get('tbr') or '?'}kbps fmt {info.get('format_id')}"
     except yt_dlp.utils.DownloadError as e:
-        msg = (str(e).splitlines() or [""])[0][:300]
+        msg = error_line(e)
         if not (seconds and reason_of(msg) == "transient_ffmpeg"):
             return False, msg
     # The partial (sectioned) download died inside ffmpeg. Measured 2026-11-03: the same
@@ -133,7 +124,7 @@ def fetch(video_id: str, folder: Path, seconds: int | None) -> tuple[bool, str]:
         trim_local(folder / f"{video_id}.{info.get('ext')}", seconds)
         return True, f"{info.get('ext', '?')} fmt {info.get('format_id')} (whole + local trim)"
     except yt_dlp.utils.DownloadError as e:
-        return False, (str(e).splitlines() or [""])[0][:300]
+        return False, error_line(e)
 
 
 def main() -> int:

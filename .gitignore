@@ -281,6 +281,8 @@ node_modules/
 # Local copies of candidates the archive lacks (backup_candidates.py): fan uploads disappear,
 # so NOT regenerable. Never delete one before its sketch is in data/video/ or rejected.
 /data/candidates/video/
+# Frame strips of those copies for the triage page (build_strips.py): regenerable.
+/data/candidates/strips/
 /data/compilations/audio/
 
 # Audio-match indexes (scripts/audio_index.py): binary, regenerable (~9 min for the 702).
@@ -290,3 +292,5 @@ node_modules/
 # Match results superseded by the 2026-11-03 review fixes, kept locally as a record.
 /data/candidates/*.v1.jsonl
 /data/compilations/*.v1.jsonl
+# List of saved copies for a full-length match run (absolute paths of this laptop).
+/data/candidates/queue_full.txt

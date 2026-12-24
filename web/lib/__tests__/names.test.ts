@@ -47,6 +47,22 @@ describe("fan names and second uploads", () => {
   });
 });
 
+describe("videos that are several sketches", () => {
+  const episodes = ALL.filter((s) => s.contains);
+  it("list real, listed sketches, in order and inside the video", () => {
+    expect(episodes.length).toBeGreaterThan(0);
+    for (const e of episodes) {
+      const at = e.contains!.map((c) => c.start);
+      expect(at).toEqual([...at].sort((a, b) => a - b));
+      expect(at[at.length - 1]).toBeLessThan(e.durationSec!);
+      for (const c of e.contains!) expect(UNIQUE.some((s) => s.id === c.id && s.id !== e.id)).toBe(true);
+    }
+  });
+  it("are not suggested as similar to a single sketch", () => {
+    for (const s of UNIQUE.slice(0, 150)) expect(related(s, ALL).some((r) => r.contains)).toBe(false);
+  });
+});
+
 describe("timed lines", () => {
   it("are the same lines the page would show without times", () => {
     for (const s of ALL) {

@@ -31,7 +31,7 @@ function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<str
   const freq = actorFreq(all);
 
   const scored = all
-    .filter((s) => !same(s, target) && !s.dupOf && !exclude.has(s.id))
+    .filter((s) => !same(s, target) && !s.dupOf && !s.contains && !exclude.has(s.id))
     .map((s) => {
       let score = 0;
       for (const a of target.actors) if (s.actors.includes(a)) score += 1 / (freq[a] || 1);
@@ -48,7 +48,7 @@ function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<str
 
   const have = new Set([...exclude, ...hits.map((s) => s.id)]);
   const fill = all
-    .filter((s) => !same(s, target) && !s.dupOf && !have.has(s.id))
+    .filter((s) => !same(s, target) && !s.dupOf && !s.contains && !have.has(s.id))
     .sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0))
     .slice(0, limit - hits.length);
   return [...hits, ...fill];
@@ -68,7 +68,7 @@ export function related(target: Sketch, all: Sketch[], limit = 6): Sketch[] {
   const lookup = byId(all);
   const semantic = (target.similar ?? [])
     .map((n) => lookup.get(lookup.get(n.id)?.dupOf ?? n.id))       // the upload that is listed
-    .filter((s, i, list): s is Sketch => s !== undefined && !same(s, target) && list.indexOf(s) === i)
+    .filter((s, i, list): s is Sketch => s !== undefined && !same(s, target) && !s.contains && list.indexOf(s) === i)
     .slice(0, limit);
 
   if (semantic.length >= limit) return semantic;

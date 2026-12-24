@@ -48,6 +48,7 @@ import pandas as pd
 import yt_dlp
 
 from archive_ids import KARGIN_CSV, load_seq_of
+from yt_download import BOT_DETECTION_MARKERS, error_line, options
 
 
 LOG_DIR = Path("logs")
@@ -60,13 +61,6 @@ logging.basicConfig(
     handlers=[logging.FileHandler(LOG_FILE, encoding="utf-8"), logging.StreamHandler()],
 )
 
-
-BOT_DETECTION_MARKERS = (
-    # Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re), and
-    # then the run would not stop.
-    "not a bot",
-    "confirm your age",
-)
 
 # YouTube IDs are always 11 chars from this alphabet; anchor to the extension
 # so we can recover the id from any filename shape.
@@ -121,17 +115,7 @@ def format_for(height: int) -> dict:
 def download_one(video_id: str, output_dir: Path, seq: int, height: int) -> tuple[bool, str]:
     """Try to download one video at <=height. Returns (ok, message)."""
     outtmpl = str(output_dir / f"{seq:03d}_%(title)s_%(id)s.%(ext)s")
-    ydl_opts = {
-        **format_for(height),
-        "outtmpl": outtmpl,
-        "restrictfilenames": True,
-        "quiet": True,
-        "no_warnings": True,
-        "noprogress": True,
-        "retries": 2,
-        "fragment_retries": 2,
-        "continuedl": True,
-    }
+    ydl_opts = options(logging.getLogger("yt-dlp"), outtmpl=outtmpl, **format_for(height))
     url = f"https://www.youtube.com/watch?v={video_id}"
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -142,9 +126,7 @@ def download_one(video_id: str, output_dir: Path, seq: int, height: int) -> tupl
         tbr = info.get("tbr") or "?"
         return True, f"{ext} {height}p {tbr}kbps {size:,}B"
     except yt_dlp.utils.DownloadError as e:
-        # `or [""]`: a messageless exception makes "".splitlines() == [], and
-        # indexing it would crash the handler that exists to report the failure.
-        return False, (str(e).splitlines() or [""])[0][:300]
+        return False, error_line(e)
 
 
 def main(input_csv: Path, output_dir: Path, limit: int | None, sleep_sec: float, height: int) -> int:

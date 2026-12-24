@@ -6,8 +6,10 @@ One item per cluster of copies of the same recording, from data/candidates/match
 every `new` and `new*` cluster with at least one copy still playable, plus a seeded sample
 of 30 `have` verdicts to spot-check the engine. Fan uploads die (92 of 418 clusters lost
 every copy between 3 Nov and 24 Dec 2026), so refresh first: fetch_candidate_status.py,
-then match_candidates.py. The chosen copy (A5) plays in a YouTube embed, which also proves it embeds;
-the alternates are listed and can be picked instead.
+then match_candidates.py. The chosen copy (A5) plays from data/candidates/video/ when it was
+saved (backup_candidates.py), else in a YouTube embed; the alternates are listed and can be
+picked instead. build_strips.py adds a strip of frames per video, and data/candidates/hints.csv
+(video_id, scope, why) a guess that preselects the scope: Enter confirms it.
 
 Each save APPENDS a row to data/candidates/decisions.csv (the latest row per cluster
 wins), so closing the tab never loses work. Binds to 127.0.0.1 only.
@@ -22,12 +24,13 @@ import argparse
 import csv
 import logging
 import random
+import re
 import sys
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, send_file
 
 ROOT = Path(__file__).resolve().parents[2]
 CAND = ROOT / "data" / "candidates"
@@ -39,6 +42,7 @@ SHAPES = {"one_sketch", "compilation", "fragment"}   # fragment: a piece of a sk
 SPOTCHECK_N = 30
 MAX_NOTE = 5000         # longer is refused with a 400, never silently cut
 MAX_ARCHIVE_NOTE = 500
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 _WRITE_LOCK = threading.Lock()   # overlapping saves must not interleave appends (lost a row in review)
 
 app = Flask(__name__, template_folder=str(ROOT / "scripts" / "review_templates"))
@@ -64,6 +68,18 @@ def decision_for(members: list[dict], done: dict[str, dict]) -> dict | None:
 _CACHE: dict = {"mtime": None, "items": []}
 
 
+def load_hints() -> dict[str, dict]:
+    """{video_id: {scope, why}}: guesses made beforehand, shown as guesses."""
+    path = CAND / "hints.csv"
+    if not path.exists():
+        return {}
+    hints = {r["video_id"]: r for r in csv.DictReader(open(path, encoding="utf-8"))}
+    wrong = {v: h["scope"] for v, h in hints.items() if h["scope"] not in SCOPES}
+    if wrong:
+        raise ValueError(f"hints.csv: scope must be one of {sorted(SCOPES)}: {dict(list(wrong.items())[:5])}")
+    return hints
+
+
 def _build_items() -> list[dict]:
     """Clusters to triage, built once per version of matches.csv (plain Python: pandas
     per-group overhead made this 5.5 s, run on every save)."""
@@ -87,15 +103,21 @@ def _build_items() -> list[dict]:
     rng = random.Random(509)
     for cid in rng.sample(have_ids, min(SPOTCHECK_N, len(have_ids))):
         items.append((cid, "spotcheck_have", by[cid]))
-    out = []
+    out, hints = [], load_hints()
     for cid, kind, members in items:
         members = sorted(members, key=lambda m: (m["role"] != "canonical", m["video_id"]))
+        for m in members:
+            m["local"] = (CAND / "video" / f"{m['video_id']}.mp4").exists()
+            m["strip"] = (CAND / "strips" / f"{m['video_id']}.jpg").exists()
         out.append({"cluster_id": cid, "kind": kind, "members": members, "size": len(members),
-                    "official": any(m["source"] == "kargintv" for m in members)})
+                    "official": any(m["source"] == "kargintv" for m in members),
+                    "hint": next((hints[m["video_id"]] for m in members if m["video_id"] in hints), None)})
     n_dead = sum(1 for cid in dead if {m["verdict"] for m in by[cid]} & {"new", "new*"})
     log.info(f"left out {n_dead} new clusters: every copy is gone from YouTube")
-    # Official uploads first, then the most-copied (popular) sketches, then the rest.
-    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", not x["official"], -x["size"], x["cluster_id"]))
+    # Official uploads first, then the most-copied (popular) sketches, then the rest, and
+    # the ones with a guess together at the end: mostly one Enter each.
+    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", x["hint"] is not None, (x["hint"] or {}).get("why", ""),
+                            not x["official"], -x["size"], x["cluster_id"]))
     return out
 
 
@@ -116,6 +138,25 @@ def queue() -> list[dict]:
 @app.route("/")
 def index():
     return render_template("triage.html")
+
+
+def _media(folder: str, video_id: str, ext: str):
+    if not VIDEO_ID.fullmatch(video_id):
+        abort(404)
+    path = CAND / folder / f"{video_id}{ext}"
+    if not path.exists():
+        abort(404)
+    return send_file(path, conditional=True)      # conditional: byte ranges, so the player can seek
+
+
+@app.route("/video/<video_id>")
+def video(video_id: str):
+    return _media("video", video_id, ".mp4")
+
+
+@app.route("/strip/<video_id>")
+def strip(video_id: str):
+    return _media("strips", video_id, ".jpg")
 
 
 @app.route("/api/queue")

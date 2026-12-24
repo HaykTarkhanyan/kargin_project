@@ -151,6 +151,11 @@ def main(input_dir: Path, output_dir: Path, metadata_csv: Path) -> int:
             + f".{entry['source_lang']}.json"
         )
         out_path = output_dir / out_name
+        # A transcript with a `source` was made on purpose (batch re-upload, Gemini) because
+        # the page's own captions were missing or wrong. Never replace it with those.
+        if out_path.exists() and json.loads(out_path.read_text(encoding="utf-8")).get("source"):
+            logging.info(f"  kept: {out_name} has a better source")
+            continue
         out_path.write_text(
             json.dumps(entry, ensure_ascii=False, indent=2), encoding="utf-8"
         )

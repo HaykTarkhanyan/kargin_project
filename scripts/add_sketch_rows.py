@@ -7,10 +7,9 @@ actors are filled in only when the title names them: "(Hayko Mko)" (DECISIONS #1
 Adds the `series` column on first use: haghordum for every existing row.
 
 Dry run by default. --write backs the file up first, and refuses if any existing cell
-would change, an id is taken, or a video is already in the archive. Afterwards, in order:
-fetch_youtube_metadata_api.py, download_audio.py, audit_audio.py, download_video.py,
-fetch_transcripts.py, convert_transcripts.py, build_contact_sheets.py, then the annotation,
-embedding and song steps B7-B10. Once files exist for a row, never delete the row.
+would change, an id is taken, or a video is already in the archive. Afterwards run
+scripts/ingest_new.py, which does the rest in order. Once files exist for a row, never
+delete the row.
 
 Usage:
     uv run python scripts/add_sketch_rows.py --series multer 3ODAcgd8nUU FrC2pJTfAWg

@@ -32,6 +32,7 @@ import pandas as pd
 import yt_dlp
 
 from archive_ids import KARGIN_CSV, load_seq_of
+from yt_download import BOT_DETECTION_MARKERS, error_line, options
 
 
 LOG_DIR = Path("logs")
@@ -44,13 +45,6 @@ logging.basicConfig(
     handlers=[logging.FileHandler(LOG_FILE, encoding="utf-8"), logging.StreamHandler()],
 )
 
-
-BOT_DETECTION_MARKERS = (
-    # Not the whole sentence: YouTube also sends it with a curly apostrophe (you\u2019re), and
-    # then the run would not stop.
-    "not a bot",
-    "confirm your age",
-)
 
 # YouTube IDs are always 11 chars from this alphabet; anchor to the extension
 # so we can recover the id from any filename shape.
@@ -85,18 +79,7 @@ def download_one(video_id: str, output_dir: Path, seq: int) -> tuple[bool, str]:
     ASCII and filesystem-safe.
     """
     outtmpl = str(output_dir / f"{seq:03d}_%(title)s_%(id)s.%(ext)s")
-    ydl_opts = {
-        "format": "bestaudio/best",
-        "outtmpl": outtmpl,
-        "restrictfilenames": True,
-        "quiet": True,
-        "no_warnings": True,
-        "noprogress": True,
-        "retries": 2,
-        "fragment_retries": 2,
-        # Atomic: yt-dlp writes .part then renames on success
-        "continuedl": True,
-    }
+    ydl_opts = options(logging.getLogger("yt-dlp"), format="bestaudio/best", outtmpl=outtmpl)
     url = f"https://www.youtube.com/watch?v={video_id}"
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -106,9 +89,7 @@ def download_one(video_id: str, output_dir: Path, seq: int) -> tuple[bool, str]:
         abr = info.get("abr") or info.get("tbr") or "?"
         return True, f"{ext} {abr}kbps {size:,}B"
     except yt_dlp.utils.DownloadError as e:
-        # `or [""]`: a messageless exception makes "".splitlines() == [], and
-        # indexing it would crash the handler that exists to report the failure.
-        return False, (str(e).splitlines() or [""])[0][:300]
+        return False, error_line(e)
 
 
 def main(input_csv: Path, output_dir: Path, limit: int | None, sleep_sec: float) -> int:

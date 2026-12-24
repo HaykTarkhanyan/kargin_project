@@ -6,6 +6,27 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #27 - Six archive videos are marked as several sketches, and stay in the lists
+
+**Date:** 2026-12-24 · **Status:** active. Implements Q14 ("keep them and mark them").
+
+**Decision.** KarginTV's sketches 227, 228 and 230, Annasun Erkir, Brnabarum hetenq berum and
+Gomikavan are whole episodes of 3-6 sketches. `kargin_build/compilations.py` reads the audio
+engine's timeline and gives each a `contains` list. Their page shows what is inside with a
+button that plays from there, their card says how many, and /random and "similar" leave them
+out. A sketch counts as inside when at least half of it plays there.
+
+**Why.** 28 sketches play inside them. Below half, what matched was shared music: the sketches
+wrongly suggested covered 6-18% of themselves (4 of them), the right ones 96% or more.
+
+**Against the plan.** It wanted a `kind` column, and the six left out of counts and statistics.
+The timeline file already says it, so a column could only disagree with it. And a search that
+finds 690 on a site that says 684 raises a question nobody asked.
+
+**What would change this.** Phase C, when a sketch inside a video gets an entry of its own.
+
+---
+
 ## #26 - Official KarginTV uploads that match nothing are added without triage
 
 **Date:** 2026-12-24 · **Status:** active. Made while the owner was away; reversible from

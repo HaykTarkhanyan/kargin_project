@@ -43,6 +43,21 @@ def test_a_decision_survives_a_renamed_cluster(cand, tmp_path):
     assert item["cluster_id"] == "b" and item["decided"] and item["decision"]["scope"] == "kaset"
 
 
+def test_plays_the_saved_copy_and_shows_a_guess_as_a_guess(cand, tmp_path):
+    v = "abcdefghijk"
+    (tmp_path / "video").mkdir()
+    (tmp_path / "video" / f"{v}.mp4").write_bytes(b"0123456789")
+    (tmp_path / "hints.csv").write_text(f"video_id,scope,why\n{v},not_kargin,talking-pet app\n", encoding="utf-8")
+    cand([[v, v, "new", "canonical", "ok", "fan"]])
+    (item,) = triage_ui.queue()
+    assert item["members"][0]["local"] and not item["members"][0]["strip"]
+    assert item["hint"]["why"] == "talking-pet app" and not item["decided"]      # never decides by itself
+    c = triage_ui.app.test_client()
+    part = c.get(f"/video/{v}", headers={"Range": "bytes=2-4"})
+    assert part.status_code == 206 and part.data == b"234"
+    assert c.get("/video/..%2Fmatches").status_code == 404 and c.get("/strip/" + v).status_code == 404
+
+
 def test_the_newest_of_two_merged_answers_wins():
     done = {"a": {"decided_at": "2026-12-24T10:00:00+00:00", "scope": "kaset"},
             "b": {"decided_at": "2026-12-24T11:00:00+00:00", "scope": "haghordum"}}

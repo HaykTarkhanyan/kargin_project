@@ -24,7 +24,8 @@ const _byId = new Map(ALL.map((s) => [s.id, s]));
 export const byId = (id: string): Sketch | undefined => _byId.get(id);
 
 export function randomSketch(): Sketch {
-  return UNIQUE[Math.floor(Math.random() * UNIQUE.length)];
+  const single = UNIQUE.filter((s) => !s.contains);      // a 17-minute episode is no quick laugh
+  return single[Math.floor(Math.random() * single.length)];
 }
 
 /**

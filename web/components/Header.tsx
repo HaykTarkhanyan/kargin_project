@@ -1,17 +1,56 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
-const NAV = [
+type Item = readonly [href: string, label: string];
+/** Things to do with the archive. Always in the bar on a wide screen. */
+const MAIN: Item[] = [
   ["/", "Որոնել"], ["/collections", "Հավաքածուներ"], ["/random", "Պատահական"],
-  ["/stats", "Վիճակագրություն"],
-  ["/find-my-name", "Իմ անունը"], ["/songs", "Երաժշտություն"], ["/soundboard", "Ֆրազներ"],
-  ["/quizzes", "Քուիզ"], ["/data", "Տվյալներ"], ["/changelog", "Նորություններ"], ["/about", "Մասին"],
-] as const;
+  ["/find-my-name", "Իմ անունը"], ["/quizzes", "Քուիզ"], ["/songs", "Երաժշտություն"],
+];
+/** Things to read about it. */
+const MORE: Item[] = [
+  ["/soundboard", "Ֆրազներ"], ["/stats", "Վիճակագրություն"], ["/data", "Տվյալներ"],
+  ["/changelog", "Նորություններ"], ["/about", "Մասին"],
+];
+
+/** The page itself or one below it: a collection is under "Հավաքածուներ". */
+const isHere = (path: string, href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+
+function More({ path }: { path: string }) {
+  const box = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      if (!box.current?.open) return;
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current.contains(e.target as Node)) box.current.open = false;
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
+  }, []);
+  const here = MORE.some(([href]) => isHere(path, href));
+  return (
+    <details ref={box} className="group relative">
+      <summary className={`cursor-pointer select-none list-none whitespace-nowrap hover:opacity-100 [&::-webkit-details-marker]:hidden ${here ? "font-extrabold" : "opacity-70"}`}>
+        Ավելին <span aria-hidden className="inline-block text-[10px] transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div className="k-border k-shadow absolute right-0 top-full mt-3 flex min-w-48 flex-col overflow-hidden rounded-lg bg-surface">
+        {MORE.map(([href, label]) => (
+          <Link key={href} href={href} aria-current={isHere(path, href) ? "page" : undefined}
+            onClick={() => { if (box.current) box.current.open = false; }}
+            className="px-4 py-2.5 hover:bg-paper2 aria-[current]:font-extrabold aria-[current]:text-kred">{label}</Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const path = usePathname() ?? "/";
   return (
     <header className="sticky top-0 z-10 border-b-2 border-ink bg-paper">
       <div className="flex items-center justify-between px-4 py-4 sm:px-8">
@@ -20,20 +59,17 @@ export default function Header() {
           ԿԱՐԳԻՆ<span className="rounded bg-kred px-2 py-0.5 text-[9px] font-extrabold tracking-[0.26em] text-white">ARCHIVE</span>
         </Link>
         <div className="flex items-center gap-3">
-          {/* xl, not lg: these Armenian labels overflow a 1024px bar and the last
-              one gets clipped. Below xl the hamburger takes over.
-              The gap tightens to 8px between xl and 2xl and only opens up above:
-              with eleven labels the bar needs 1052px at gap-3.5, and a 1280px
-              window has 1265px of layout width once the scrollbar is out, so the
-              roomier gap pushed the theme toggle off the right edge. */}
-          <nav className="hidden gap-2 text-sm font-semibold xl:flex 2xl:gap-3.5">
-            {NAV.map(([href, label]) => (
-              <Link key={href} href={href} className="whitespace-nowrap opacity-70 hover:opacity-100">{label}</Link>
+          {/* Six labels and "more" need ~640px; eleven needed 1052 and only fitted from xl up. */}
+          <nav className="mr-2 hidden items-baseline gap-5 text-sm font-semibold lg:flex">
+            {MAIN.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={isHere(path, href) ? "page" : undefined}
+                className="whitespace-nowrap opacity-70 hover:opacity-100 aria-[current]:font-extrabold aria-[current]:opacity-100 aria-[current]:underline aria-[current]:decoration-kred aria-[current]:decoration-[3px] aria-[current]:underline-offset-[6px]">{label}</Link>
             ))}
+            <More path={path} />
           </nav>
           <ThemeToggle />
           <button
-            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 xl:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Ցանկ"
             aria-expanded={open}
@@ -45,13 +81,14 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav className="grid grid-cols-2 border-t-2 border-ink bg-paper xl:hidden">
-          {NAV.map(([href, label]) => (
+        <nav className="grid grid-cols-2 border-t-2 border-ink bg-paper lg:hidden">
+          {[...MAIN, ...MORE].map(([href, label]) => (
             <Link
               key={href}
               href={href}
+              aria-current={isHere(path, href) ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center border-b border-ink/20 px-4 text-sm font-semibold odd:border-r hover:bg-paper2"
+              className="flex min-h-12 items-center border-b border-ink/20 px-4 text-sm font-semibold odd:border-r hover:bg-paper2 aria-[current]:font-extrabold aria-[current]:text-kred"
             >
               {label}
             </Link>

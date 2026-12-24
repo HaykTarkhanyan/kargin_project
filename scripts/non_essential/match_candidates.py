@@ -5,6 +5,8 @@ docs/superpowers/plans/2026-11-03-extend-archive.md).
 Inputs (from scripts/audio_index.py):
   data/candidates/matches_archive.jsonl   each candidate's 90 s clip vs the archive index
   data/candidates/matches_self.jsonl      each candidate's clip vs an index of all candidate clips
+  data/candidates/matches_full.jsonl      (optional) the saved copies in full length vs the archive index
+  data/candidates/matches_full_self.jsonl (optional) the saved copies in full length vs each other
   data/candidates/matches_speed.jsonl     (optional, speed_pass.py) the `new` ones again, slowed down
   data/candidates/candidates.csv          the A1 list
 
@@ -93,6 +95,7 @@ def is_have_hit(hit: dict, query_dur: float) -> bool:
             and (hit["q_end"] - hit["q_start"]) >= min(HAVE_MIN_SPAN_SEC, 0.5 * query_dur))
 
 
+EXCERPT = 0.8      # shorter than this share of the longest copy: a piece, not the sketch
 HAVE_COVER = 0.3   # distinct seconds of the SKETCH covered, as a share of the clip
 
 
@@ -205,11 +208,18 @@ def distinct_stretches(hits: list[dict]) -> list[list[dict]]:
 
 def canonical_order(members: list[dict]) -> list[dict]:
     """Q8 ranking, best first. Each member needs: status, source, definition,
-    channel_created (YYYYMMDD or ''), channel_videos (int), upload_date (YYYYMMDD)."""
+    channel_created (YYYYMMDD or ''), channel_videos (int), upload_date (YYYYMMDD).
+
+    An excerpt (under EXCERPT of the longest copy, by duration_sec) comes after every whole
+    copy of the same standing: since the full-length comparison, 60 s shorts share a cluster
+    with the sketch they were cut from."""
+    longest = max((float(m.get("duration_sec") or 0) for m in members), default=0)
+
     def key(m: dict):
         return (
             m.get("status") != "ok",
             m.get("source") != "kargintv",
+            float(m.get("duration_sec") or 0) < EXCERPT * longest,
             m.get("definition") != "hd",
             str(m.get("channel_created") or "99999999"),
             -int(m.get("channel_videos") or 0),
@@ -264,11 +274,13 @@ def main() -> None:
         log.warning(f"{len(missing)} candidates have no archive match row (no screening clip yet?): {missing[:8]}")
 
     uf = UnionFind()
-    for vid, r in selfm.items():
-        uf.find(vid)
-        for h in r["hits"]:
-            if h["ref"] != vid and is_copy_link(h, r["query_dur"]):
-                uf.union(vid, h["ref"])
+    full_self = CAND / "matches_full_self.jsonl"
+    for found in (selfm, read_jsonl(full_self) if full_self.exists() else {}):
+        for vid, r in found.items():
+            uf.find(vid)
+            for h in r["hits"]:
+                if h["ref"] != vid and is_copy_link(h, r["query_dur"]):
+                    uf.union(vid, h["ref"])
 
     rows = []
     for _, c in cand.iterrows():
@@ -313,11 +325,16 @@ def main() -> None:
 
     df = pd.DataFrame(rows)
     df["tempo"] = ""
-    speed_path = CAND / "matches_speed.jsonl"
-    if speed_path.exists():
-        cluster_of = dict(zip(df.video_id, df.cluster_id))
-        n_speed = 0
-        for line in speed_path.read_text(encoding="utf-8").splitlines():
+    cluster_of = dict(zip(df.video_id, df.cluster_id))
+    # Later evidence about clusters the 90 s clip called new: the whole saved copy, then the
+    # clip at other speeds. Whole copies catch what a clip shows only thinly (two sketches in
+    # 305: 1.5 matched points a second in the clip, 5 over the full length).
+    for file, what in (("matches_full.jsonl", "in full length"), ("matches_speed.jsonl", "at another speed")):
+        path = CAND / file
+        if not path.exists():
+            continue
+        n_found = 0
+        for line in path.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
             got = best_match(r, canon)
             if got is None or r["video_id"] not in cluster_of:
@@ -326,19 +343,20 @@ def main() -> None:
             who = (df.cluster_id == cluster_of[r["video_id"]]) & (df.verdict == "new")
             ref = got["archive_ref"]
             for col, val in {**got, "archive_id": k.at[ref, "id"], "archive_title": meta.at[ref, "title"],
-                             "verdict": "have", "tempo": str(r["tempo"])}.items():
+                             "verdict": "have", "tempo": str(r.get("tempo", ""))}.items():
                 df[col] = df[col].astype(object)
                 df.loc[who, col] = val
-            n_speed += bool(who.any())
-        log.info(f"clusters that match only at another speed: {n_speed}")
-    # A candidate that was added to the archive (rows 703 on) is its own match. The rule below
-    # then takes its copies out of the triage as well.
-    added = df.video_id.isin(k.index) & (df.verdict == "new")
-    df["archive_ref"] = df["archive_ref"].astype(object).where(~added, df.video_id)
-    df["archive_id"] = df["archive_id"].astype(object).where(~added, df.video_id.map(k["id"]))
-    df["archive_title"] = df["archive_title"].astype(object).where(~added, df.title)
+            n_found += bool(who.any())
+        log.info(f"clusters that match only {what}: {n_found}")
+    # A candidate that was added to the archive (rows 703 on) is its own match, and so are its
+    # copies: same cluster means the same recording, so there is nothing left to judge.
+    own = df[df.video_id.isin(k.index) & (df.verdict == "new")].drop_duplicates("cluster_id")
+    ref = df.cluster_id.map(own.set_index("cluster_id")["video_id"])
+    added = ref.notna() & (df.verdict == "new")
+    for col, val in (("archive_ref", ref), ("archive_id", ref.map(k["id"])), ("archive_title", ref.map(meta["title"]))):
+        df[col] = df[col].astype(object).where(~added, val)
     df.loc[added, "verdict"] = "have"
-    log.info(f"candidates that are archive rows by now: {int(added.sum())}")
+    log.info(f"clusters whose recording is an archive row by now: {len(own)}")
     sizes = df.groupby("cluster_id").size()
     df["cluster_size"] = df["cluster_id"].map(sizes)
     have_clusters = set(df.loc[df.verdict == "have", "cluster_id"])

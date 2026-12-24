@@ -42,6 +42,7 @@ def main():
         fan_names_csv=ROOT / "data" / "fan_names.csv",
         annotations_dir=ROOT / "data" / "text_annotations",
         title_fixes_csv=ROOT / "data" / "ai_title_fixes.csv",
+        compilations_csv=ROOT / "data" / "compilations" / "timeline_archive.csv",
     )
 
     n = len(sketches)
@@ -77,6 +78,8 @@ def main():
 
     log.info("AI titles: %d sketches with no other name; topics: %d sketches",
              sum(1 for s in sketches if s.get("aiTitle")), sum(1 for s in sketches if s.get("topics")))
+
+    log.info("compilations: %s", {s["title"]: len(s["contains"]) for s in sketches if s.get("contains")})
 
     # Surface unmapped actor tokens so the allowlist can be tightened (REQUIRED per spec 7.1).
     leftover = Counter(tok for s in sketches for tok in s["rolesNames"].split(", ") if tok and tok not in ACTOR_ALLOWLIST)

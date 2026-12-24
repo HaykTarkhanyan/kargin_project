@@ -46,6 +46,8 @@ export interface Sketch {
   aiTitle?: string;
   /** What only the recording's other uploads say (titles, wording). Searched, never shown. */
   otherUploads?: string;
+  /** This video is several sketches in one: which, and the second each starts. */
+  contains?: { id: string; start: number }[];
   /** Set only outside Kargin Haghordum, which is nearly everything. */
   series?: "multer" | "kaset";
   /** What it is about: 1-3 keys of lib/topics.ts, machine-tagged. */

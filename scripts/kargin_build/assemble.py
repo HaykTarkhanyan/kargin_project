@@ -6,6 +6,7 @@ from .songs import load_songs
 from .transcripts import load_transcripts, novelty
 from .visual import load_visual
 from .neighbors import load_neighbors
+from .compilations import add_contents, load_spans
 from .fan_names import load_fan_names
 from .annotations import add_annotations, load_annotations
 
@@ -165,7 +166,7 @@ _METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date"]
 
 def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_TYPOS,
               songs_csv=None, transcripts_dir=None, visual_dir=None, neighbors_json=None,
-              fan_names_csv=None, annotations_dir=None, title_fixes_csv=None):
+              fan_names_csv=None, annotations_dir=None, title_fixes_csv=None, compilations_csv=None):
     k = pd.read_csv(kargin_csv)
     m = pd.read_csv(metadata_csv)
     missing = [c for c in _METADATA_COLS if c not in m.columns]
@@ -199,6 +200,8 @@ def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_T
     if annotations_dir:       # after the fan names and duplicates: an AI title is the last resort
         add_annotations(sketches, load_annotations(annotations_dir, title_fixes_csv,
                                                    [f"{s['text']} {s['textCommon']}" for s in sketches]))
+    if compilations_csv:      # after the duplicates, so each sketch inside is the listed upload
+        add_contents(sketches, load_spans(compilations_csv))
     # A neighbour id that is not itself a sketch would silently vanish in the UI.
     known = {s["id"] for s in sketches}
     dangling = {n["id"] for s in sketches for n in s.get("similar", [])} - known

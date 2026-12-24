@@ -70,7 +70,9 @@ export default function SketchCard({
         <div className="absolute right-2 top-2 z-20">
           <HeartButton sketchId={s.id} source="card" />
         </div>
-        <span className="absolute bottom-2 right-2 rounded bg-ink px-2 py-0.5 text-[11px] font-bold text-paper">{formatDuration(s.durationSec)}</span>
+        <span className="absolute bottom-2 right-2 rounded bg-ink px-2 py-0.5 text-[11px] font-bold text-paper">
+          {s.contains && `${s.contains.length} սքեթչ · `}{formatDuration(s.durationSec)}
+        </span>
         {!!s.songs?.length && (
           <span title={s.songs.map((x) => `${x.artist} — ${x.title}`).join("\n")}
             className="absolute bottom-2 left-2 rounded bg-korange px-1.5 py-0.5 text-[11px] font-bold text-[#1A1410]">
