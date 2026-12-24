@@ -6,6 +6,30 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #28 - The triage judges whole videos: compared in full, longer copies included, guesses marked
+
+**Date:** 2026-12-24 · **Status:** active. Extends #21 and #24.
+
+**Decision.** Now that every new cluster has a saved copy, the copies are compared in full
+length with the archive (`matches_full.jsonl`) and with each other (`matches_full_self.jsonl`).
+Re-cut copies count as one recording (`same_recording`). An upload that holds an archive sketch
+plus 40 s or more goes to the triage as `longer`, and is saved. A whole copy is preferred to an
+excerpt, which adds one step to the owner's Q8 order (after "official first", before HD).
+`data/candidates/hints.csv` holds guesses made from frames and titles; the page preselects
+them and the owner still confirms each one.
+
+**Why.** The queue went from 305 to 278 clusters: 9 were archive sketches, the rest joined
+another cluster. 23 archive sketches turned out to have a longer copy, none of it saved. 33
+guesses cover what frames alone settle (film dubs, app puppets, news memes).
+
+**Alternatives rejected.** A lower density threshold for the clips: only 3 of ~580 were affected.
+Dropping the guessed ones without asking: a guess from eight frames can be wrong. Guessing who
+is in a video: ruled out by Q11.
+
+**What would change this.** The owner overruling more than a few of the 33 guesses.
+
+---
+
 ## #27 - Six archive videos are marked as several sketches, and stay in the lists
 
 **Date:** 2026-12-24 · **Status:** active. Implements Q14 ("keep them and mark them").

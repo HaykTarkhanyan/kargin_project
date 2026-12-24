@@ -96,6 +96,8 @@ def _build_items() -> list[dict]:
         verdicts = {m["verdict"] for m in members}
         if verdicts & {"new", "new*"}:
             items.append((cid, "new*" if "new*" in verdicts else "new", members))
+        elif any(m.get("extra_sec") and m["status"] != "gone" for m in members):
+            items.append((cid, "longer", members))
     # Spot-checks come only from clusters not already queued (a new* cluster also has a
     # `have` member; sampling it again would queue it twice with conflicting defaults).
     queued = {cid for cid, _, _ in items}
@@ -106,6 +108,8 @@ def _build_items() -> list[dict]:
     out, hints = [], load_hints()
     for cid, kind, members in items:
         members = sorted(members, key=lambda m: (m["role"] != "canonical", m["video_id"]))
+        if kind == "longer":         # the longest copy is the one to judge
+            members.sort(key=lambda m: -float(m.get("extra_sec") or 0))
         for m in members:
             m["local"] = (CAND / "video" / f"{m['video_id']}.mp4").exists()
             m["strip"] = (CAND / "strips" / f"{m['video_id']}.jpg").exists()
@@ -116,7 +120,7 @@ def _build_items() -> list[dict]:
     log.info(f"left out {n_dead} new clusters: every copy is gone from YouTube")
     # Official uploads first, then the most-copied (popular) sketches, then the rest, and
     # the ones with a guess together at the end: mostly one Enter each.
-    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", x["hint"] is not None, (x["hint"] or {}).get("why", ""),
+    out.sort(key=lambda x: (x["kind"] == "spotcheck_have", x["hint"] is not None, x["kind"] != "longer", (x["hint"] or {}).get("why", ""),
                             not x["official"], -x["size"], x["cluster_id"]))
     return out
 

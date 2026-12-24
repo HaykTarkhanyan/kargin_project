@@ -8,7 +8,8 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 - **Archive:** 714 videos of 690 recordings (24 are second uploads), all still playable on YouTube.
   Rows 703-714 were added on 2026-12-24 (DECISIONS #26).
 - **Growing it (plan: `docs/superpowers/plans/2026-11-03-extend-archive.md`):** candidates are found,
-  matched and waiting for the owner's triage: 375 clusters, 305 with a copy still on YouTube.
+  matched, saved and waiting for the owner's triage. After it: `add_sketch_rows.py`, then
+  `ingest_new.py` does the rest (DECISIONS #28).
 - **Site:** live at karginhaghordum.am, deployed from `main`. Since 2026-12-24: fan names, lines
   that play from their second, topics, a search that lives in the address (DECISIONS #25).
 - **Bot:** the running one is the old version. The code is ahead of it (`scripts/deploy_bot.py`).
@@ -17,7 +18,8 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 ## Waiting on the owner
 
 1. **Triage (D1):** `uv run --group review python scripts/non_essential/triage_ui.py`, then
-   http://127.0.0.1:5056. If weeks have passed, first run `fetch_candidate_status.py` and
+   http://127.0.0.1:5056. First the 23 longer copies of sketches we have, then 278 new ones, 32 of
+   them with a guess to confirm. Videos play from this laptop. If weeks have passed, first run `fetch_candidate_status.py` and
    `match_candidates.py`: fan uploads disappear.
 2. **D6, yes or no:** Gemini transcripts with times for the ~460 sketches without them, about $3.50.
    Checked on one sketch with known captions: nearly the same words, times off by about 1 s.

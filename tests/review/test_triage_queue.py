@@ -58,6 +58,15 @@ def test_plays_the_saved_copy_and_shows_a_guess_as_a_guess(cand, tmp_path):
     assert c.get("/video/..%2Fmatches").status_code == 404 and c.get("/strip/" + v).status_code == 404
 
 
+def test_a_longer_copy_of_an_archived_sketch_is_worth_a_look(cand, monkeypatch):
+    monkeypatch.setattr(triage_ui, "SPOTCHECK_N", 0)
+    monkeypatch.setitem(globals(), "COLS", COLS + ["extra_sec"])
+    cand([["a", "a", "have", "canonical", "ok", "fan", ""], ["b", "a", "have", "alternate", "ok", "fan", "64"],
+          ["c", "c", "have", "canonical", "ok", "fan", ""], ["d", "d", "have", "canonical", "gone", "fan", "90"]])
+    (item,) = triage_ui.queue()                          # c adds nothing, d can't be watched
+    assert item["kind"] == "longer" and item["members"][0]["video_id"] == "b"
+
+
 def test_the_newest_of_two_merged_answers_wins():
     done = {"a": {"decided_at": "2026-12-24T10:00:00+00:00", "scope": "kaset"},
             "b": {"decided_at": "2026-12-24T11:00:00+00:00", "scope": "haghordum"}}

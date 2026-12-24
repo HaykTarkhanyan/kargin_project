@@ -181,3 +181,15 @@ def test_a_whole_copy_is_shown_before_an_excerpt():
     trimmed = {**base, "video_id": "c", "definition": "hd", "duration_sec": "170"}      # no opening titles: still whole
     assert [m["video_id"] for m in canonical_order([short, whole, trimmed])] == ["c", "b", "a"]
     assert canonical_order([short, {**whole, "status": "gone"}])[0]["video_id"] == "a"   # it has to play
+
+
+def test_a_recut_copy_is_the_same_recording_and_shared_music_is_not():
+    from scripts.non_essential.match_candidates import is_copy_link, same_recording
+    def hit(aligned, offset, a, b, dur):
+        return {"aligned": aligned, "density": aligned / dur, "offset_sec": offset, "q_start": a, "q_end": b}
+    # sketch "Trik" (138 s) against a fan cut of it (118 s): three stretches, 2-7 s apart
+    recut = [hit(520, -10.9, 72, 108, 138), hit(378, -4.2, 6, 41, 138), hit(213, -6.4, 44, 64, 138)]
+    assert not any(is_copy_link(h, 138) for h in recut) and same_recording(recut, 138)
+    music = [hit(110, 40.0, 5, 30, 200)]                                     # one jingle
+    spread = [hit(80, 0.0, 0, 40, 200), hit(75, 90.0, 60, 110, 200), hit(70, -60.0, 120, 180, 200)]
+    assert not same_recording(music, 200) and not same_recording(spread, 200)

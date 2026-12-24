@@ -25,3 +25,15 @@ Maintained dev/QA tooling that is not needed to operate the project.
 | `seed_collection_candidates.py` | Proposes collection members by searching `data/visual_annotations/` and `data/text_annotations/` per theme, writing `data/collections_candidates.csv` with the phrase that matched as evidence and a blank `include` column to tick. Splits strong evidence (the phrase names the situation) from weak (the word merely appears), and keeps existing ticks when re-run. Re-run after adding a theme to `THEMES` in the script. Added 2026-09-12. |
 | `transcribe_gemini.py` | Transcribes sketches YouTube has no Armenian captions for, with a time per line, into `data/transcripts/` (marked `"source": "gemini"`). Paid, about $0.01 a sketch, logged in the spend ledger; refuses answers whose times can't be right. Used for rows 703-714; the other ~460 are to-do D6. Added 2026-12-24. |
 | `build_strips.py` | One strip of eight frames per saved candidate in `data/candidates/strips/` (gitignored), shown on the triage page. Re-run after `backup_candidates.py`. Added 2026-12-24. |
+
+## Full-length comparison of the saved candidates
+
+After `backup_candidates.py` has saved new ones (DECISIONS #28). `queue_full.txt` lists the files of `data/candidates/video/`,
+one path a line; ~20 min for 305 videos, then ~4 min:
+
+```bash
+uv run --group match python scripts/audio_index.py match --index archive --queries data/candidates/queue_full.txt --from-list --time-quantile 0.0 --out data/candidates/matches_full.jsonl
+uv run --group match python scripts/audio_index.py build --index queue_full --inputs data/candidates/queue_full.txt --from-list
+uv run --group match python scripts/audio_index.py match --index queue_full --queries data/candidates/queue_full.txt --from-list --time-quantile 0.0 --out data/candidates/matches_full_self.jsonl
+uv run python scripts/non_essential/match_candidates.py
+```

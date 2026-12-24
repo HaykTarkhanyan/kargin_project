@@ -131,7 +131,7 @@ function render() {
   const item = Q[i];
   $("#progress").textContent = `${Q.filter((x) => x.decided).length} / ${Q.length} decided`;
   $("#queue").innerHTML = Q.map((x, j) => {
-    const tag = x.kind === "new" ? "new" : x.kind === "new*" ? "newstar" : "spot";
+    const tag = x.kind === "new" ? "new" : ["new*", "longer"].includes(x.kind) ? "newstar" : "spot";
     const label = x.kind === "spotcheck_have" ? "check" : x.kind;
     return `<div data-j="${j}" class="${j === i ? "cur" : ""} ${x.decided ? "done" : ""}">` +
       `${x.official ? '<span class="tag off">KTV</span>' : ""}<span class="tag ${tag}">${label}</span>` +
@@ -149,6 +149,7 @@ function render() {
 function paint() {
   const item = Q[i], m = item.members.find((x) => x.video_id === st.canon) || item.members[0];
   const hint = item.kind === "new*" ? '<p class="warn">Clustered with a copy that matches the archive: probably a re-cut of a sketch we have. The re-cut is playing; the archived copy shows its archive sketch in the table.</p>'
+             : item.kind === "longer" ? `<p class="warn">The archive has this sketch (${esc(m.archive_id)} "${esc(m.archive_title)}"), but this upload runs ${esc(Math.round(m.extra_sec))} s longer; the archive's part starts at ${esc(Math.max(0, Math.round(-m.offset_sec)))} s. Is the rest a sketch of its own? Then "Several sketches". The complete version of the same one? "One sketch". Only titles or chatter? "Already in the archive".</p>`
              : item.kind === "spotcheck_have" ? `<p class="warn">Spot-check: the engine says this is archive sketch ${esc(m.archive_id)} "${esc(m.archive_title)}" (density ${esc(m.density)}). Confirm with "already in the archive", or clear it if wrong.</p>` : "";
   $("#head").innerHTML = `<p><b>${esc(m.title)}</b><br>${esc(m.channel_title)} &middot; ${esc(m.duration_sec)} s &middot; series guess: ${esc(m.series)} &middot; cluster of ${item.size} &middot; <a href="https://youtu.be/${m.video_id}" target="_blank" rel="noreferrer">YouTube</a></p>` +
     (item.hint ? `<p class="hint"><b>Guess, not checked:</b> ${esc(SCOPE_NAMES[item.hint.scope])} &middot; ${esc(item.hint.why)}</p>` : "") + hint;

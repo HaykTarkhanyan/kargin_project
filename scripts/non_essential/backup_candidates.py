@@ -52,15 +52,16 @@ def clusters() -> list[list[str]]:
         by.setdefault(r["cluster_id"], []).append(r)
     out = []
     for members in by.values():
-        if not {m["verdict"] for m in members} & {"new", "new*"}:
+        if not any(m["verdict"] in ("new", "new*") or m.get("extra_sec") for m in members):
             continue
         d = [decisions[m["video_id"]] for m in members if m["video_id"] in decisions]
         if d and (d[-1]["scope"] in REJECTED or d[-1]["already_in_archive"] == "yes"):
             continue
         # a `have` member of a new* cluster is the copy we already hold
-        alive = [m for m in members if m["status"] != "gone" and m["verdict"] in ("new", "new*")]
+        # ...unless it runs longer than ours (extra_sec): then the rest exists only there
+        alive = [m for m in members if m["status"] != "gone" and (m["verdict"] in ("new", "new*") or m.get("extra_sec"))]
         if alive:
-            alive.sort(key=lambda m: (m["role"] != "canonical", m["video_id"]))
+            alive.sort(key=lambda m: (-float(m.get("extra_sec") or 0), m["role"] != "canonical", m["video_id"]))
             out.append((not any(m["source"] == "kargintv" for m in alive), [m["video_id"] for m in alive]))
     return [ids for _, ids in sorted(out)]
 

@@ -95,6 +95,8 @@ def is_have_hit(hit: dict, query_dur: float) -> bool:
             and (hit["q_end"] - hit["q_start"]) >= min(HAVE_MIN_SPAN_SEC, 0.5 * query_dur))
 
 
+LONGER_SEC = 40    # more than opening titles; the shortest thing worth a look
+SAME_CUT_SEC = 15  # how far cuts may shift one alignment between two copies
 EXCERPT = 0.8      # shorter than this share of the longest copy: a piece, not the sketch
 HAVE_COVER = 0.3   # distinct seconds of the SKETCH covered, as a share of the clip
 
@@ -176,6 +178,20 @@ def duplicate_canon(k: pd.DataFrame) -> dict[str, str]:
 
 def is_copy_link(hit: dict, query_dur: float) -> bool:
     return hit["density"] >= MATCH_DENSITY and (hit["q_end"] - hit["q_start"]) >= COPY_SHARE * query_dur
+
+
+def same_recording(hits: list[dict], query_dur: float) -> bool:
+    """Do these hits on ONE other video, both in full length, show the same recording?
+
+    Copies are often re-cut by a second here and there, which splits the match into several
+    stretches, none long enough for is_copy_link. So stretches of about one alignment are
+    added up. Measured on the 305 saved copies (2026-12-24): seven more real pairs at 1.5-10.7
+    points a second over 46-96% of the shorter one; nothing false above 0.6."""
+    top = max(hits, key=lambda h: h["aligned"])
+    near = [h for h in hits if h["aligned"] >= 20 and abs(h["offset_sec"] - top["offset_sec"]) <= SAME_CUT_SEC]
+    return (sum(h["aligned"] for h in near) >= 1.0 * query_dur
+            and _union_len([(h["q_start"], h["q_end"]) for h in near]) >= 0.4 * query_dur)
+
 
 log = logging.getLogger("match_candidates")
 
@@ -274,13 +290,20 @@ def main() -> None:
         log.warning(f"{len(missing)} candidates have no archive match row (no screening clip yet?): {missing[:8]}")
 
     uf = UnionFind()
+    for vid, r in selfm.items():
+        uf.find(vid)
+        for h in r["hits"]:
+            if h["ref"] != vid and is_copy_link(h, r["query_dur"]):
+                uf.union(vid, h["ref"])
     full_self = CAND / "matches_full_self.jsonl"
-    for found in (selfm, read_jsonl(full_self) if full_self.exists() else {}):
-        for vid, r in found.items():
-            uf.find(vid)
-            for h in r["hits"]:
-                if h["ref"] != vid and is_copy_link(h, r["query_dur"]):
-                    uf.union(vid, h["ref"])
+    for vid, r in (read_jsonl(full_self) if full_self.exists() else {}).items():
+        by_ref: dict[str, list[dict]] = {}
+        for h in r["hits"]:
+            if h["ref"] != vid:
+                by_ref.setdefault(h["ref"], []).append(h)
+        for ref, hs in by_ref.items():
+            if any(is_copy_link(h, r["query_dur"]) for h in hs) or same_recording(hs, r["query_dur"]):
+                uf.union(vid, ref)
 
     rows = []
     for _, c in cand.iterrows():
@@ -357,6 +380,15 @@ def main() -> None:
         df[col] = df[col].astype(object).where(~added, val)
     df.loc[added, "verdict"] = "have"
     log.info(f"clusters whose recording is an archive row by now: {len(own)}")
+    # An upload can hold the archive's sketch and more: 21 sketches had a copy 40-196 s longer
+    # (2026-12-24). `have` alone would have hidden that from the triage and the backup.
+    ref_dur = df.archive_ref.map(pd.to_numeric(meta["duration_sec"], errors="coerce"))
+    tempo = pd.to_numeric(df.tempo, errors="coerce").fillna(1.0)
+    extra = pd.to_numeric(df.duration_sec, errors="coerce") / tempo - ref_dur
+    longer = (df.verdict == "have") & (extra >= LONGER_SEC) & ~df.archive_ref.isin(comps)
+    df["extra_sec"] = extra.round().where(longer, "")
+    log.info(f"uploads that run {LONGER_SEC}+ s longer than the archive's copy: {int(longer.sum())} "
+             f"of {df.loc[longer, 'archive_ref'].nunique()} sketches")
     sizes = df.groupby("cluster_id").size()
     df["cluster_size"] = df["cluster_id"].map(sizes)
     have_clusters = set(df.loc[df.verdict == "have", "cluster_id"])
