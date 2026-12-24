@@ -24,6 +24,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-24",
+    title: "Երկխոսությունը սքեթչի էջում",
+    items: [
+      {
+        icon: "💬",
+        text: "Սքեթչի էջում այժմ երևում է նաև ձեռքով համադրված ամբողջ երկխոսությունը",
+        count: "withText",
+      },
+      {
+        icon: "🔗",
+        text: "Սքեթչի հղումը Telegram-ով ուղարկելիս այժմ երևում են նրա նկարը, վերնագիրը և հանրահայտ տողը",
+      },
+    ],
+  },
+  {
     date: "2026-09-12",
     title: "Հավաքածուներ",
     items: [

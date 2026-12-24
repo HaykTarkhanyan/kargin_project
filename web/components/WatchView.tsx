@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Sketch } from "@/lib/types";
 import { formatViews, formatDuration } from "@/lib/format";
+import { dialogueLines } from "@/lib/segments";
 import { related } from "@/lib/related";
 import { ALL } from "@/lib/data";
 import CopyButton from "./CopyButton";
@@ -55,6 +56,16 @@ export default function WatchView({ s }: { s: Sketch }) {
             <Link key={c.slug} href={`/collections/${c.slug}`} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-korange px-3 text-xs font-bold hover:bg-ink hover:text-paper">{c.name}</Link>
           ))}
         </div>
+        {/* The person's transcription comes before the machine's (types.ts keeps them apart). */}
+        {s.text && (
+          <div className="mb-4">
+            <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
+              <span className="font-display text-base tracking-wide">💬 ԵՐԿԽՈՍՈՒԹՅՈՒՆ</span>
+              <span className="text-[11px] font-semibold text-muted">ձեռքով համադրված</span>
+            </div>
+            <LineList lines={dialogueLines(s.text)} all="Ամբողջ երկխոսությունը" />
+          </div>
+        )}
         {s.transcript && (
           <div className="mb-4">
             <div className="mb-2 flex items-baseline gap-2 border-t-2 border-ink pt-3">
@@ -63,7 +74,7 @@ export default function WatchView({ s }: { s: Sketch }) {
                 ավտոմատ ձայնաճանաչում — հնարավոր են սխալներ
               </span>
             </div>
-            <Transcript text={s.transcript.text} />
+            <LineList lines={s.transcript.text.split("\n").filter(Boolean)} all="Ամբողջ վերծանումը" />
           </div>
         )}
         {s.visual && (
@@ -106,25 +117,24 @@ export default function WatchView({ s }: { s: Sketch }) {
     </div>
   );
 }
-/** Lines of transcript shown before the "show everything" disclosure. */
-const TRANSCRIPT_HEAD = 8;
+/** Lines shown before the "show everything" disclosure. */
+const HEAD_LINES = 8;
 
 /**
- * Some transcripts run past 4,000 characters. This used to cap them in a
+ * Dialogue, curated or transcribed. Some transcripts run past 4,000 characters. This used to cap them in a
  * scrollable box, but on a phone that box sits right under the video and eats
  * the swipe meant to scroll the page. A native <details> caps the height the
  * same way with no nested scroller and no JavaScript.
  */
-function Transcript({ text }: { text: string }) {
-  const lines = text.split("\n").filter(Boolean);
-  const rest = lines.slice(TRANSCRIPT_HEAD);
+function LineList({ lines, all }: { lines: string[]; all: string }) {
+  const rest = lines.slice(HEAD_LINES);
   return (
     <div className="space-y-1 rounded-md border-2 border-ink/25 bg-surface px-3 py-2.5 text-sm leading-relaxed">
-      {lines.slice(0, TRANSCRIPT_HEAD).map((line, i) => <p key={i}>{line}</p>)}
+      {lines.slice(0, HEAD_LINES).map((line, i) => <p key={i}>{line}</p>)}
       {rest.length > 0 && (
         <details className="group">
           <summary className="flex min-h-11 cursor-pointer list-none items-center text-[11px] font-extrabold uppercase tracking-wider text-kred [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">▾ Ամբողջ վերծանումը ({lines.length} տող)</span>
+            <span className="group-open:hidden">▾ {all} ({lines.length} տող)</span>
             <span className="hidden group-open:inline">▴ Կրճատել</span>
           </summary>
           <div className="space-y-1">{rest.map((line, i) => <p key={i}>{line}</p>)}</div>

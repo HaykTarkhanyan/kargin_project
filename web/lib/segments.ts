@@ -14,6 +14,20 @@ export function textLines(text: string): string[] {
   return text.split(LINE_SPLIT).map((s) => s.trim()).filter(Boolean);
 }
 
+// A new speaker: a dash after a space, straight before a word ("-Բարև։ -Ո՞վ ես"). A hyphen
+// inside a word ("ոչ-ոք") or a range ("1-2") has no space in front of it.
+const TURN_SPLIT = /\s+(?=-\s?\p{L})/u;
+
+/**
+ * The curated dialogue as lines to READ, one speaker per line where the text marks
+ * speakers (137 of 602 do), otherwise the same lines search uses. Unlike textLines, a
+ * turn keeps its own punctuation.
+ */
+export function dialogueLines(text: string): string[] {
+  const turns = text.split(TURN_SPLIT).map((t) => t.replace(/;\s*$/, "").trim()).filter(Boolean);
+  return turns.length > 1 ? turns : textLines(text);
+}
+
 export interface Segment {
   text: string;
   /** Whether this line matched the query, by any script. */

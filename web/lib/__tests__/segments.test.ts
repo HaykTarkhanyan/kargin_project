@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { textLines, segmentsFor, matchedFirst } from "@/lib/segments";
+import { textLines, dialogueLines, segmentsFor, matchedFirst } from "@/lib/segments";
 
 describe("textLines", () => {
   it("splits on ';' and the Armenian full stop, trimming empties", () => {
@@ -84,6 +84,22 @@ describe("segmentsFor", () => {
 
   it("does not flag lines that do not match", () => {
     expect(segmentsFor(text, "ուզբեկ").every((s) => !s.matched)).toBe(true);
+  });
+});
+
+describe("dialogueLines", () => {
+  it("gives each marked speaker a line and keeps their punctuation", () => {
+    expect(dialogueLines("-Օգնեցե՜ք, օգնեցե՜ք։ -Չքնաղ գեղեցկուհի։ Այծեմնի՞կ։ -Քաջ ասպետ")).toEqual(
+      ["-Օգնեցե՜ք, օգնեցե՜ք։", "-Չքնաղ գեղեցկուհի։ Այծեմնի՞կ։", "-Քաջ ասպետ"]);
+    expect(dialogueLines("-Ա; -Բ")).toEqual(["-Ա", "-Բ"]);
+  });
+
+  it("does not break on a hyphen inside a word or a range", () => {
+    expect(dialogueLines("ոչ-ոք չի լսի 1-2 օր")).toEqual(["ոչ-ոք չի լսի 1-2 օր"]);
+  });
+
+  it("falls back to the search lines when nobody is marked", () => {
+    expect(dialogueLines("ահա վերջ; էէհ; արա")).toEqual(["ահա վերջ", "էէհ", "արա"]);
   });
 });
 
