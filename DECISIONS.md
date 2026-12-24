@@ -6,6 +6,34 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #29 - Claude did the triage; pictures decide where the sound can't
+
+**Date:** 2026-12-24 · **Status:** active. The owner asked for it ("should I do the triage? can
+you do it please?"), so it replaces his own pass (plan step A6).
+
+**Decision.** All 273 open clusters are decided in `data/candidates/decisions.csv`, each with the
+reason and "sure" or "NOT sure" in its notes. 187 are sketches to add (151 Kaset, 36
+Haghordum). Out: 35 not Kargin, 15 other Kargin shows (mostly Kargin Serial), 12 fragments with
+no full copy, 16 longer copies whose extra is only adverts or the opening chat. Eight videos
+hold several sketches and are mined only (Q15). The 30 spot checks of the engine stay open.
+
+**How.** Titles (Ando Arakelian's say which programme a sketch is from), eight frames per video,
+the audio engine, and `match_pictures.py`, which compares frames with 40 frames of every
+archive sketch. `links.csv` holds what was confirmed side by side.
+
+**Why pictures.** 28 phone-cropped shorts were cuts of sketches we have or of full copies in the
+same pile, with the sound changed so that no audio match was possible. The other way round, six
+uploads of two sketches were filed as `have` on 27 s of theme music. One of those had given
+sketch 285 a wrong fan name on the site.
+
+**Known limit.** The picture check misses some true copies: of 21 longer copies known to match,
+it named the right sketch for about 16. So a few of the 187 may still be sketches we have, if
+their sound was changed as well.
+
+**What would change this.** The owner overruling a decision on the triage page: the latest row wins.
+
+---
+
 ## #28 - The triage judges whole videos: compared in full, longer copies included, guesses marked
 
 **Date:** 2026-12-24 · **Status:** active. Extends #21 and #24.

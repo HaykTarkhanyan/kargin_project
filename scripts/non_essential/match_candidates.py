@@ -7,6 +7,9 @@ Inputs (from scripts/audio_index.py):
   data/candidates/matches_self.jsonl      each candidate's clip vs an index of all candidate clips
   data/candidates/matches_full.jsonl      (optional) the saved copies in full length vs the archive index
   data/candidates/matches_full_self.jsonl (optional) the saved copies in full length vs each other
+  data/candidates/matches_full_speed.jsonl (optional) shorts, whole and slowed down, vs both
+  data/candidates/links.csv               (optional) video_id, ref, same (yes/no), how: seen side by side
+  data/candidates/shape.csv               (optional, fetch_shape.py) wide or tall
   data/candidates/matches_speed.jsonl     (optional, speed_pass.py) the `new` ones again, slowed down
   data/candidates/candidates.csv          the A1 list
 
@@ -43,6 +46,7 @@ Writes data/candidates/matches.csv. Usage (~5 s):
 
 from __future__ import annotations
 
+import csv
 import json
 import logging
 import sys
@@ -236,6 +240,7 @@ def canonical_order(members: list[dict]) -> list[dict]:
             m.get("status") != "ok",
             m.get("source") != "kargintv",
             float(m.get("duration_sec") or 0) < EXCERPT * longest,
+            m.get("shape") == "tall",          # cropped for phones: half the picture is gone
             m.get("definition") != "hd",
             str(m.get("channel_created") or "99999999"),
             -int(m.get("channel_videos") or 0),
@@ -285,6 +290,13 @@ def main() -> None:
     gate = (pd.read_csv(gate_path, dtype=str).set_index("channel_id")["decision"].to_dict() if gate_path.exists() else {})
     failed = permanent_failures(CAND / "candidates_failures.csv", set(arch))
     canon = duplicate_canon(k)
+    # links.csv: what the pictures say, seen side by side. "yes" joins a copy whose sound was
+    # changed (dubbed, re-pitched); "no" undoes a match that was only shared music.
+    links_path = CAND / "links.csv"
+    links = list(csv.DictReader(open(links_path, encoding="utf-8"))) if links_path.exists() else []
+    not_same = {(x["video_id"], canon.get(x["ref"], x["ref"])) for x in links if x["same"] == "no"}
+    allowed = lambda r: {**r, "hits": [h for h in r["hits"] if (r["video_id"], canon.get(h["ref"], h["ref"])) not in not_same]}
+    arch = {v: allowed(r) for v, r in arch.items()}
     missing = sorted(set(cand.video_id) - set(arch))
     if missing:
         log.warning(f"{len(missing)} candidates have no archive match row (no screening clip yet?): {missing[:8]}")
@@ -304,6 +316,27 @@ def main() -> None:
         for ref, hs in by_ref.items():
             if any(is_copy_link(h, r["query_dur"]) for h in hs) or same_recording(hs, r["query_dur"]):
                 uf.union(vid, ref)
+    # Shorts slowed down, whole: refs are archive sketches or other candidates.
+    slow_have: dict[str, tuple[str, float]] = {}
+    slow = CAND / "matches_full_speed.jsonl"
+    for line in (slow.read_text(encoding="utf-8").splitlines() if slow.exists() else []):
+        r = json.loads(line)
+        by_ref = {}
+        for h in r["hits"]:
+            by_ref.setdefault(h["ref"], []).append(h)
+        for ref, hs in by_ref.items():
+            if any(is_copy_link(h, r["query_dur"]) for h in hs) or same_recording(hs, r["query_dur"]):
+                if ref in k.index:
+                    slow_have[r["video_id"]] = (ref, r["tempo"])
+                else:
+                    uf.union(r["video_id"], ref)
+    for v, ref in ((x["video_id"], x["ref"]) for x in links if x["same"] == "yes"):
+        if ref in k.index:
+            slow_have.setdefault(v, (ref, ""))
+        elif ref in set(cand.video_id):
+            uf.union(v, ref)
+        else:
+            raise ValueError(f"links.csv: {ref} is neither an archive sketch nor a candidate")
 
     rows = []
     for _, c in cand.iterrows():
@@ -358,7 +391,7 @@ def main() -> None:
             continue
         n_found = 0
         for line in path.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
+            r = allowed(json.loads(line))
             got = best_match(r, canon)
             if got is None or r["video_id"] not in cluster_of:
                 continue
@@ -371,6 +404,15 @@ def main() -> None:
                 df.loc[who, col] = val
             n_found += bool(who.any())
         log.info(f"clusters that match only {what}: {n_found}")
+    n_found = 0
+    for v, (ref, tempo) in slow_have.items():
+        who = (df.cluster_id == cluster_of.get(v)) & (df.verdict == "new")
+        for col, val in {"archive_ref": ref, "archive_id": k.at[ref, "id"], "archive_title": meta.at[ref, "title"],
+                         "verdict": "have", "tempo": str(tempo)}.items():
+            df[col] = df[col].astype(object)
+            df.loc[who, col] = val
+        n_found += bool(who.any())
+    log.info(f"clusters that match only as slowed-down shorts or by eye: {n_found}")
     # A candidate that was added to the archive (rows 703 on) is its own match, and so are its
     # copies: same cluster means the same recording, so there is nothing left to judge.
     own = df[df.video_id.isin(k.index) & (df.verdict == "new")].drop_duplicates("cluster_id")
@@ -401,6 +443,9 @@ def main() -> None:
     df["definition"] = df.video_id.map(status["definition"]).fillna("")
     df["channel_created"] = df.channel_id.map(lambda c: (chans.get(c) or {}).get("created") or "")
     df["channel_videos"] = df.channel_id.map(lambda c: (chans.get(c) or {}).get("video_count_reported") or 0)
+    shape_path = CAND / "shape.csv"
+    shapes = pd.read_csv(shape_path, dtype=str).set_index("video_id")["shape"] if shape_path.exists() else pd.Series(dtype=str)
+    df["shape"] = df.video_id.map(shapes).fillna("")
     df["role"] = "alternate"
     for _, g in df.groupby("cluster_id"):
         best = canonical_order(g.to_dict("records"))[0]

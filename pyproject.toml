@@ -36,6 +36,11 @@ match = [
     # need it. Run with: uv run --group match python scripts/audio_index.py ...
     "audfprint2==0.1.2",
 ]
+pictures = [
+    # Finds copies by their picture when the sound was changed. Run with:
+    # uv run --group pictures python scripts/non_essential/match_pictures.py
+    "opencv-python-headless==5.1.0.95",
+]
 review = [
     # Optional: local-only curation UI. Never deployed; run with
     # uv run --group review python scripts/review_ui.py

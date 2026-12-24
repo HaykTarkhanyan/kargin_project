@@ -181,6 +181,8 @@ def test_a_whole_copy_is_shown_before_an_excerpt():
     trimmed = {**base, "video_id": "c", "definition": "hd", "duration_sec": "170"}      # no opening titles: still whole
     assert [m["video_id"] for m in canonical_order([short, whole, trimmed])] == ["c", "b", "a"]
     assert canonical_order([short, {**whole, "status": "gone"}])[0]["video_id"] == "a"   # it has to play
+    tall = {**whole, "video_id": "0", "definition": "hd", "shape": "tall"}
+    assert canonical_order([tall, whole])[0]["video_id"] == "b"                          # half the picture is gone
 
 
 def test_a_recut_copy_is_the_same_recording_and_shared_music_is_not():

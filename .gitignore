@@ -294,3 +294,5 @@ node_modules/
 /data/compilations/*.v1.jsonl
 # List of saved copies for a full-length match run (absolute paths of this laptop).
 /data/candidates/queue_full.txt
+# Small frames for the picture comparison (match_pictures.py): regenerable, ~8 min.
+/data/candidates/frames/

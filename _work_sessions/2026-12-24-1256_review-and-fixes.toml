@@ -24,6 +24,7 @@ done = [
     "Site: contents of the six long videos, menu of six plus 'more', English scene text folded.",
     "Data: 14 rows had actors in main_actors_count and dialogue in main_actors; moved (backup in data/backups).",
     "Code: ingest_new.py (one command for new rows), yt_download.py (shared settings), safer convert/fetch_transcripts, audio engine tested in CI.",
+    "Triage done by Claude at Aik's request (DECISIONS #29): 187 sketches to add. match_pictures.py finds copies whose sound was changed; two false 'have' verdicts and one wrong fan name (sketch 285) corrected.",
     "D7 closed as not possible from text: 1 of 99 sketches without an actor has a name in any title or description.",
     "Deployed (CI run 51581986442) and checked on karginhaghordum.am: search, a new sketch's player, the Multer collection, no failed requests.",
 ]
@@ -34,7 +35,7 @@ pending = [
     "CLAUDE.md has an uncommitted 'Tasks (kachayt)' section written by another session.",
 ]
 
-next = "Owner: triage (D1), and yes or no to Gemini transcripts for the other ~460 sketches (D6, about $3.50). Claude: D4 with C6, D7, C2, C5, U6, U11."
+next = "Owner: add the 187 sketches (D3)? And yes or no to Gemini transcripts for the other ~460 sketches (D6, about $3.50). Claude: D4 with C6, D7, C2, C5, U6, U11."
 
 files = ["scripts/audio_index.py", "scripts/non_essential/{match_candidates,triage_ui,screen_audio,gate_unclear,backup_candidates,speed_pass}.py",
          "web/lib/{meta,segments,changelog}.ts", "web/components/WatchView.tsx", "web/app/{sitemap,robots}.ts", "docs/2026-12-24-review-and-todo.md"]
