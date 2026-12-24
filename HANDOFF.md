@@ -5,11 +5,13 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## State
 
-- **Archive:** 702 sketches, all still playable on YouTube (checked 2026-12-24).
+- **Archive:** 714 videos of 690 recordings (24 are second uploads), all still playable on YouTube.
+  Rows 703-714 were added on 2026-12-24 (DECISIONS #26).
 - **Growing it (plan: `docs/superpowers/plans/2026-11-03-extend-archive.md`):** candidates are found,
-  matched and waiting for the owner's triage. Nothing has been added yet.
-- **Site:** live at karginhaghordum.am, deployed from `main`. Sketch pages show the hand-typed
-  dialogue and have their own share previews since 2026-12-24.
+  matched and waiting for the owner's triage: 375 clusters, 305 with a copy still on YouTube.
+- **Site:** live at karginhaghordum.am, deployed from `main`. Since 2026-12-24: fan names, lines
+  that play from their second, topics, a search that lives in the address (DECISIONS #25).
+- **Bot:** the running one is the old version. The code is ahead of it (`scripts/deploy_bot.py`).
 - **What to do next:** `docs/2026-12-24-review-and-todo.md`, with ids (D = database, C = code, U = UI).
 
 ## Waiting on the owner
@@ -17,9 +19,11 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 1. **Triage (D1):** `uv run --group review python scripts/non_essential/triage_ui.py`, then
    http://127.0.0.1:5056. If weeks have passed, first run `fetch_candidate_status.py` and
    `match_candidates.py`: fan uploads disappear.
-2. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80
+2. **D6, yes or no:** Gemini transcripts with times for the ~460 sketches without them, about $3.50.
+   Checked on one sketch with known captions: nearly the same words, times off by about 1 s.
+3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80
    collection memberships are drafts that nobody has reviewed.
-3. **`domain-dialog.md`** is a leftover Playwright dump. Delete it if you agree.
+4. **`domain-dialog.md`** is a leftover Playwright dump. Delete it if you agree.
 
 ## Gotchas
 

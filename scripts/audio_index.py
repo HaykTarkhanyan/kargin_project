@@ -230,7 +230,10 @@ def ingest(index: str, inputs: list[Path], new: bool, from_list: bool = False) -
             el = time.time() - t0
             log.info(f"[{i}/{len(files)}] ({el:.0f}s elapsed, ~{el / i * (len(files) - i):.0f}s left)")
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
-    ht.save(str(path))
+    # The write takes a minute; stopped halfway it must not take the old index with it.
+    part = path.with_name(f"{path.stem}.part{path.suffix}")
+    ht.save(str(part))
+    part.replace(path)
     log.info(f"saved {path} ({len(ht.names)} recordings) in {time.time() - t0:.0f}s")
 
 

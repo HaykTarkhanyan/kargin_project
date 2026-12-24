@@ -1,4 +1,4 @@
-title = "Review of the November archive-extension work: fixes, rescue of new sketches, site changes, to-do list"
+title = "Review of the November archive-extension work, then the to-do list: names, timed lines, new home page, 12 new sketches"
 date = "2026-12-24"
 time = "12:56"
 session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
@@ -12,23 +12,35 @@ done = [
     "New: backup_candidates.py (owner Q28) and speed_pass.py (owner Q29, reverses Q26), DECISIONS #24.",
     "Site (owner Q30): dialogue on sketch pages, own title/description/thumbnail per sketch, sitemap.xml, robots.txt, changelog entry. Component tests fixed for Node 25+.",
     "docs/2026-12-24-review-and-todo.md: the review and a prioritised to-do list (D/C/U ids).",
+    "Afternoon, on Aik's 'I won't be reviewing ... do good work': worked through the to-do list alone (DECISIONS #25, #26).",
+    "Names: 336 sketches show the fans' name, 257 more an AI title, both labelled. Topic filter. Timed dialogue lines (741) that play from their second.",
+    "Home page: first 48 cards in the HTML, archive fetched after, search in the address, each recording once, results higher on phones, help when nothing is found.",
+    "Archive: 12 official KarginTV videos that were missing (rows 703-714: sketches 176, 177, 194, 195 and all eight Kargin Multer), with audio, video, Gemini transcripts, scene records, topics, similarity links, music (16 clips of 712-714 still to do).",
+    "Codex reviewed the first version (31 findings, gpt-6.3-astra xhigh); nearly all fixed, see _learnings/2026-12-24-155*.md. Not taken: a web worker for search, and removing four mild insults that quote the sketch.",
+    "Speed pass finished: 31 clusters are sped-up copies of archive sketches. Triage queue: 375 clusters, 305 with a living copy.",
+    "Deployed (CI run 51581986442) and checked on karginhaghordum.am: search, a new sketch's player, the Multer collection, no failed requests.",
 ]
 
 pending = [
     "backup_candidates.py is running (about 315 clusters, a few hours). Resume: .venv/Scripts/python.exe -u scripts/non_essential/backup_candidates.py",
-    "speed_pass.py waits for 2.5 GB of free RAM, then runs (~1 h) and is followed by match_candidates.py. Then commit data/candidates/matches_speed.jsonl and matches.csv. Resume: .venv/Scripts/python.exe -u scripts/non_essential/speed_pass.py, then match_candidates.py",
+    "Music for the last 16 clips of 712-714 (Shazam started refusing): uv run --no-project --python 3.11 --with shazamio==0.8.1 --with pandas scripts/recognize_songs.py --concurrency 1 --ids=kvqWC7Ey0Z0,TY0cLmLbOBE,2RB5VkAzeKE, then build_site_data.py",
+    "The running Telegram bot is the old version; its code now shows fan names and lists each recording once (scripts/deploy_bot.py).",
     "CLAUDE.md has an uncommitted 'Tasks (kachayt)' section written by another session.",
 ]
 
-next = "Owner's triage (D1), after the speed pass has shortened the queue. Then the owner picks from docs/2026-12-24-review-and-todo.md."
+next = "Owner: triage (D1), and yes or no to Gemini transcripts for the other ~460 sketches (D6, about $3.50). Claude: D4 with C6, D7, C2, C5, U6, U11."
 
 files = ["scripts/audio_index.py", "scripts/non_essential/{match_candidates,triage_ui,screen_audio,gate_unclear,backup_candidates,speed_pass}.py",
          "web/lib/{meta,segments,changelog}.ts", "web/components/WatchView.tsx", "web/app/{sitemap,robots}.ts", "docs/2026-12-24-review-and-todo.md"]
-commits = ["fix(scripts): review of the archive-extension pipeline", "51c6856 (push 92abccb..51c6856): with feat(web) dialogue/previews/sitemap and docs", "then this log, HANDOFF.md and the to-do list"]
+commits = ["fix(scripts): review of the archive-extension pipeline", "51c6856 (push 92abccb..51c6856): with feat(web) dialogue/previews/sitemap and docs", "then this log, HANDOFF.md and the to-do list", "fb0cf6d, d9830cf, ce90992 (push 77bbe82..ce90992): names, timed lines, home page, 12 sketches, review fixes, speed pass"]
 
 notes = """
 November's 28-speed sweep script lived only in a temp folder and is gone, so its '12 of 100'
 can't be re-run; speed_pass.py replaces it.
 The laptop was out of RAM most of the session (another session was transcribing a meeting):
 vitest and next build need ~2.5 GB free or they time out.
+Gemini spend for the day, from the ledger: $0.32 (transcripts twice $0.21, two trial runs $0.015, titles and topics $0.075,
+embeddings $0.03). The November Vertex credit has expired, so this is real money.
+fetch_transcripts.py writes its .no_captions markers into data/transcripts and retries ~290 sketches
+that have none; it was stopped and its 28 stray markers were moved out.
 """
