@@ -16,10 +16,10 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **D6, yes or no: Gemini text.** For the 188 new sketches transcripts, titles and topics (~$2.80):
-   without it they are found by name, programme and channel only. For the ~460 older sketches
-   without timed dialogue, ~$3.50 more. Checked on one sketch with known captions: nearly the same
-   words, times off by about 1 s.
+1. **Upload batches 07-12** (`data/transcription_batch/batchNN/batch_for_youtube.mp4`, DECISIONS #31):
+   unlisted, language Armenian set by hand, then download the captions (.srt). For each one:
+   `split_batch_transcript.py --captions FILE --manifest data/transcription_batch/batchNN/manifest.csv`
+   (`--dry-run` first), then `build_site_data.py`. This is how we transcribe; don't propose Gemini.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

@@ -10,13 +10,14 @@ done = [
     "Rows 715-902 online (DECISIONS #30, CI run 51742202416): 878 recordings. Filter by programme, channel on the page, About text and changelog. 8 of 8 new videos tried on the live site load in the player.",
     "reuse_saved_copies.py: 177 videos and their sound came from the rescued copies, 11 were downloaded.",
     "Similar sketches: a Kaset sketch without data suggests others from its tape.",
+    "Transcripts: the owner's re-upload workflow is the standard route, not Gemini (DECISIONS #31). Plans for batches 07-12 hold exactly the 188 new sketches (10.45 h).",
 ]
 pending = [
     "Background: contact sheets, audio index, captions for the 188. Then music (recognize_songs.py, ~3 h; Shazam refuses faster requests), also 16 clips of rows 712-714.",
     "Then build_site_data.py, commit, push.",
     "CLAUDE.md still has an uncommitted 'Tasks (kachayt)' section from another session.",
 ]
-next = "Owner: Gemini text for the new sketches (~2.80 USD), yes or no. Bot redeploy (Q32)."
+next = "Owner: upload batches 07-12 as unlisted with language Armenian, download the captions; then split_batch_transcript.py per batch (DECISIONS #31). Bot redeploy (Q32)."
 files = ["scripts/add_sketch_rows.py", "scripts/reuse_saved_copies.py", "scripts/ingest_new.py", "data/candidates/to_add.csv", "web/lib/{related,title,facets,search}.ts"]
-commits = ["73e9a94 (push e570121..73e9a94)"]
+commits = ["73e9a94 (push e570121..73e9a94)", "dd98a96 (push 73e9a94..dd98a96)"]
 notes = "Free steps only, nothing was spent."

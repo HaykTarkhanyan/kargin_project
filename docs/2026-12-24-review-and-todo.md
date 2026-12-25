@@ -12,7 +12,7 @@ is kept as it was written.
 |---|---|
 | **Done** | D1 (by Claude, at Aik's request, DECISIONS #29), D3 (188 sketches, DECISIONS #30), D2, D5, C1, C3, C2 (`scripts/ingest_new.py`), C5 (`scripts/yt_download.py`), U8, U11, C4 (letters on the way to a word), U1 (for sketches with timed text), U2, U3, U4, U5, U7, U9, U10 |
 | **Partly** | D3 (the 12 official videos are in, rows 703-714; fan uploads wait for D1), C7 (scripts moved, Python pinned) |
-| **Needs you** | D6 (about $3.50, yes or no), D8 (a second copy of the videos) |
+| **Needs you** | D6 (upload batches 07-12), D8 (a second copy of the videos) |
 | **Open, Claude can do** | D4 with C6, U6 (folded away for now; Armenian versions need Gemini) |
 | **Can't be done as planned** | D7: of 99 sketches without an actor, text names one for a single sketch. 14 others had the actor typed in the wrong column, and that is fixed. The rest need someone who watches them |
 | **New** | N1: put the bot live again. Its code now shows fan names and skips second uploads, but the running bot is the old version |
@@ -72,9 +72,9 @@ for sped-up copies, because the same trick is surely in there.
 **D5. A monthly check for dead videos.** *Me, small.*
 All 702 archive videos, plus the candidates. Free, about 60 of 10,000 daily quota units.
 
-**D6. Timed dialogue for the rest.** *Me. Costs money, so a price check first.*
-242 sketches have an Armenian transcript with times. The other 460 need one for U1 to work
-everywhere. The April estimate for all 702 was about $3.
+**D6. Timed dialogue for the rest.** *You upload, I build and split (DECISIONS #31). Free.*
+The 188 new sketches are batches 07-12 (10.45 h). After them, about 445 older sketches have typed
+text but no times (20.8 h, about 12 more videos); U1 needs those times to work everywhere.
 
 **D7. Fill in missing actors.** *Me: suggestions. You: a glance.*
 104 sketches have no actor, so they are missing from actor pages and filters.

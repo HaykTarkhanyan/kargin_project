@@ -6,6 +6,28 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #31 - Transcripts come from the YouTube re-upload, not from Gemini
+
+**Date:** 2026-12-25 · **Status:** active. The owner's call; confirms #1 for the new sketches and
+replaces the paid Gemini run proposed on 2026-12-24 (D6).
+
+**Decision.** Sketches without dialogue go into black videos of about 1.8 h
+(`build_transcription_batch.py`, `render_transcription_batch.py`). The owner uploads them with the
+language set to Armenian and downloads the captions, and `split_batch_transcript.py` cuts them back
+into sketches by time. The 188 new sketches are batches 07-12 (10.45 h).
+
+**Why.** It is free, and it has worked: 178 of our 256 Armenian transcripts came this way.
+
+**Left out.** 11 older sketches the script also picked: nine were in an earlier upload and came back
+almost empty, two already have a Gemini transcript that a new one would overwrite.
+
+**Alternatives rejected.** Gemini: about $2.80 for the 188 with titles and topics. YouTube's own
+captions on the fan uploads: fetched anyway, but its language guess is often wrong (#1).
+
+**What would change this.** YouTube refusing or muting the uploads, or poor Armenian in batch 07.
+
+---
+
 ## #30 - 188 sketches from fan channels join the archive, before their media
 
 **Date:** 2026-12-25 · **Status:** active. The owner approved it ("queue this for tomorrow",
