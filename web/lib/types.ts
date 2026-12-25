@@ -48,6 +48,8 @@ export interface Sketch {
   otherUploads?: string;
   /** This video is several sketches in one: which, and the second each starts. */
   contains?: { id: string; start: number }[];
+  /** The channel, when it is not KarginTV itself. */
+  uploader?: string;
   /** Set only outside Kargin Haghordum, which is nearly everything. */
   series?: "multer" | "kaset";
   /** What it is about: 1-3 keys of lib/topics.ts, machine-tagged. */

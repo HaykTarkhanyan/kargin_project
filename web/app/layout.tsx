@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const THEME_INIT = `try{if(localStorage.getItem('kargin_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 // A shared search opens on the home page's ready-made cards, which are not its results: hide
 // them until SearchExperience has read the address (globals.css, .searching).
-const SEARCH_INIT = `if(/[?&](q|actor|location|language|topic|sort)=/.test(location.search))document.documentElement.classList.add('searching')`;
+const SEARCH_INIT = `if(/[?&](q|actor|location|language|topic|series|sort)=/.test(location.search))document.documentElement.classList.add('searching')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

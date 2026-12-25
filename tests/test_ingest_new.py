@@ -24,7 +24,24 @@ def test_it_stops_at_the_first_failure():
         ran.append(cmd[1])
         return SimpleNamespace(returncode=1 if "video" in cmd[1] else 0)
     assert ingest_new.run(ingest_new.steps(False), call) == "video"
-    assert ran[-1] == "scripts/download_video.py" and len(ran) == 4
+    assert ran[-1] == "scripts/download_video.py" and len(ran) == 5
+
+
+def test_a_saved_copy_is_used_and_kept(tmp_path):
+    import subprocess
+    from scripts.reuse_saved_copies import reuse
+    saved, video, audio = (tmp_path / n for n in ("saved", "video", "audio"))
+    for d in (saved, video, audio):
+        d.mkdir()
+    src = saved / "aaaaaaaaaaa.mp4"
+    if subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=64x36:d=1", "-f", "lavfi", "-i", "sine=d=1", "-shortest", str(src)]).returncode:
+        raise RuntimeError("ffmpeg could not make the sample")
+    assert reuse("715", "ԿԱՐԳԻՆ ԿԱՍԵՏ 3-ՓՈՍԸ", "aaaaaaaaaaa", saved, video, audio)
+    (v,), (a,) = list(video.iterdir()), list(audio.iterdir())
+    assert v.name.startswith("715_") and v.name.endswith("_aaaaaaaaaaa.mp4") and v.name.isascii() and a.suffix == ".m4a"
+    assert src.exists() and v.stat().st_size == src.stat().st_size and a.stat().st_size > 500
+    assert not reuse("715", "x", "aaaaaaaaaaa", saved, video, audio)        # nothing to do twice
+    assert not reuse("716", "x", "bbbbbbbbbbb", saved, video, audio)        # no saved copy: left to the downloaders
 
 
 def test_page_captions_never_replace_a_better_transcript(tmp_path):

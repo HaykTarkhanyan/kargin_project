@@ -6,7 +6,7 @@ export interface SearchState { q: string; filters: Filters; sort: SortKey }
 /** Longer than any line anybody remembers; a pasted page of text would only stall the search. */
 export const MAX_QUERY = 200;
 
-const LISTS = [["location", "location"], ["actor", "actors"], ["language", "language"], ["topic", "topics"]] as const;
+const LISTS = [["location", "location"], ["actor", "actors"], ["language", "language"], ["topic", "topics"], ["series", "series"]] as const;
 const SORTS: SortKey[] = ["views", "newest", "random"];
 
 export function toParams({ q, filters, sort }: SearchState): string {

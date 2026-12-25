@@ -18,7 +18,7 @@ async function mount(ok = true, total = 2) {
   const { default: SearchExperience } = await import("../SearchExperience");
   await act(async () => {
     render(
-      <SearchExperience facets={{ location: {}, actors: { Մկո: 1 }, language: {}, topics: {} }} total={total} withDialogue={2}
+      <SearchExperience facets={{ location: {}, actors: { Մկո: 1 }, language: {}, topics: {}, series: {} }} total={total} withDialogue={2}
         totalViews={2} totalHours={1} suggestions={["Գնա ֆրֆրա"]}>
         <p>first cards</p>
       </SearchExperience>,

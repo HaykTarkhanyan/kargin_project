@@ -40,6 +40,7 @@ export default function WatchView({ s }: { s: Sketch }) {
           <Meta k="Տևողություն" v={formatDuration(s.durationSec)} />
           <Meta k="Դիտումներ" v={formatViews(s.viewCount)} />
           <Meta k="Վերբեռնված" v={s.uploadDate || "—"} />
+          {s.uploader && <Meta k="Ալիք" v={s.uploader} />}
           <div className="col-span-2"><Meta k="Դերասաններ" v={s.actors.join(", ") || "—"} /></div>
         </dl>
       </div>

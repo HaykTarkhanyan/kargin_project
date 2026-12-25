@@ -38,6 +38,11 @@ def test_build_all_rejects_duplicate_video_ids(tmp_path):
                   "text_common": [""], "main_actors": [""], "roles_names": [""],
                   "location": [""], "lighting": [""], "languages": [""]}).to_csv(k, index=False)
     pd.DataFrame({"video_id": ["aaaaaaaaaaa", "aaaaaaaaaaa"], "duration_sec": [10, 10],
-                  "view_count": [1, 1], "upload_date": ["20200101.0", "20200101.0"]}).to_csv(m, index=False)
+                  "view_count": [1, 1], "upload_date": ["20200101.0", "20200101.0"], "uploader": ["KarginTV", "x"]}).to_csv(m, index=False)
     with pytest.raises(ValueError, match="duplicate"):
         build_all(k, m)
+
+
+def test_the_page_can_say_which_fan_saved_it():
+    assert row_to_sketch(_row(uploader="Ando Arakelian"), ACTOR_ALLOWLIST, ACTOR_TYPOS)["uploader"] == "Ando Arakelian"
+    assert "uploader" not in row_to_sketch(_row(uploader="KarginTV"), ACTOR_ALLOWLIST, ACTOR_TYPOS)

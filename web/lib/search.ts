@@ -3,7 +3,7 @@ import { romanize, cyrillize } from "./translit";
 import { normalize } from "./normalize";
 
 export interface Filters {
-  location?: string[]; actors?: string[]; language?: string[]; topics?: string[]; duration?: "<2" | "2-4" | "4+";
+  location?: string[]; actors?: string[]; language?: string[]; topics?: string[]; series?: string[]; duration?: "<2" | "2-4" | "4+";
 }
 export type SortKey = "views" | "newest" | "random";
 
@@ -13,7 +13,7 @@ export { normalize };
 
 // Field weights: catchphrase + title rank highest, then dialogue, then people/place.
 const FIELDS: Array<[keyof Sketch, number]> = [
-  ["textCommon", 5], ["fanName", 5], ["title", 4], ["alsoKnownAs", 4], ["aiTitle", 3], ["text", 3], ["actorsRaw", 2], ["otherUploads", 2], ["rolesNames", 1], ["location", 1],
+  ["textCommon", 5], ["fanName", 5], ["title", 4], ["alsoKnownAs", 4], ["aiTitle", 3], ["text", 3], ["actorsRaw", 2], ["otherUploads", 2], ["rolesNames", 1], ["location", 1], ["uploader", 1],
 ];
 
 // Below curated dialogue (3): a transcript is machine output, so a hit in it is
@@ -79,6 +79,7 @@ function passesFilters(s: Sketch, f: Filters): boolean {
   if (f.actors?.length && !f.actors.some((a) => s.actors.includes(a))) return false;
   if (f.language?.length && !f.language.some((l) => s.languages.includes(l))) return false;
   if (f.topics?.length && !f.topics.some((t) => s.topics?.includes(t))) return false;
+  if (f.series?.length && !f.series.includes(s.series ?? "haghordum")) return false;
   if (f.duration && !durationOk(s.durationSec, f.duration)) return false;
   return true;
 }

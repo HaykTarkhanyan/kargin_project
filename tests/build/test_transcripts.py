@@ -71,7 +71,7 @@ def _payload(tmp_path, curated_text, transcript_text):
     }]).to_csv(k, index=False)
     m = tmp_path / "m.csv"
     pd.DataFrame([{"video_id": "aaaaaaaaaaa", "duration_sec": 100,
-                   "view_count": 1, "upload_date": "20130410"}]).to_csv(m, index=False)
+                   "view_count": 1, "upload_date": "20130410", "uploader": "KarginTV"}]).to_csv(m, index=False)
     td = tmp_path / "tr"
     td.mkdir()
     write(td, "a.hy.json", "aaaaaaaaaaa", transcript_text)

@@ -6,6 +6,30 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #30 - 188 sketches from fan channels join the archive, before their media
+
+**Date:** 2026-12-25 · **Status:** active. The owner approved it ("queue this for tomorrow",
+"proceed"). Free steps only: no Gemini text yet.
+
+**Decision.** Rows 715-902: 36 Haghordum and 152 Kaset sketches (tapes 1-9), listed in
+`data/candidates/to_add.csv`. They went online as soon as their YouTube details were in; audio,
+sheets, captions and music follow. Titles are ours ("Կարգին Կասետ 3 - NAME"), the name comes
+from the fans' titles with typos fixed, other spellings are searchable, and the page names the
+channel (Q17). `series` is a filter now.
+
+**Changed from the triage (#29).** "Longest copy" had picked seven videos that hold more than
+the sketch; a copy of the right length replaced each. One of the seven had joined two sketches,
+"Հարցեր" and "Մանյակ", so 187 became 188. 13 names were already on the site; the pictures of
+every look-alike name were compared, and all are different sketches.
+
+**Known gaps.** 155 of the 188 have no actors, because no title names them (Q11), and none has
+dialogue, topics or a scene record. They are found by name, programme and channel only.
+
+**What would change this.** A visitor reporting a double, or an upload disappearing: then the
+next copy in its cluster replaces the video id.
+
+---
+
 ## #29 - Claude did the triage; pictures decide where the sound can't
 
 **Date:** 2026-12-24 · **Status:** active. The owner asked for it ("should I do the triage? can

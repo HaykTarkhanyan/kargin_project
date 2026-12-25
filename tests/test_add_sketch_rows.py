@@ -31,3 +31,12 @@ def test_a_video_already_in_the_archive_is_refused():
 def test_three_digit_ids_are_the_limit():
     with pytest.raises(ValueError, match="pass 999"):
         with_new_rows(K.assign(id=["999", "012"]), [{"video_id": "ccccccccccc", "title": "x"}], "kaset")
+
+
+def test_a_list_gives_each_its_programme_tape_and_name():
+    from scripts.add_sketch_rows import from_list
+    new = from_list([{"video_id": "ccccccccccc", "series": "kaset", "tape": "3", "name": "Փոսը", "actors": ""},
+                     {"video_id": "ddddddddddd", "series": "haghordum", "tape": "", "name": "", "actors": "Հայկո, Մկո"}])
+    out = with_new_rows(K, new, "haghordum")
+    assert out.titles.tolist()[2:] == ["Կարգին Կասետ 3 - Փոսը", "Կարգին Հաղորդում"]
+    assert out.series.tolist()[2:] == ["kaset", "haghordum"] and out.main_actors.tolist()[2:] == ["", "Հայկո, Մկո"]

@@ -36,7 +36,7 @@ export default function StatsPage() {
         <Card title="Կազմ"><StackedBar parts={[{ label: "Հայկո+Մկո", value: s.composition.duo, color: "#D90012" }, { label: "անսամբլ", value: s.composition.ensemble, color: "#0033A0" }, { label: "մենակ", value: s.composition.solo, color: "#F2A800" }, { label: "չդասակարգված", value: s.composition.uncurated, color: "#8a7c64" }]} /></Card>
         <Card title="Կարգինի բառապաշարը" note="(ստորագիր արտահայտություններն ավելի հետաքրքիր են վերևում)"><WordField words={s.topWords} /></Card>
         <Card title="Միջին դիտում ըստ վայրի" note="Խանութը գերակատարում է (առանց «Այլ»-ի)"><BarList rows={s.locationAvgViews.map((l) => ({ label: l.loc, value: l.avgViews }))} fmt={formatViews} color="#0033A0" /></Card>
-        <Card title="Դիտումները շարքի ընթացքում" note="միջին դիտում ըստ սքեթչի համարի (598-ը՝ համարով)"><TrendLine points={s.viewsBySeq.map((b) => ({ label: b.label.split("-")[0], value: b.avgViews }))} /></Card>
+        <Card title="Դիտումները շարքի ընթացքում" note="միջին դիտում ըստ սքեթչի համարի (միայն համարակալվածները)"><TrendLine points={s.viewsBySeq.map((b) => ({ label: b.label.split("-")[0], value: b.avgViews }))} /></Card>
       </div>
     </main>
   );

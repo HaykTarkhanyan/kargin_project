@@ -12,6 +12,7 @@ export const metadata = pageMetadata("Մասին", "Ինչ է Կարգին Ար�
 
 export default function About() {
   const total = UNIQUE.length;
+  const byFans = UNIQUE.filter((s) => s.uploader).length;
   const withText = UNIQUE.filter((s) => s.text).length;
   const withTranscript = UNIQUE.filter((s) => s.transcript).length;
   const transcriptOnly = UNIQUE.filter((s) => s.transcript && !s.text).length;
@@ -23,8 +24,9 @@ export default function About() {
     <main className="mx-auto max-w-2xl px-4 py-10 sm:px-8 sm:py-14">
       <h1 className="font-display text-4xl sm:text-5xl">Կարգին Արխիվ</h1>
       <p className="mt-5 leading-relaxed opacity-80">
-        KarginTV-ի {total} սքեթչ (2012–2013)՝ որոնելի տող առ տող։ Որոնիր երկխոսությունը,
+        {total} Կարգին սքեթչ՝ որոնելի տող առ տող։ Որոնիր երկխոսությունը,
         դերասանին, վայրը կամ նույնիսկ այն, ինչ երևում է կադրում, ու անցիր ուղիղ YouTube։
+        {" "}{total - byFans} սքեթչը KarginTV-ի ալիքից է, {byFans}-ը՝ երկրպագուների ալիքներից։
       </p>
       <p className="mt-4 leading-relaxed opacity-80">
         Ամբողջ աղյուսակը՝ զտիչներով ու ներբեռնումով, <Link href="/data" className="font-bold underline underline-offset-2 hover:text-kblue">Տվյալներ</Link> էջում է։

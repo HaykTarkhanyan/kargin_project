@@ -2,14 +2,14 @@
 import type { Facets } from "@/lib/facets";
 import { sortedEntries } from "@/lib/facets";
 import type { Filters } from "@/lib/search";
-import { topicLabel } from "@/lib/topics";
+import { seriesLabel, topicLabel } from "@/lib/topics";
 
-type Key = "location" | "actors" | "language" | "topics";
-const KEYS: Key[] = ["topics", "location", "actors", "language"];
+type Key = "location" | "actors" | "language" | "topics" | "series";
+const KEYS: Key[] = ["series", "topics", "location", "actors", "language"];
 
 /** Every chosen value, so all of them can be shown and taken off, frequent or not. */
 export const activeFilters = (f: Filters) =>
-  KEYS.flatMap((key) => (f[key] ?? []).map((value) => ({ key, value, label: key === "topics" ? topicLabel(value) : value })));
+  KEYS.flatMap((key) => (f[key] ?? []).map((value) => ({ key, value, label: key === "topics" ? topicLabel(value) : key === "series" ? seriesLabel(value) : value })));
 
 export const without = (f: Filters, key: Key, value: string): Filters => ({ ...f, [key]: f[key]?.filter((x) => x !== value) });
 
@@ -40,6 +40,7 @@ export default function HeroFilters({ facets, filters, setFilters }:
         <span data-chev className="text-sm transition-transform lg:hidden" aria-hidden>▾</span>
       </label>
       <div className="hidden peer-checked:block lg:block">
+        <Group title="Շարք" entries={choices(facets.series)} sel={filters.series ?? []} on={(v) => toggle("series", v)} label={seriesLabel} />
         <Group title="Թեմա" entries={choices(facets.topics)} sel={filters.topics ?? []} on={(v) => toggle("topics", v)} label={topicLabel} />
         <Group title="Վայր" entries={choices(facets.location, filters.location, 6)} sel={filters.location ?? []} on={(v) => toggle("location", v)} />
         <Group title="Դերասան" entries={choices(facets.actors, filters.actors, 6)} sel={filters.actors ?? []} on={(v) => toggle("actors", v)} />

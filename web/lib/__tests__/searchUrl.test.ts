@@ -3,7 +3,7 @@ import { fromParams, MAX_QUERY, toParams } from "../searchUrl";
 
 describe("search in the address bar", () => {
   it("survives a round trip", () => {
-    const s = { q: "ուր է, ապեր", filters: { location: ["Տուն"], actors: ["Հայկո", "Մկո"], topics: ["doctor"] }, sort: "newest" as const };
+    const s = { q: "ուր է, ապեր", filters: { location: ["Տուն"], actors: ["Հայկո", "Մկո"], topics: ["doctor"], series: ["kaset"] }, sort: "newest" as const };
     expect(fromParams(toParams(s))).toEqual(s);
   });
   it("is empty when nothing was asked", () => {

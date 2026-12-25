@@ -67,6 +67,9 @@ def row_to_sketch(row, allowlist, typos, songs=None, transcripts=None, visual=No
     series = _s(row.get("series"))
     if series and series != "haghordum":       # the default is not worth a field on every row
         out["series"] = series
+    uploader = _s(row.get("uploader"))
+    if uploader and uploader != "KarginTV":    # a fan saved it: the page says who (owner, Q17)
+        out["uploader"] = uploader
     # Omitted when empty rather than shipped as [] on all 702 rows: song
     # recognition covers only part of the archive, and an always-empty field is
     # exactly what the 2026-06-22 payload cleanup removed.
@@ -161,7 +164,7 @@ def mark_duplicates(sketches, duplicate_of):
         best["otherUploads"] = "\n".join(dict.fromkeys(other))
 
 
-_METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date"]
+_METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date", "uploader"]
 
 
 def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_TYPOS,

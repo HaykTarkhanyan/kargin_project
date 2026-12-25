@@ -38,6 +38,7 @@ def without_armenian_transcript() -> list[str]:
 def steps(paid: bool) -> list[tuple[str, list[str]]]:
     out = [
         ("metadata", ["scripts/fetch_youtube_metadata_api.py"]),
+        ("reuse", ["scripts/reuse_saved_copies.py"]),
         ("audio", ["scripts/download_audio.py"]),
         ("audit", ["scripts/audit_audio.py"]),
         ("video", ["scripts/download_video.py", "--sleep", "3"]),
