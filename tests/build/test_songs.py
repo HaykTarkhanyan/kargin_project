@@ -37,6 +37,13 @@ def test_keeps_only_confirmed(tmp_path):
     assert [s["title"] for s in songs] == ["Dancing Queen"]
 
 
+def test_the_laugh_track_is_not_a_song(tmp_path):
+    laugh = {**BASE, "artist": "Sound Effects", "title": "Laughing Audience"}
+    p = _csv(tmp_path, [{**BASE, "start_sec": 0}, {**laugh, "start_sec": 30}, {**laugh, "video_id": "bbbbbbbbbbb"}])
+    songs = load_songs(p)
+    assert [s["artist"] for s in songs["aaaaaaaaaaa"]] == ["ABBA"] and "bbbbbbbbbbb" not in songs
+
+
 def test_same_track_collapses_and_keeps_every_offset(tmp_path):
     p = _csv(tmp_path, [{**BASE, "start_sec": 0}, {**BASE, "start_sec": 30}, {**BASE, "start_sec": 90}])
     songs = load_songs(p)["aaaaaaaaaaa"]

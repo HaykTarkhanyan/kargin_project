@@ -14,6 +14,8 @@ from collections import OrderedDict
 import pandas as pd
 
 REQUIRED = ["video_id", "start_sec", "matched", "artist", "title", "verdict"]
+# Shazam knows the laugh track as a recording ("Laughing Audience"). It isn't music.
+NOT_MUSIC = {"sound effects"}
 _PAREN = re.compile(r"\s*[(\[].*$")
 
 
@@ -45,6 +47,7 @@ def load_songs(csv_path):
         raise ValueError(f"{csv_path} missing required columns: {missing}")  # loud fail
 
     df = df[(df["matched"] == True) & (df["verdict"] == "confirmed")]  # noqa: E712 - pandas mask
+    df = df[~df["artist"].astype(str).str.strip().str.casefold().isin(NOT_MUSIC)]
 
     by_video = {}
     for vid, group in df.groupby("video_id"):
