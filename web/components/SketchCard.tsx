@@ -124,7 +124,7 @@ export default function SketchCard({
         {/* mt-auto pins the footer to the card bottom, so sketches with no
             dialogue (nothing to flex) don't leave a gap under their meta row. */}
         <div className="mt-auto flex items-center gap-2 text-xs font-semibold text-muted">
-          <span>{s.actors.join(" ")}</span><span className="opacity-50">·</span>
+          {s.actors.length > 0 && <><span>{s.actors.join(" ")}</span><span className="opacity-50">·</span></>}
           <span className="text-ink">{formatViews(s.viewCount)} դիտում</span>
         </div>
       </div>

@@ -47,6 +47,16 @@ describe("fan names and second uploads", () => {
   });
 });
 
+describe("sketches from fan channels", () => {
+  const whisky = ALL.find((s) => s.title === "Կարգին Կասետ 3 - Վիսկիի գինը")!;
+  it("show their name, the programme and the channel", () => {
+    expect([displayName(whisky), officialTitle(whisky), whisky.uploader]).toEqual(["Վիսկիի գինը", "Կարգին Կասետ 3", "Archi - V"]);
+  });
+  it("suggest others from the same tape", () => {
+    expect(related(whisky, ALL).map(officialTitle)).toEqual(Array(6).fill("Կարգին Կասետ 3"));
+  });
+});
+
 describe("videos that are several sketches", () => {
   const episodes = ALL.filter((s) => s.contains);
   it("list real, listed sketches, in order and inside the video", () => {

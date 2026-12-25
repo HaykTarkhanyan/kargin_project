@@ -31,13 +31,13 @@ Repo layout (counts as of 2026-09; media dirs under `data/` are gitignored):
 ```
 .
 ├── CLAUDE.md, PLAN.md, PROGRESS.md, NOTES.md, DECISIONS.md, DEFERRED_TODO.md
-├── kargin_eng.csv                  # source-of-truth curation data, 714 rows (703+ added Dec 2026)
+├── kargin_eng.csv                  # source-of-truth curation data, 902 rows (703+ added Dec 2026; 715+ from fan channels)
 ├── data/
-│   ├── youtube_metadata.csv        # 714 rows, YouTube Data API v3
-│   ├── audio/                      # 714 webm/opus, 1.6 GB
+│   ├── youtube_metadata.csv        # 902 rows, YouTube Data API v3
+│   ├── audio/                      # 902 webm/opus or m4a, 2.1 GB
 │   ├── video/                      # full mp4 per sketch, named NNN_Title_<video_id>.mp4
 │   ├── contact_sheets/             # frame-grid image per video (input to annotate-sheets skill)
-│   ├── visual_annotations/         # 714 JSONs — visual annotation sweep is complete
+│   ├── visual_annotations/         # 714 JSONs — none yet for rows 715-902
 │   ├── transcripts_raw/            # yt-dlp JSON3 + .no_captions sentinels
 │   ├── transcripts/                # 496 simplified per-video JSONs (12 from Gemini; the rest have no captions)
 │   ├── transcripts_gemini/         # small flash-lite vs pro STT pilot (18 files), not a full run

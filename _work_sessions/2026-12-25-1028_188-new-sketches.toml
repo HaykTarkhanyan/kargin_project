@@ -1,0 +1,22 @@
+title = "188 sketches from fan channels added: Kargin Kaset and missing Haghordum"
+date = "2026-12-25"
+time = "10:28"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["kargin_eng.csv", "data", "scripts", "scripts/kargin_build", "web", "tests", "docs"]
+
+done = [
+    "Checked the 187 of the triage once more before adding: seven chosen copies held more than the sketch and were replaced, one had glued two sketches (now 188), one false match (shared music) undone.",
+    "Names from the fans' titles, typos fixed, other spellings searchable. 13 names existed already: every look-alike pair compared by picture, all different sketches.",
+    "Rows 715-902 online (DECISIONS #30, CI run 51742202416): 878 recordings. Filter by programme, channel on the page, About text and changelog. 8 of 8 new videos tried on the live site load in the player.",
+    "reuse_saved_copies.py: 177 videos and their sound came from the rescued copies, 11 were downloaded.",
+    "Similar sketches: a Kaset sketch without data suggests others from its tape.",
+]
+pending = [
+    "Background: contact sheets, audio index, captions for the 188. Then music (recognize_songs.py, ~3 h; Shazam refuses faster requests), also 16 clips of rows 712-714.",
+    "Then build_site_data.py, commit, push.",
+    "CLAUDE.md still has an uncommitted 'Tasks (kachayt)' section from another session.",
+]
+next = "Owner: Gemini text for the new sketches (~2.80 USD), yes or no. Bot redeploy (Q32)."
+files = ["scripts/add_sketch_rows.py", "scripts/reuse_saved_copies.py", "scripts/ingest_new.py", "data/candidates/to_add.csv", "web/lib/{related,title,facets,search}.ts"]
+commits = ["73e9a94 (push e570121..73e9a94)"]
+notes = "Free steps only, nothing was spent."

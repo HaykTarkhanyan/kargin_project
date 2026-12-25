@@ -1,4 +1,5 @@
 import type { Sketch } from "./types";
+import { officialTitle } from "./title";
 
 // Actor-frequency table memoized by dataset identity — `related` is called once
 // per sketch page, and rebuilding this over all sketches each time is pure waste.
@@ -36,6 +37,8 @@ function byActors(target: Sketch, all: Sketch[], limit: number, exclude: Set<str
       let score = 0;
       for (const a of target.actors) if (s.actors.includes(a)) score += 1 / (freq[a] || 1);
       if (target.location !== "Այլ" && s.location === target.location) score += 0.05;
+      // The same tape: for most Kaset sketches it is all we know, and it beats "most watched".
+      if (target.uploader && s.uploader && s.series === target.series) score += officialTitle(s) === officialTitle(target) ? 0.04 : 0.01;
       return { s, score };
     });
 
