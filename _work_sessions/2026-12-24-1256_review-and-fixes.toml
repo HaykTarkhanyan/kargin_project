@@ -35,7 +35,7 @@ pending = [
     "CLAUDE.md has an uncommitted 'Tasks (kachayt)' section written by another session.",
 ]
 
-next = "Owner: add the 187 sketches (D3)? And yes or no to Gemini transcripts for the other ~460 sketches (D6, about $3.50). Claude: D4 with C6, D7, C2, C5, U6, U11."
+next = "25 December: add the 187 sketches (D3), plan in HANDOFF.md. Owner: yes or no to Gemini transcripts for the other ~460 sketches (D6, about $3.50). Claude: D4 with C6, D7, C2, C5, U6, U11."
 
 files = ["scripts/audio_index.py", "scripts/non_essential/{match_candidates,triage_ui,screen_audio,gate_unclear,backup_candidates,speed_pass}.py",
          "web/lib/{meta,segments,changelog}.ts", "web/components/WatchView.tsx", "web/app/{sitemap,robots}.ts", "docs/2026-12-24-review-and-todo.md"]

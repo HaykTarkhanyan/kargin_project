@@ -16,10 +16,19 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **D3, yes or no: add the 187 sketches** the triage found (151 Kaset, 36 Haghordum; DECISIONS #29).
-   `add_sketch_rows.py`, then `ingest_new.py`: about 5 hours of downloads, free. Transcripts, titles
-   and topics for them would be about $2.80 more. To overrule a triage decision:
-   `uv run --group review python scripts/non_essential/triage_ui.py`, http://127.0.0.1:5056.
+1. **D3, queued for 25 December (Aik: "queue this for tomorrow"): add the 187 sketches** the triage
+   found (151 Kaset, 36 Haghordum; DECISIONS #29). Free steps only. In this order:
+   1. `add_sketch_rows.py` with the `canonical_video_id` of every decision that is `one_sketch`, in
+      scope and not already in the archive, once per series; then the YouTube metadata.
+   2. Names from the fan titles (Ando Arakelian's first), Kaset number kept; check for clashes.
+   3. Build, test, deploy: the pages play from YouTube, so they can go online before any media step.
+   4. Reuse `data/candidates/video/`: 173 of the 187 are saved there. `download_audio.py` and
+      `download_video.py` don't know that yet; a small step has to copy them over and take the audio
+      out of them. Only 14 need a download.
+   5. In the background afterwards: contact sheets, captions (~45 min), audio index, music (~3 h,
+      the service refuses faster requests).
+   Not without a yes: Gemini transcripts, titles and topics (~$2.80).
+   To overrule a triage decision: `uv run --group review python scripts/non_essential/triage_ui.py`.
 2. **D6, yes or no:** Gemini transcripts with times for the ~460 sketches without them, about $3.50.
    Checked on one sketch with known captions: nearly the same words, times off by about 1 s.
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80
