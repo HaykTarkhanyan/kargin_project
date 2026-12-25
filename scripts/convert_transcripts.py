@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -70,11 +71,10 @@ def extract_seq_and_id(stem: str) -> tuple[int | None, str | None]:
         seq = int(head)
     except ValueError:
         return None, None
-    # Last 11-char alphanumeric chunk is the video_id.
-    tail = stem.rsplit("_", 1)[-1]
-    if len(tail) == 11 and all(c.isalnum() or c in "_-" for c in tail):
-        return seq, tail
-    return seq, None
+    # The video_id is the last 11 characters. It may contain "_" itself, so splitting on "_"
+    # loses it (that hid 52 transcripts until 2026-12-25).
+    m = re.search(r"_([A-Za-z0-9_-]{11})$", stem)
+    return seq, m.group(1) if m else None
 
 
 def convert_one(json3_path: Path, title_lookup: dict[str, str]) -> dict:

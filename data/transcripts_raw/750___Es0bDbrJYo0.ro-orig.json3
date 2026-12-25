@@ -1,0 +1,1256 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 176600,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 60,
+    "dDurationMs": 15209,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muzică]"
+    } ]
+  }, {
+    "tStartMs": 10240,
+    "dDurationMs": 5029,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 10250,
+    "dDurationMs": 7530,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Psalmii",
+      "acAsrConf": 227
+    }, {
+      "utf8": " happening",
+      "tOffsetMs": 1050,
+      "acAsrConf": 178
+    }, {
+      "utf8": " to",
+      "tOffsetMs": 2050,
+      "acAsrConf": 183
+    }, {
+      "utf8": " add",
+      "tOffsetMs": 2769,
+      "acAsrConf": 94
+    }, {
+      "utf8": " zavat",
+      "tOffsetMs": 3040,
+      "acAsrConf": 93
+    }, {
+      "utf8": " aveți",
+      "tOffsetMs": 3849,
+      "acAsrConf": 168
+    }, {
+      "utf8": " au",
+      "tOffsetMs": 4450,
+      "acAsrConf": 169
+    } ]
+  }, {
+    "tStartMs": 15259,
+    "dDurationMs": 2521,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 15269,
+    "dDurationMs": 2511,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "talet",
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 18130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 18140,
+    "dDurationMs": 5790,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "următoare",
+      "acAsrConf": 130
+    }, {
+      "utf8": " Caracal",
+      "tOffsetMs": 1000,
+      "acAsrConf": 75
+    }, {
+      "utf8": " Dumnezeu",
+      "tOffsetMs": 1570,
+      "acAsrConf": 228
+    } ]
+  }, {
+    "tStartMs": 21820,
+    "dDurationMs": 2110,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 21830,
+    "dDurationMs": 3960,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "țară",
+      "acAsrConf": 110
+    }, {
+      "utf8": " fără",
+      "tOffsetMs": 1000,
+      "acAsrConf": 111
+    }, {
+      "utf8": " limbă",
+      "tOffsetMs": 1119,
+      "acAsrConf": 111
+    } ]
+  }, {
+    "tStartMs": 23920,
+    "dDurationMs": 1870,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 23930,
+    "dDurationMs": 4980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "de",
+      "acAsrConf": 114
+    }, {
+      "utf8": " Drept",
+      "tOffsetMs": 1000,
+      "acAsrConf": 155
+    } ]
+  }, {
+    "tStartMs": 25780,
+    "dDurationMs": 3130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 25790,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muzică]"
+    } ]
+  }, {
+    "tStartMs": 30580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 30590,
+    "dDurationMs": 8070,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "cea",
+      "acAsrConf": 179
+    }, {
+      "utf8": " mai",
+      "tOffsetMs": 1000,
+      "acAsrConf": 235
+    }, {
+      "utf8": " des",
+      "tOffsetMs": 1029,
+      "acAsrConf": 129
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 1390,
+      "acAsrConf": 88
+    }, {
+      "utf8": " shaka",
+      "tOffsetMs": 1629,
+      "acAsrConf": 93
+    }, {
+      "utf8": " laka",
+      "tOffsetMs": 2050,
+      "acAsrConf": 93
+    }, {
+      "utf8": " br",
+      "tOffsetMs": 2169,
+      "acAsrConf": 166
+    } ]
+  }, {
+    "tStartMs": 34720,
+    "dDurationMs": 3940,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 34730,
+    "dDurationMs": 8160,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Mergea",
+      "acAsrConf": 79
+    }, {
+      "utf8": " în",
+      "tOffsetMs": 1000,
+      "acAsrConf": 68
+    }, {
+      "utf8": " țară",
+      "tOffsetMs": 1120,
+      "acAsrConf": 123
+    }, {
+      "utf8": " Touch",
+      "tOffsetMs": 1780,
+      "acAsrConf": 150
+    }, {
+      "utf8": " generația",
+      "tOffsetMs": 2349,
+      "acAsrConf": 26
+    }, {
+      "utf8": " mai",
+      "tOffsetMs": 3009,
+      "acAsrConf": 125
+    }, {
+      "utf8": " mult",
+      "tOffsetMs": 3430,
+      "acAsrConf": 90
+    } ]
+  }, {
+    "tStartMs": 38650,
+    "dDurationMs": 4240,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 38660,
+    "dDurationMs": 11800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "corn",
+      "acAsrConf": 45
+    }, {
+      "utf8": " martine",
+      "tOffsetMs": 1020,
+      "acAsrConf": 140
+    }, {
+      "utf8": " na",
+      "tOffsetMs": 2020,
+      "acAsrConf": 223
+    }, {
+      "utf8": " vrut",
+      "tOffsetMs": 2110,
+      "acAsrConf": 223
+    }, {
+      "utf8": " să",
+      "tOffsetMs": 2290,
+      "acAsrConf": 223
+    }, {
+      "utf8": " meargă",
+      "tOffsetMs": 2530,
+      "acAsrConf": 235
+    }, {
+      "utf8": " răsturnăm",
+      "tOffsetMs": 2760,
+      "acAsrConf": 205
+    } ]
+  }, {
+    "tStartMs": 42880,
+    "dDurationMs": 7580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 42890,
+    "dDurationMs": 9480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Îngrijire",
+      "acAsrConf": 81
+    }, {
+      "utf8": " și",
+      "tOffsetMs": 1230,
+      "acAsrConf": 54
+    }, {
+      "utf8": " o",
+      "tOffsetMs": 2230,
+      "acAsrConf": 63
+    }, {
+      "utf8": " nișă",
+      "tOffsetMs": 2800,
+      "acAsrConf": 112
+    }, {
+      "utf8": " e",
+      "tOffsetMs": 3899,
+      "acAsrConf": 57
+    }, {
+      "utf8": " sosit",
+      "tOffsetMs": 4899,
+      "acAsrConf": 57
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 5770,
+      "acAsrConf": 196
+    }, {
+      "utf8": " dar",
+      "tOffsetMs": 6040,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ohmi",
+      "tOffsetMs": 6570,
+      "acAsrConf": 137
+    } ]
+  }, {
+    "tStartMs": 50450,
+    "dDurationMs": 1920,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 50460,
+    "dDurationMs": 7169,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "si",
+      "acAsrConf": 94
+    }, {
+      "utf8": " groaza",
+      "tOffsetMs": 599,
+      "acAsrConf": 164
+    } ]
+  }, {
+    "tStartMs": 52360,
+    "dDurationMs": 5269,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 52370,
+    "dDurationMs": 5259,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "De",
+      "acAsrConf": 148
+    }, {
+      "utf8": " ce",
+      "tOffsetMs": 1259,
+      "acAsrConf": 71
+    }, {
+      "utf8": " nu",
+      "tOffsetMs": 2259,
+      "acAsrConf": 30
+    } ]
+  }, {
+    "tStartMs": 58020,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 58030,
+    "dDurationMs": 5600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jale",
+      "acAsrConf": 26
+    }, {
+      "utf8": " merge",
+      "tOffsetMs": 750,
+      "acAsrConf": 164
+    }, {
+      "utf8": " aici",
+      "tOffsetMs": 1740,
+      "acAsrConf": 95
+    }, {
+      "utf8": " amintiri",
+      "tOffsetMs": 2250,
+      "acAsrConf": 127
+    }, {
+      "utf8": " va",
+      "tOffsetMs": 3180,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ciocolata",
+      "tOffsetMs": 3480,
+      "acAsrConf": 235
+    }, {
+      "utf8": " si",
+      "tOffsetMs": 4200,
+      "acAsrConf": 230
+    } ]
+  }, {
+    "tStartMs": 62369,
+    "dDurationMs": 1261,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62379,
+    "dDurationMs": 6081,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vere",
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 63620,
+    "dDurationMs": 4840,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 63630,
+    "dDurationMs": 10210,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muzică]"
+    } ]
+  }, {
+    "tStartMs": 68450,
+    "dDurationMs": 5390,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 68460,
+    "dDurationMs": 8980,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "a",
+      "acAsrConf": 164
+    }, {
+      "utf8": " Matache",
+      "tOffsetMs": 1049,
+      "acAsrConf": 129
+    }, {
+      "utf8": " Gheorghe",
+      "tOffsetMs": 2049,
+      "acAsrConf": 150
+    }, {
+      "utf8": " Asachi",
+      "tOffsetMs": 2159,
+      "acAsrConf": 115
+    }, {
+      "utf8": " ca",
+      "tOffsetMs": 3159,
+      "acAsrConf": 82
+    }, {
+      "utf8": " alte",
+      "tOffsetMs": 3430,
+      "acAsrConf": 91
+    }, {
+      "utf8": " voi",
+      "tOffsetMs": 4260,
+      "acAsrConf": 81
+    }, {
+      "utf8": " și",
+      "tOffsetMs": 5260,
+      "acAsrConf": 104
+    } ]
+  }, {
+    "tStartMs": 73830,
+    "dDurationMs": 3610,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 73840,
+    "dDurationMs": 7800,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bănci",
+      "acAsrConf": 97
+    }, {
+      "utf8": " cap",
+      "tOffsetMs": 480,
+      "acAsrConf": 56
+    }, {
+      "utf8": " nivel",
+      "tOffsetMs": 870,
+      "acAsrConf": 70
+    }, {
+      "utf8": " European",
+      "tOffsetMs": 1800,
+      "acAsrConf": 47
+    }, {
+      "utf8": " a",
+      "tOffsetMs": 1919,
+      "acAsrConf": 42
+    }, {
+      "utf8": " merge",
+      "tOffsetMs": 2760,
+      "acAsrConf": 235
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 3029,
+      "acAsrConf": 235
+    }, {
+      "utf8": " FC",
+      "tOffsetMs": 3090,
+      "acAsrConf": 228
+    } ]
+  }, {
+    "tStartMs": 77430,
+    "dDurationMs": 4210,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 77440,
+    "dDurationMs": 10020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "liderii",
+      "acAsrConf": 235
+    }, {
+      "utf8": " semn",
+      "tOffsetMs": 360,
+      "acAsrConf": 235
+    }, {
+      "utf8": " am",
+      "tOffsetMs": 1100,
+      "acAsrConf": 184
+    }, {
+      "utf8": " absolvit",
+      "tOffsetMs": 2100,
+      "acAsrConf": 124
+    }, {
+      "utf8": " Liceul",
+      "tOffsetMs": 2640,
+      "acAsrConf": 124
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 3300,
+      "acAsrConf": 71
+    }, {
+      "utf8": " Artă",
+      "tOffsetMs": 3719,
+      "acAsrConf": 59
+    } ]
+  }, {
+    "tStartMs": 81630,
+    "dDurationMs": 5830,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 81640,
+    "dDurationMs": 9990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "avem",
+      "acAsrConf": 178
+    }, {
+      "utf8": " vocea",
+      "tOffsetMs": 1100,
+      "acAsrConf": 210
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 2210,
+      "acAsrConf": 229
+    }, {
+      "utf8": " examen",
+      "tOffsetMs": 3210,
+      "acAsrConf": 115
+    }, {
+      "utf8": " Stewart",
+      "tOffsetMs": 3960,
+      "acAsrConf": 67
+    }, {
+      "utf8": " Antena",
+      "tOffsetMs": 4680,
+      "acAsrConf": 126
+    }, {
+      "utf8": " stop",
+      "tOffsetMs": 5400,
+      "acAsrConf": 25
+    } ]
+  }, {
+    "tStartMs": 87450,
+    "dDurationMs": 4180,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 87460,
+    "dDurationMs": 7049,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "de",
+      "acAsrConf": 94
+    }, {
+      "utf8": " iluminat",
+      "tOffsetMs": 180,
+      "acAsrConf": 91
+    }, {
+      "utf8": " labute",
+      "tOffsetMs": 600,
+      "acAsrConf": 113
+    }, {
+      "utf8": " cacao",
+      "tOffsetMs": 1500,
+      "acAsrConf": 133
+    }, {
+      "utf8": " Buta",
+      "tOffsetMs": 2070,
+      "acAsrConf": 37
+    }, {
+      "utf8": " ci",
+      "tOffsetMs": 2730,
+      "acAsrConf": 115
+    }, {
+      "utf8": " Ham",
+      "tOffsetMs": 3030,
+      "acAsrConf": 52
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 3900,
+      "acAsrConf": 131
+    } ]
+  }, {
+    "tStartMs": 91620,
+    "dDurationMs": 2889,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 91630,
+    "dDurationMs": 6180,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bootcamp",
+      "acAsrConf": 48
+    }, {
+      "utf8": " picioruș",
+      "tOffsetMs": 420,
+      "acAsrConf": 101
+    }, {
+      "utf8": " dublu",
+      "tOffsetMs": 1349,
+      "acAsrConf": 111
+    }, {
+      "utf8": " scop",
+      "tOffsetMs": 1440,
+      "acAsrConf": 99
+    }, {
+      "utf8": " Ion",
+      "tOffsetMs": 1879,
+      "acAsrConf": 94
+    } ]
+  }, {
+    "tStartMs": 94499,
+    "dDurationMs": 3311,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 94509,
+    "dDurationMs": 8390,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dezideriu",
+      "acAsrConf": 29
+    }, {
+      "utf8": " ziar",
+      "tOffsetMs": 420,
+      "acAsrConf": 49
+    }, {
+      "utf8": " și",
+      "tOffsetMs": 1411,
+      "acAsrConf": 112
+    }, {
+      "utf8": " că",
+      "tOffsetMs": 1530,
+      "acAsrConf": 61
+    }, {
+      "utf8": " așa",
+      "tOffsetMs": 1920,
+      "acAsrConf": 89
+    }, {
+      "utf8": " că",
+      "tOffsetMs": 2220,
+      "acAsrConf": 70
+    }, {
+      "utf8": " loc",
+      "tOffsetMs": 2461,
+      "acAsrConf": 106
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 2701,
+      "acAsrConf": 127
+    }, {
+      "utf8": " pânză",
+      "tOffsetMs": 2821,
+      "acAsrConf": 115
+    } ]
+  }, {
+    "tStartMs": 97800,
+    "dDurationMs": 5099,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 97810,
+    "dDurationMs": 8839,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "sau",
+      "acAsrConf": 148
+    }, {
+      "utf8": " toate",
+      "tOffsetMs": 419,
+      "acAsrConf": 119
+    }, {
+      "utf8": " moartă",
+      "tOffsetMs": 1339,
+      "acAsrConf": 147
+    }, {
+      "utf8": " cervicală",
+      "tOffsetMs": 2339,
+      "acAsrConf": 140
+    } ]
+  }, {
+    "tStartMs": 102889,
+    "dDurationMs": 3760,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 102899,
+    "dDurationMs": 7691,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Snow",
+      "acAsrConf": 76
+    }, {
+      "utf8": " încerca",
+      "tOffsetMs": 1000,
+      "acAsrConf": 46
+    }, {
+      "utf8": " Isuse",
+      "tOffsetMs": 1601,
+      "acAsrConf": 118
+    }, {
+      "utf8": " tu",
+      "tOffsetMs": 2441,
+      "acAsrConf": 163
+    } ]
+  }, {
+    "tStartMs": 106639,
+    "dDurationMs": 3951,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 106649,
+    "dDurationMs": 5551,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ialomița",
+      "acAsrConf": 61
+    }, {
+      "utf8": " o",
+      "tOffsetMs": 1000,
+      "acAsrConf": 93
+    }, {
+      "utf8": " iubesc",
+      "tOffsetMs": 1390,
+      "acAsrConf": 199
+    }, {
+      "utf8": " pe",
+      "tOffsetMs": 2051,
+      "acAsrConf": 91
+    }, {
+      "utf8": " Iuliana",
+      "tOffsetMs": 2441,
+      "acAsrConf": 66
+    }, {
+      "utf8": " puschila",
+      "tOffsetMs": 2941,
+      "acAsrConf": 61
+    } ]
+  }, {
+    "tStartMs": 110580,
+    "dDurationMs": 1620,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 110590,
+    "dDurationMs": 5089,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "variașul",
+      "acAsrConf": 86
+    } ]
+  }, {
+    "tStartMs": 112190,
+    "dDurationMs": 3489,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 112200,
+    "dDurationMs": 6280,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "brichete",
+      "acAsrConf": 221
+    }, {
+      "utf8": " ronson",
+      "tOffsetMs": 1000,
+      "acAsrConf": 65
+    } ]
+  }, {
+    "tStartMs": 115669,
+    "dDurationMs": 2811,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 115679,
+    "dDurationMs": 4751,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pastravaria",
+      "acAsrConf": 156
+    }, {
+      "utf8": " Suzuki",
+      "tOffsetMs": 1000,
+      "acAsrConf": 148
+    } ]
+  }, {
+    "tStartMs": 118470,
+    "dDurationMs": 1960,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 118480,
+    "dDurationMs": 6450,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "psihoza",
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 120420,
+    "dDurationMs": 4510,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 120430,
+    "dDurationMs": 4500,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Golf",
+      "acAsrConf": 128
+    }, {
+      "utf8": " V",
+      "tOffsetMs": 1000,
+      "acAsrConf": 122
+    }, {
+      "utf8": " duv",
+      "tOffsetMs": 1930,
+      "acAsrConf": 123
+    } ]
+  }, {
+    "tStartMs": 125940,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 125950,
+    "dDurationMs": 5220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Rafael",
+      "acAsrConf": 235
+    }, {
+      "utf8": " Nadal",
+      "tOffsetMs": 1229,
+      "acAsrConf": 235
+    }, {
+      "utf8": " picioare",
+      "tOffsetMs": 2229,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 131820,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 131830,
+    "dDurationMs": 6250,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "de",
+      "acAsrConf": 235
+    }, {
+      "utf8": " lemne",
+      "tOffsetMs": 1000,
+      "acAsrConf": 235
+    }, {
+      "utf8": " rețea",
+      "tOffsetMs": 2250,
+      "acAsrConf": 50
+    }, {
+      "utf8": " led",
+      "tOffsetMs": 3250,
+      "acAsrConf": 36
+    } ]
+  }, {
+    "tStartMs": 138370,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 138380,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ăla",
+      "acAsrConf": 65
+    }, {
+      "utf8": " așa",
+      "tOffsetMs": 810,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ca",
+      "tOffsetMs": 960,
+      "acAsrConf": 125
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 1650,
+      "acAsrConf": 235
+    }, {
+      "utf8": " Gara",
+      "tOffsetMs": 1830,
+      "acAsrConf": 232
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 2580,
+      "acAsrConf": 235
+    }, {
+      "utf8": " Sud",
+      "tOffsetMs": 2910,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 143790,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 143800,
+    "dDurationMs": 8260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "produs",
+      "acAsrConf": 72
+    }, {
+      "utf8": " să",
+      "tOffsetMs": 1000,
+      "acAsrConf": 84
+    }, {
+      "utf8": " merg",
+      "tOffsetMs": 1150,
+      "acAsrConf": 46
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 1420,
+      "acAsrConf": 61
+    }, {
+      "utf8": " avut",
+      "tOffsetMs": 1570,
+      "acAsrConf": 30
+    }, {
+      "utf8": " ca",
+      "tOffsetMs": 1990,
+      "acAsrConf": 164
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 2230,
+      "acAsrConf": 180
+    }, {
+      "utf8": " muncă",
+      "tOffsetMs": 2620,
+      "acAsrConf": 165
+    }, {
+      "utf8": " vor",
+      "tOffsetMs": 3570,
+      "acAsrConf": 173
+    } ]
+  }, {
+    "tStartMs": 148360,
+    "dDurationMs": 3700,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 148370,
+    "dDurationMs": 6080,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "știe",
+      "acAsrConf": 41
+    }, {
+      "utf8": " Bershka",
+      "tOffsetMs": 390,
+      "acAsrConf": 90
+    }, {
+      "utf8": " colecția",
+      "tOffsetMs": 1250,
+      "acAsrConf": 25
+    }, {
+      "utf8": " la",
+      "tOffsetMs": 2250,
+      "acAsrConf": 59
+    }, {
+      "utf8": " gâtul",
+      "tOffsetMs": 2850,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 3330,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 3540,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 3570,
+      "acAsrConf": 235
+    } ]
+  }, {
+    "tStartMs": 152050,
+    "dDurationMs": 2400,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 152060,
+    "dDurationMs": 2390,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ți",
+      "acAsrConf": 235
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 60,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 120,
+      "acAsrConf": 161
+    }, {
+      "utf8": " ți",
+      "tOffsetMs": 240,
+      "acAsrConf": 144
+    } ]
+  }, {
+    "tStartMs": 155520,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 155530,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muzică]"
+    } ]
+  }, {
+    "tStartMs": 161670,
+    "dDurationMs": 1780,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 161680,
+    "dDurationMs": 3990,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "se",
+      "acAsrConf": 207
+    } ]
+  }, {
+    "tStartMs": 163440,
+    "dDurationMs": 2230,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 163450,
+    "dDurationMs": 4180,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "miau",
+      "acAsrConf": 99
+    } ]
+  }, {
+    "tStartMs": 165660,
+    "dDurationMs": 1970,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 165670,
+    "dDurationMs": 4530,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "miau",
+      "acAsrConf": 99
+    } ]
+  }, {
+    "tStartMs": 167620,
+    "dDurationMs": 2580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 167630,
+    "dDurationMs": 8970,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muzică]"
+    } ]
+  }, {
+    "tStartMs": 170190,
+    "dDurationMs": 6410,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 170200,
+    "dDurationMs": 6400,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kali",
+      "acAsrConf": 96
+    }, {
+      "utf8": " c",
+      "tOffsetMs": 1000,
+      "acAsrConf": 235
+    }, {
+      "utf8": " r",
+      "tOffsetMs": 1270,
+      "acAsrConf": 235
+    }, {
+      "utf8": " î",
+      "tOffsetMs": 1980,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ș",
+      "tOffsetMs": 2980,
+      "acAsrConf": 235
+    }, {
+      "utf8": " ț",
+      "tOffsetMs": 3400,
+      "acAsrConf": 170
+    } ]
+  } ]
+}

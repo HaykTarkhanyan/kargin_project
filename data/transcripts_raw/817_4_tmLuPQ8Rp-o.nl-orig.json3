@@ -1,0 +1,726 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 136740,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 610,
+    "dDurationMs": 13410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 13360,
+    "dDurationMs": 660,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 13370,
+    "dDurationMs": 2689,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dan",
+      "acAsrConf": 214
+    }, {
+      "utf8": " doen",
+      "tOffsetMs": 210,
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 14010,
+    "dDurationMs": 2049,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 14020,
+    "dDurationMs": 3510,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 16049,
+    "dDurationMs": 1481,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 16059,
+    "dDurationMs": 4780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "doen",
+      "acAsrConf": 227
+    } ]
+  }, {
+    "tStartMs": 17520,
+    "dDurationMs": 3319,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 17530,
+    "dDurationMs": 3309,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 21160,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 21170,
+    "dDurationMs": 10190,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "oké",
+      "acAsrConf": 226
+    } ]
+  }, {
+    "tStartMs": 22120,
+    "dDurationMs": 9240,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 22130,
+    "dDurationMs": 12749,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 31350,
+    "dDurationMs": 3529,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 31360,
+    "dDurationMs": 5860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "politieke",
+      "acAsrConf": 133
+    }, {
+      "utf8": " touran",
+      "tOffsetMs": 1000,
+      "acAsrConf": 109
+    }, {
+      "utf8": " te",
+      "tOffsetMs": 1449,
+      "acAsrConf": 141
+    }, {
+      "utf8": " verhullen",
+      "tOffsetMs": 1690,
+      "acAsrConf": 153
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 2530,
+      "acAsrConf": 203
+    }, {
+      "utf8": " is",
+      "tOffsetMs": 3100,
+      "acAsrConf": 207
+    }, {
+      "utf8": " een",
+      "tOffsetMs": 3340,
+      "acAsrConf": 183
+    } ]
+  }, {
+    "tStartMs": 34869,
+    "dDurationMs": 2351,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 34879,
+    "dDurationMs": 4411,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nieuw",
+      "acAsrConf": 178
+    }, {
+      "utf8": " arkady",
+      "tOffsetMs": 331,
+      "acAsrConf": 0
+    }, {
+      "utf8": " was",
+      "tOffsetMs": 811,
+      "acAsrConf": 0
+    }, {
+      "utf8": " pas",
+      "tOffsetMs": 1141,
+      "acAsrConf": 172
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 1531,
+      "acAsrConf": 0
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 1680,
+      "acAsrConf": 0
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 1891,
+      "acAsrConf": 187
+    }, {
+      "utf8": " wii",
+      "tOffsetMs": 2041,
+      "acAsrConf": 74
+    }, {
+      "utf8": " mote",
+      "tOffsetMs": 2131,
+      "acAsrConf": 74
+    } ]
+  }, {
+    "tStartMs": 37210,
+    "dDurationMs": 2080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 37220,
+    "dDurationMs": 4390,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zouden",
+      "acAsrConf": 0
+    }, {
+      "utf8": " beschouwen",
+      "tOffsetMs": 359,
+      "acAsrConf": 204
+    }, {
+      "utf8": " dit",
+      "tOffsetMs": 839,
+      "acAsrConf": 155
+    }, {
+      "utf8": " als",
+      "tOffsetMs": 1260,
+      "acAsrConf": 190
+    }, {
+      "utf8": " arthur",
+      "tOffsetMs": 1470,
+      "acAsrConf": 0
+    }, {
+      "utf8": " tegen",
+      "tOffsetMs": 1859,
+      "acAsrConf": 243
+    } ]
+  }, {
+    "tStartMs": 39280,
+    "dDurationMs": 2330,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 39290,
+    "dDurationMs": 18350,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "china",
+      "acAsrConf": 241
+    } ]
+  }, {
+    "tStartMs": 41600,
+    "dDurationMs": 16040,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 41610,
+    "dDurationMs": 18900,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 57630,
+    "dDurationMs": 2880,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 57640,
+    "dDurationMs": 4970,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Applaus]"
+    } ]
+  }, {
+    "tStartMs": 60500,
+    "dDurationMs": 2110,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 60510,
+    "dDurationMs": 7090,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "wat",
+      "acAsrConf": 201
+    }, {
+      "utf8": " er",
+      "tOffsetMs": 1000,
+      "acAsrConf": 201
+    } ]
+  }, {
+    "tStartMs": 62600,
+    "dDurationMs": 5000,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62610,
+    "dDurationMs": 9060,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zou",
+      "acAsrConf": 201
+    }, {
+      "utf8": " gebeuren",
+      "tOffsetMs": 1000,
+      "acAsrConf": 201
+    }, {
+      "utf8": " als",
+      "tOffsetMs": 2100,
+      "acAsrConf": 100
+    }, {
+      "utf8": " marcus",
+      "tOffsetMs": 3100,
+      "acAsrConf": 106
+    }, {
+      "utf8": " passie",
+      "tOffsetMs": 3880,
+      "acAsrConf": 141
+    }, {
+      "utf8": " nodig",
+      "tOffsetMs": 4330,
+      "acAsrConf": 130
+    }, {
+      "utf8": " om",
+      "tOffsetMs": 4660,
+      "acAsrConf": 115
+    } ]
+  }, {
+    "tStartMs": 67590,
+    "dDurationMs": 4080,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 67600,
+    "dDurationMs": 16480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "worden",
+      "acAsrConf": 134
+    }, {
+      "utf8": " als",
+      "tOffsetMs": 420,
+      "acAsrConf": 201
+    }, {
+      "utf8": " journalisten",
+      "tOffsetMs": 1080,
+      "acAsrConf": 111
+    }, {
+      "utf8": " gotham",
+      "tOffsetMs": 1769,
+      "acAsrConf": 214
+    } ]
+  }, {
+    "tStartMs": 71660,
+    "dDurationMs": 12420,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 71670,
+    "dDurationMs": 12410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 84440,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 84450,
+    "dDurationMs": 5750,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "puur",
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 86140,
+    "dDurationMs": 4060,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 86150,
+    "dDurationMs": 6480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pewdiepie",
+      "acAsrConf": 229
+    }, {
+      "utf8": " drie",
+      "tOffsetMs": 660,
+      "acAsrConf": 232
+    }, {
+      "utf8": " uur",
+      "tOffsetMs": 1040,
+      "acAsrConf": 208
+    }, {
+      "utf8": " over",
+      "tOffsetMs": 2090,
+      "acAsrConf": 143
+    }, {
+      "utf8": " deed",
+      "tOffsetMs": 3090,
+      "acAsrConf": 183
+    }, {
+      "utf8": " maar",
+      "tOffsetMs": 3480,
+      "acAsrConf": 144
+    }, {
+      "utf8": " om",
+      "tOffsetMs": 3870,
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 90190,
+    "dDurationMs": 2440,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 90200,
+    "dDurationMs": 4920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "naar",
+      "acAsrConf": 118
+    }, {
+      "utf8": " de",
+      "tOffsetMs": 360,
+      "acAsrConf": 178
+    }, {
+      "utf8": " teen",
+      "tOffsetMs": 900,
+      "acAsrConf": 155
+    }, {
+      "utf8": " dus",
+      "tOffsetMs": 1230,
+      "acAsrConf": 200
+    }, {
+      "utf8": " iets",
+      "tOffsetMs": 1440,
+      "acAsrConf": 227
+    }, {
+      "utf8": " hadden",
+      "tOffsetMs": 1710,
+      "acAsrConf": 219
+    }, {
+      "utf8": " we",
+      "tOffsetMs": 1890,
+      "acAsrConf": 203
+    }, {
+      "utf8": " plakken",
+      "tOffsetMs": 2100,
+      "acAsrConf": 165
+    } ]
+  }, {
+    "tStartMs": 92620,
+    "dDurationMs": 2500,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 92630,
+    "dDurationMs": 5840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "zodat",
+      "acAsrConf": 209
+    }, {
+      "utf8": " alle",
+      "tOffsetMs": 300,
+      "acAsrConf": 203
+    }, {
+      "utf8": " vaste",
+      "tOffsetMs": 690,
+      "acAsrConf": 224
+    }, {
+      "utf8": " voor",
+      "tOffsetMs": 1290,
+      "acAsrConf": 236
+    }, {
+      "utf8": " je",
+      "tOffsetMs": 1500,
+      "acAsrConf": 236
+    }, {
+      "utf8": " samsung",
+      "tOffsetMs": 1650,
+      "acAsrConf": 114
+    }, {
+      "utf8": " kransen",
+      "tOffsetMs": 1860,
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 95110,
+    "dDurationMs": 3360,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 95120,
+    "dDurationMs": 7320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hem",
+      "acAsrConf": 135
+    }, {
+      "utf8": " in",
+      "tOffsetMs": 120,
+      "acAsrConf": 216
+    }, {
+      "utf8": " bakken",
+      "tOffsetMs": 450,
+      "acAsrConf": 231
+    }, {
+      "utf8": " zonder",
+      "tOffsetMs": 690,
+      "acAsrConf": 235
+    }, {
+      "utf8": " shop",
+      "tOffsetMs": 990,
+      "acAsrConf": 172
+    } ]
+  }, {
+    "tStartMs": 98460,
+    "dDurationMs": 3980,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 98470,
+    "dDurationMs": 12790,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "altijd",
+      "acAsrConf": 201
+    }, {
+      "utf8": " op",
+      "tOffsetMs": 270,
+      "acAsrConf": 201
+    }, {
+      "utf8": " chauffeurs",
+      "tOffsetMs": 390,
+      "acAsrConf": 0
+    }, {
+      "utf8": " aquatische",
+      "tOffsetMs": 1020,
+      "acAsrConf": 200
+    }, {
+      "utf8": " bunker",
+      "tOffsetMs": 1650,
+      "acAsrConf": 164
+    } ]
+  }, {
+    "tStartMs": 102430,
+    "dDurationMs": 8830,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 102440,
+    "dDurationMs": 8820,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 111580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 111590,
+    "dDurationMs": 2870,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "vroeger",
+      "acAsrConf": 218
+    } ]
+  }, {
+    "tStartMs": 118720,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 118730,
+    "dDurationMs": 5139,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Muziek]"
+    } ]
+  }, {
+    "tStartMs": 127470,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 127480,
+    "dDurationMs": 2480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "een",
+      "acAsrConf": 125
+    }, {
+      "utf8": " bord",
+      "tOffsetMs": 60,
+      "acAsrConf": 81
+    }, {
+      "utf8": " slang",
+      "tOffsetMs": 330,
+      "acAsrConf": 0
+    } ]
+  }, {
+    "tStartMs": 128219,
+    "dDurationMs": 1741,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 128229,
+    "dDurationMs": 8511,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Applaus]"
+    } ]
+  }, {
+    "tStartMs": 129950,
+    "dDurationMs": 6790,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 129960,
+    "dDurationMs": 6780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nog",
+      "acAsrConf": 65
+    }, {
+      "utf8": " voller",
+      "tOffsetMs": 1440,
+      "acAsrConf": 186
+    }, {
+      "utf8": " te",
+      "tOffsetMs": 2440,
+      "acAsrConf": 255
+    }, {
+      "utf8": " voldoen",
+      "tOffsetMs": 2740,
+      "acAsrConf": 225
+    }, {
+      "utf8": " minuten",
+      "tOffsetMs": 3460,
+      "acAsrConf": 69
+    }, {
+      "utf8": " over",
+      "tOffsetMs": 4390,
+      "acAsrConf": 137
+    } ]
+  } ]
+}

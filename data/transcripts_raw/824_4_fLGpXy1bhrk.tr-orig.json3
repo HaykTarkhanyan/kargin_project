@@ -1,0 +1,610 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 186470,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 3860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bu",
+      "acAsrConf": 75
+    } ]
+  }, {
+    "tStartMs": 610,
+    "dDurationMs": 3250,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 620,
+    "dDurationMs": 3240,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 4660,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 4670,
+    "dDurationMs": 5410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ay",
+      "acAsrConf": 194
+    } ]
+  }, {
+    "tStartMs": 6550,
+    "dDurationMs": 3530,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 6560,
+    "dDurationMs": 7860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "dayamasın",
+      "acAsrConf": 55
+    }, {
+      "utf8": " ağaçtır",
+      "tOffsetMs": 1000,
+      "acAsrConf": 168
+    }, {
+      "utf8": " karelya",
+      "tOffsetMs": 1900,
+      "acAsrConf": 92
+    }, {
+      "utf8": " Susuz",
+      "tOffsetMs": 2470,
+      "acAsrConf": 105
+    }, {
+      "utf8": " ve",
+      "tOffsetMs": 3039,
+      "acAsrConf": 156
+    }, {
+      "utf8": " Rus",
+      "tOffsetMs": 3249,
+      "acAsrConf": 104
+    } ]
+  }, {
+    "tStartMs": 10070,
+    "dDurationMs": 4350,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 10080,
+    "dDurationMs": 4340,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "pası",
+      "acAsrConf": 107
+    }, {
+      "utf8": " lamba",
+      "tOffsetMs": 450,
+      "acAsrConf": 120
+    }, {
+      "utf8": " vazo",
+      "tOffsetMs": 1019,
+      "acAsrConf": 41
+    }, {
+      "utf8": " Hint",
+      "tOffsetMs": 1530,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 15940,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 15950,
+    "dDurationMs": 3490,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 21790,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 21800,
+    "dDurationMs": 4350,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 23140,
+    "dDurationMs": 3010,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 23150,
+    "dDurationMs": 3000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eğlenceli",
+      "acAsrConf": 189
+    } ]
+  }, {
+    "tStartMs": 28800,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 28810,
+    "dDurationMs": 14510,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 39310,
+    "dDurationMs": 4010,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 39320,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "iyice",
+      "acAsrConf": 162
+    }, {
+      "utf8": " o",
+      "tOffsetMs": 1000,
+      "acAsrConf": 99
+    } ]
+  }, {
+    "tStartMs": 60000,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 60010,
+    "dDurationMs": 3350,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "on",
+      "acAsrConf": 93
+    }, {
+      "utf8": " numara",
+      "tOffsetMs": 29,
+      "acAsrConf": 148
+    }, {
+      "utf8": " ne",
+      "tOffsetMs": 660,
+      "acAsrConf": 127
+    }, {
+      "utf8": " zaman",
+      "tOffsetMs": 750,
+      "acAsrConf": 231
+    }, {
+      "utf8": " seslerin",
+      "tOffsetMs": 900,
+      "acAsrConf": 59
+    }, {
+      "utf8": " ameliyat",
+      "tOffsetMs": 1650,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 62099,
+    "dDurationMs": 1261,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62109,
+    "dDurationMs": 4401,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "edecek",
+      "acAsrConf": 130
+    }, {
+      "utf8": " gitti",
+      "tOffsetMs": 391,
+      "acAsrConf": 156
+    } ]
+  }, {
+    "tStartMs": 63350,
+    "dDurationMs": 3160,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 63360,
+    "dDurationMs": 6260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ben",
+      "acAsrConf": 34
+    }, {
+      "utf8": " sana",
+      "tOffsetMs": 140,
+      "acAsrConf": 73
+    }, {
+      "utf8": " şu",
+      "tOffsetMs": 1140,
+      "acAsrConf": 192
+    }, {
+      "utf8": " anda",
+      "tOffsetMs": 1320,
+      "acAsrConf": 213
+    }, {
+      "utf8": " Değer",
+      "tOffsetMs": 1530,
+      "acAsrConf": 133
+    }, {
+      "utf8": " ne",
+      "tOffsetMs": 1890,
+      "acAsrConf": 139
+    }, {
+      "utf8": " oldu",
+      "tOffsetMs": 2010,
+      "acAsrConf": 238
+    }, {
+      "utf8": " Yarın",
+      "tOffsetMs": 2490,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 66500,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 66510,
+    "dDurationMs": 3110,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "adresli",
+      "acAsrConf": 151
+    }, {
+      "utf8": " Tarkan'ın",
+      "tOffsetMs": 630,
+      "acAsrConf": 157
+    } ]
+  }, {
+    "tStartMs": 70150,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 70160,
+    "dDurationMs": 3330,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bağırsak",
+      "acAsrConf": 112
+    }, {
+      "utf8": " ha",
+      "tOffsetMs": 1000,
+      "acAsrConf": 136
+    }, {
+      "utf8": " ha",
+      "tOffsetMs": 1270,
+      "acAsrConf": 124
+    } ]
+  }, {
+    "tStartMs": 74420,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 74430,
+    "dDurationMs": 3179,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 81580,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 81590,
+    "dDurationMs": 3119,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 87550,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 87560,
+    "dDurationMs": 3079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 93270,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 93280,
+    "dDurationMs": 4109,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 110600,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 110610,
+    "dDurationMs": 6489,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 113660,
+    "dDurationMs": 3439,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 113670,
+    "dDurationMs": 3429,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Alkış]"
+    } ]
+  }, {
+    "tStartMs": 123330,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 123340,
+    "dDurationMs": 5610,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "de",
+      "acAsrConf": 39
+    }, {
+      "utf8": " içeceğim",
+      "tOffsetMs": 29,
+      "acAsrConf": 61
+    }, {
+      "utf8": " mor",
+      "tOffsetMs": 809,
+      "acAsrConf": 174
+    }, {
+      "utf8": " yerdeki",
+      "tOffsetMs": 1290,
+      "acAsrConf": 183
+    }, {
+      "utf8": " destan",
+      "tOffsetMs": 2069,
+      "acAsrConf": 131
+    }, {
+      "utf8": " süper",
+      "tOffsetMs": 2430,
+      "acAsrConf": 74
+    } ]
+  }, {
+    "tStartMs": 126209,
+    "dDurationMs": 2741,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 126219,
+    "dDurationMs": 4520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yapıştırdım",
+      "acAsrConf": 111
+    }, {
+      "utf8": " ile",
+      "tOffsetMs": 540,
+      "acAsrConf": 132
+    }, {
+      "utf8": " kaç",
+      "tOffsetMs": 1140,
+      "acAsrConf": 159
+    }, {
+      "utf8": " CF",
+      "tOffsetMs": 1411,
+      "acAsrConf": 87
+    }, {
+      "utf8": " biraz",
+      "tOffsetMs": 1771,
+      "acAsrConf": 238
+    }, {
+      "utf8": " fazla",
+      "tOffsetMs": 2371,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 128940,
+    "dDurationMs": 1799,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 128950,
+    "dDurationMs": 5420,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Samsung",
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 130729,
+    "dDurationMs": 3641,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 130739,
+    "dDurationMs": 3631,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Kampüs",
+      "acAsrConf": 238
+    }, {
+      "utf8": " potası",
+      "tOffsetMs": 1000,
+      "acAsrConf": 201
+    } ]
+  }, {
+    "tStartMs": 136400,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 136410,
+    "dDurationMs": 4000,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "hediye",
+      "acAsrConf": 238
+    }, {
+      "utf8": " et",
+      "tOffsetMs": 1000,
+      "acAsrConf": 70
+    } ]
+  }, {
+    "tStartMs": 153310,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 153320,
+    "dDurationMs": 22680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 180600,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 180610,
+    "dDurationMs": 5860,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 183340,
+    "dDurationMs": 3130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 183350,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "abone",
+      "acAsrConf": 43
+    }, {
+      "utf8": " ol",
+      "tOffsetMs": 120,
+      "acAsrConf": 54
+    } ]
+  } ]
+}

@@ -60,9 +60,9 @@ SUB_LANGS = [".*-orig"]  # regex; yt-dlp tags source-lang STT with `<lang>-orig`
 SUB_FORMAT = "json3/vtt/srv3/srv2/srv1/ttml/best"
 
 # Filenames look like 001_Title_<id>.hy.json3, 001_Title_<id>.no_captions, etc.
-# The id is always preceded by `_` and followed by `.`. Bare `_` separators
-# inside the title are fine because we anchor on the exact 11-char id alphabet.
-_ID_FROM_FILENAME = re.compile(r"_([A-Za-z0-9_-]{11})\.")
+# The id is always preceded by `_` and followed by the last suffixes. Anchored to the end,
+# because a title can hold a dot of its own (`..._Hoviv_Hovik.flv_<id>.hy-orig.json3`).
+_ID_FROM_FILENAME = re.compile(r"_([A-Za-z0-9_-]{11})\.(?:no_captions|[A-Za-z-]+\.\w+)$")
 
 
 def existing_video_ids(output_dir: Path) -> set[str]:

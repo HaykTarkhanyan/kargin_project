@@ -1,0 +1,433 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 120869,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 9019,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "вот",
+      "acAsrConf": 248
+    }, {
+      "utf8": " опять",
+      "tOffsetMs": 240,
+      "acAsrConf": 249
+    }, {
+      "utf8": " закону",
+      "tOffsetMs": 690,
+      "acAsrConf": 85
+    }, {
+      "utf8": " стынет",
+      "tOffsetMs": 1530,
+      "acAsrConf": 255
+    }, {
+      "utf8": " в",
+      "tOffsetMs": 2520,
+      "acAsrConf": 255
+    }, {
+      "utf8": " ушах",
+      "tOffsetMs": 2639,
+      "acAsrConf": 186
+    }, {
+      "utf8": " мага",
+      "tOffsetMs": 3120,
+      "acAsrConf": 0
+    }, {
+      "utf8": " и",
+      "tOffsetMs": 3449,
+      "acAsrConf": 121
+    } ]
+  }, {
+    "tStartMs": 4950,
+    "dDurationMs": 4069,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 4960,
+    "dDurationMs": 4059,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[музыка]"
+    } ]
+  }, {
+    "tStartMs": 10690,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 10700,
+    "dDurationMs": 6120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "понять",
+      "acAsrConf": 252
+    }, {
+      "utf8": " не",
+      "tOffsetMs": 1000,
+      "acAsrConf": 208
+    }, {
+      "utf8": " могу",
+      "tOffsetMs": 1210,
+      "acAsrConf": 208
+    } ]
+  }, {
+    "tStartMs": 12499,
+    "dDurationMs": 4321,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 12509,
+    "dDurationMs": 4311,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "в",
+      "acAsrConf": 226
+    }, {
+      "utf8": " этот",
+      "tOffsetMs": 781,
+      "acAsrConf": 252
+    }, {
+      "utf8": " вечер",
+      "tOffsetMs": 1050,
+      "acAsrConf": 252
+    }, {
+      "utf8": " сырой",
+      "tOffsetMs": 1411,
+      "acAsrConf": 247
+    } ]
+  }, {
+    "tStartMs": 24290,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 24300,
+    "dDurationMs": 3339,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[музыка]"
+    } ]
+  }, {
+    "tStartMs": 50420,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 50430,
+    "dDurationMs": 9720,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "об",
+      "acAsrConf": 174
+    }, {
+      "utf8": " это",
+      "tOffsetMs": 1000,
+      "acAsrConf": 95
+    }, {
+      "utf8": " скин",
+      "tOffsetMs": 1210,
+      "acAsrConf": 159
+    }, {
+      "utf8": " числа",
+      "tOffsetMs": 1659,
+      "acAsrConf": 217
+    }, {
+      "utf8": " х",
+      "tOffsetMs": 2019,
+      "acAsrConf": 167
+    }, {
+      "utf8": " боровики",
+      "tOffsetMs": 2260,
+      "acAsrConf": 205
+    } ]
+  }, {
+    "tStartMs": 54319,
+    "dDurationMs": 5831,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 54329,
+    "dDurationMs": 7591,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "код",
+      "acAsrConf": 70
+    }, {
+      "utf8": " и",
+      "tOffsetMs": 1000,
+      "acAsrConf": 147
+    }, {
+      "utf8": " дисков",
+      "tOffsetMs": 1030,
+      "acAsrConf": 147
+    }, {
+      "utf8": " сейчас",
+      "tOffsetMs": 2280,
+      "acAsrConf": 186
+    }, {
+      "utf8": " от",
+      "tOffsetMs": 3451,
+      "acAsrConf": 107
+    }, {
+      "utf8": " и",
+      "tOffsetMs": 4451,
+      "acAsrConf": 67
+    }, {
+      "utf8": " кароче",
+      "tOffsetMs": 4480,
+      "acAsrConf": 237
+    } ]
+  }, {
+    "tStartMs": 60140,
+    "dDurationMs": 1780,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 60150,
+    "dDurationMs": 4680,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[музыка]"
+    } ]
+  }, {
+    "tStartMs": 61910,
+    "dDurationMs": 2920,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 61920,
+    "dDurationMs": 8760,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "от",
+      "acAsrConf": 240
+    }, {
+      "utf8": " ubisoft",
+      "tOffsetMs": 1000,
+      "acAsrConf": 255
+    }, {
+      "utf8": " .",
+      "tOffsetMs": 1389,
+      "acAsrConf": 239
+    } ]
+  }, {
+    "tStartMs": 64820,
+    "dDurationMs": 5860,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 64830,
+    "dDurationMs": 35520,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "всё",
+      "acAsrConf": 154
+    }, {
+      "utf8": " реки",
+      "tOffsetMs": 2760,
+      "acAsrConf": 126
+    }, {
+      "utf8": " ташкин",
+      "tOffsetMs": 3760,
+      "acAsrConf": 191
+    }, {
+      "utf8": " раны",
+      "tOffsetMs": 4480,
+      "acAsrConf": 201
+    }, {
+      "utf8": " душонки",
+      "tOffsetMs": 5020,
+      "acAsrConf": 110
+    } ]
+  }, {
+    "tStartMs": 70670,
+    "dDurationMs": 29680,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 70680,
+    "dDurationMs": 29670,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ты",
+      "acAsrConf": 241
+    }, {
+      "utf8": " слезу",
+      "tOffsetMs": 1000,
+      "acAsrConf": 244
+    }, {
+      "utf8": " процессор",
+      "tOffsetMs": 20460,
+      "acAsrConf": 215
+    }, {
+      "utf8": " apple",
+      "tOffsetMs": 24810,
+      "acAsrConf": 245
+    }, {
+      "utf8": " в",
+      "tOffsetMs": 25810,
+      "acAsrConf": 243
+    }, {
+      "utf8": " motul",
+      "tOffsetMs": 26109,
+      "acAsrConf": 236
+    }, {
+      "utf8": " а",
+      "tOffsetMs": 27010,
+      "acAsrConf": 80
+    }, {
+      "utf8": " сама",
+      "tOffsetMs": 27100,
+      "acAsrConf": 113
+    } ]
+  }, {
+    "tStartMs": 102109,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 102119,
+    "dDurationMs": 7920,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "еда",
+      "acAsrConf": 66
+    }, {
+      "utf8": " сотку",
+      "tOffsetMs": 1000,
+      "acAsrConf": 162
+    } ]
+  }, {
+    "tStartMs": 104570,
+    "dDurationMs": 5469,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 104580,
+    "dDurationMs": 5459,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "дугой",
+      "acAsrConf": 0
+    }, {
+      "utf8": " с",
+      "tOffsetMs": 1000,
+      "acAsrConf": 196
+    }, {
+      "utf8": " одинаковой",
+      "tOffsetMs": 1740,
+      "acAsrConf": 196
+    }, {
+      "utf8": " the",
+      "tOffsetMs": 2740,
+      "acAsrConf": 136
+    }, {
+      "utf8": " big",
+      "tOffsetMs": 2859,
+      "acAsrConf": 135
+    }, {
+      "utf8": " jo",
+      "tOffsetMs": 3100,
+      "acAsrConf": 201
+    }, {
+      "utf8": " hyun",
+      "tOffsetMs": 3249,
+      "acAsrConf": 201
+    } ]
+  }, {
+    "tStartMs": 112279,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 112289,
+    "dDurationMs": 8580,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "osburgh",
+      "acAsrConf": 243
+    }, {
+      "utf8": " а",
+      "tOffsetMs": 1031,
+      "acAsrConf": 155
+    }, {
+      "utf8": " я",
+      "tOffsetMs": 1211,
+      "acAsrConf": 155
+    }, {
+      "utf8": " уж",
+      "tOffsetMs": 2701,
+      "acAsrConf": 0
+    }, {
+      "utf8": " ты",
+      "tOffsetMs": 3701,
+      "acAsrConf": 227
+    }, {
+      "utf8": " поешь",
+      "tOffsetMs": 4150,
+      "acAsrConf": 239
+    }, {
+      "utf8": " кисты",
+      "tOffsetMs": 5580,
+      "acAsrConf": 143
+    } ]
+  } ]
+}

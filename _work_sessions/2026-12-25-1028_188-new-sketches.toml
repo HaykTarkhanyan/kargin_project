@@ -11,9 +11,12 @@ done = [
     "reuse_saved_copies.py: 177 videos and their sound came from the rescued copies, 11 were downloaded.",
     "Similar sketches: a Kaset sketch without data suggests others from its tape.",
     "Transcripts: the owner's re-upload workflow is the standard route, not Gemini (DECISIONS #31). Plans for batches 07-12 hold exactly the 188 new sketches (10.45 h).",
+    "Contact sheets and audio index cover all 902. YouTube's own captions for the 188: 3 Armenian, 105 other languages, 80 none.",
+    "Batches 07-12 rendered; 24 clips checked against the source audio, all within 0.02 s.",
+    "Bug fixed: 52 transcripts had no video id because the id contained an underscore; 11 of them Armenian. Test added.",
 ]
 pending = [
-    "Background: contact sheets, audio index, captions for the 188. Then music (recognize_songs.py, ~3 h; Shazam refuses faster requests), also 16 clips of rows 712-714.",
+    "Music for rows 703-902 is running (sweep_songs.py --ids=..., 4-5 h with Shazam's breaks). It resumes when run again.",
     "Then build_site_data.py, commit, push.",
     "CLAUDE.md still has an uncommitted 'Tasks (kachayt)' section from another session.",
 ]

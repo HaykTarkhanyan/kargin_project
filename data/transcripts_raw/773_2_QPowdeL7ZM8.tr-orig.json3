@@ -1,0 +1,554 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 243239,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 0,
+    "dDurationMs": 11410,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "var",
+      "acAsrConf": 32
+    }, {
+      "utf8": " mı",
+      "tOffsetMs": 60,
+      "acAsrConf": 36
+    } ]
+  }, {
+    "tStartMs": 2470,
+    "dDurationMs": 8940,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 2480,
+    "dDurationMs": 8930,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 18200,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 18210,
+    "dDurationMs": 3089,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 38680,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 38690,
+    "dDurationMs": 3200,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 60000,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 60010,
+    "dDurationMs": 7979,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "O",
+      "acAsrConf": 171
+    }, {
+      "utf8": " da",
+      "acAsrConf": 128
+    }, {
+      "utf8": " sana",
+      "tOffsetMs": 540,
+      "acAsrConf": 237
+    }, {
+      "utf8": " selamı",
+      "tOffsetMs": 990,
+      "acAsrConf": 230
+    }, {
+      "utf8": " var",
+      "tOffsetMs": 1290,
+      "acAsrConf": 238
+    }, {
+      "utf8": " mı",
+      "tOffsetMs": 1529,
+      "acAsrConf": 238
+    }, {
+      "utf8": " Örneğin",
+      "tOffsetMs": 1889,
+      "acAsrConf": 188
+    }, {
+      "utf8": " varsa",
+      "tOffsetMs": 2250,
+      "acAsrConf": 183
+    } ]
+  }, {
+    "tStartMs": 62750,
+    "dDurationMs": 5239,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 62760,
+    "dDurationMs": 5229,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Gordon",
+      "acAsrConf": 139
+    }, {
+      "utf8": " duyacağını",
+      "tOffsetMs": 1229,
+      "acAsrConf": 88
+    }, {
+      "utf8": " e",
+      "tOffsetMs": 2229,
+      "acAsrConf": 42
+    } ]
+  }, {
+    "tStartMs": 77640,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 77650,
+    "dDurationMs": 5320,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 94270,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 94280,
+    "dDurationMs": 3049,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 100250,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 100260,
+    "dDurationMs": 3129,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Alkış]"
+    } ]
+  }, {
+    "tStartMs": 108480,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 108490,
+    "dDurationMs": 3899,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Alkış]"
+    } ]
+  }, {
+    "tStartMs": 109300,
+    "dDurationMs": 3089,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 109310,
+    "dDurationMs": 3079,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 120010,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 120020,
+    "dDurationMs": 4139,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "de",
+      "acAsrConf": 198
+    } ]
+  }, {
+    "tStartMs": 121080,
+    "dDurationMs": 3079,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 121090,
+    "dDurationMs": 8709,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "yersin",
+      "acAsrConf": 201
+    }, {
+      "utf8": " çalım",
+      "tOffsetMs": 1000,
+      "acAsrConf": 41
+    }, {
+      "utf8": " an",
+      "tOffsetMs": 1419,
+      "acAsrConf": 82
+    }, {
+      "utf8": " çok",
+      "tOffsetMs": 1629,
+      "acAsrConf": 167
+    }, {
+      "utf8": " sağlıklıyım",
+      "tOffsetMs": 1809,
+      "acAsrConf": 129
+    }, {
+      "utf8": " kalacağı",
+      "tOffsetMs": 2069,
+      "acAsrConf": 119
+    } ]
+  }, {
+    "tStartMs": 124149,
+    "dDurationMs": 5650,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 124159,
+    "dDurationMs": 5640,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "döktüğümüz",
+      "acAsrConf": 90
+    }, {
+      "utf8": " zaman",
+      "tOffsetMs": 630,
+      "acAsrConf": 140
+    }, {
+      "utf8": " pozitif",
+      "tOffsetMs": 750,
+      "acAsrConf": 114
+    }, {
+      "utf8": " Baba",
+      "tOffsetMs": 1200,
+      "acAsrConf": 75
+    }, {
+      "utf8": " Ahmet",
+      "tOffsetMs": 1770,
+      "acAsrConf": 108
+    }, {
+      "utf8": " i",
+      "tOffsetMs": 2640,
+      "acAsrConf": 50
+    } ]
+  }, {
+    "tStartMs": 134470,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 134480,
+    "dDurationMs": 6740,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 151220,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 151230,
+    "dDurationMs": 32450,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 180020,
+    "dDurationMs": 3660,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 180030,
+    "dDurationMs": 3650,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "bu",
+      "acAsrConf": 32
+    }, {
+      "utf8": " sigara",
+      "tOffsetMs": 30,
+      "acAsrConf": 238
+    }, {
+      "utf8": " parası",
+      "tOffsetMs": 929,
+      "acAsrConf": 158
+    } ]
+  }, {
+    "tStartMs": 185920,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 185930,
+    "dDurationMs": 7360,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Oh",
+      "acAsrConf": 162
+    }, {
+      "utf8": " Muğla",
+      "tOffsetMs": 1000,
+      "acAsrConf": 188
+    }, {
+      "utf8": " sağlık",
+      "tOffsetMs": 1779,
+      "acAsrConf": 110
+    }, {
+      "utf8": " Hepsi",
+      "tOffsetMs": 2170,
+      "acAsrConf": 86
+    }, {
+      "utf8": " gayretleri",
+      "tOffsetMs": 2440,
+      "acAsrConf": 85
+    }, {
+      "utf8": " tableti",
+      "tOffsetMs": 3070,
+      "acAsrConf": 104
+    } ]
+  }, {
+    "tStartMs": 189590,
+    "dDurationMs": 3700,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 189600,
+    "dDurationMs": 5810,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "takıp",
+      "acAsrConf": 232
+    }, {
+      "utf8": " arabayı",
+      "tOffsetMs": 980,
+      "acAsrConf": 189
+    }, {
+      "utf8": " mayın",
+      "tOffsetMs": 1980,
+      "acAsrConf": 181
+    }, {
+      "utf8": " Şahane",
+      "tOffsetMs": 2310,
+      "acAsrConf": 48
+    }, {
+      "utf8": " manap",
+      "tOffsetMs": 2670,
+      "acAsrConf": 31
+    }, {
+      "utf8": " kaldım",
+      "tOffsetMs": 3000,
+      "acAsrConf": 162
+    } ]
+  }, {
+    "tStartMs": 193280,
+    "dDurationMs": 2130,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 193290,
+    "dDurationMs": 6600,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "fazla",
+      "acAsrConf": 208
+    }, {
+      "utf8": " kapı",
+      "tOffsetMs": 419,
+      "acAsrConf": 238
+    } ]
+  }, {
+    "tStartMs": 195400,
+    "dDurationMs": 4490,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 195410,
+    "dDurationMs": 4480,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "nasip",
+      "acAsrConf": 64
+    }, {
+      "utf8": " Asiye",
+      "tOffsetMs": 1000,
+      "acAsrConf": 112
+    }, {
+      "utf8": " o",
+      "tOffsetMs": 1480,
+      "acAsrConf": 71
+    } ]
+  }, {
+    "tStartMs": 201400,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 201410,
+    "dDurationMs": 4879,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 209350,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 209360,
+    "dDurationMs": 7259,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 224160,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 224170,
+    "dDurationMs": 3120,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 231980,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 231990,
+    "dDurationMs": 3609,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Müzik]"
+    } ]
+  }, {
+    "tStartMs": 240000,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 240010,
+    "dDurationMs": 3229,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "Ne",
+      "acAsrConf": 60
+    }, {
+      "utf8": " diyorsun",
+      "tOffsetMs": 170,
+      "acAsrConf": 35
+    }, {
+      "utf8": " sen",
+      "tOffsetMs": 1170,
+      "acAsrConf": 110
+    } ]
+  } ]
+}

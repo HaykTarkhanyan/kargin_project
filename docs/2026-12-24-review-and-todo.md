@@ -73,7 +73,7 @@ for sped-up copies, because the same trick is surely in there.
 All 702 archive videos, plus the candidates. Free, about 60 of 10,000 daily quota units.
 
 **D6. Timed dialogue for the rest.** *You upload, I build and split (DECISIONS #31). Free.*
-The 188 new sketches are batches 07-12 (10.45 h). After them, about 445 older sketches have typed
+The 188 new sketches are batches 07-12 (10.45 h). After them, about 435 older sketches have typed
 text but no times (20.8 h, about 12 more videos); U1 needs those times to work everywhere.
 
 **D7. Fill in missing actors.** *Me: suggestions. You: a glance.*

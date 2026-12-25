@@ -1,0 +1,325 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  }, {
+    "mhModeHint": 2,
+    "juJustifCode": 0,
+    "sdScrollDir": 3
+  } ],
+  "wpWinPositions": [ {
+  
+  }, {
+    "apPoint": 6,
+    "ahHorPos": 20,
+    "avVerPos": 100,
+    "rcRows": 2,
+    "ccCols": 40
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 96530,
+    "id": 1,
+    "wpWinPosId": 1,
+    "wsWinStyleId": 1
+  }, {
+    "tStartMs": 1960,
+    "dDurationMs": 4780,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Música]"
+    } ]
+  }, {
+    "tStartMs": 7299,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 7309,
+    "dDurationMs": 4871,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "ora",
+      "acAsrConf": 237
+    }, {
+      "utf8": " ora",
+      "tOffsetMs": 1000,
+      "acAsrConf": 236
+    } ]
+  }, {
+    "tStartMs": 9230,
+    "dDurationMs": 2950,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 9240,
+    "dDurationMs": 13020,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rosa",
+      "acAsrConf": 216
+    }, {
+      "utf8": " sá",
+      "tOffsetMs": 1280,
+      "acAsrConf": 216
+    } ]
+  }, {
+    "tStartMs": 12170,
+    "dDurationMs": 10090,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 12180,
+    "dDurationMs": 23220,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "já",
+      "acAsrConf": 180
+    }, {
+      "utf8": " arthur",
+      "tOffsetMs": 3590,
+      "acAsrConf": 242
+    }, {
+      "utf8": " 'boy'",
+      "tOffsetMs": 5450,
+      "acAsrConf": 228
+    }, {
+      "utf8": " só",
+      "tOffsetMs": 7310,
+      "acAsrConf": 112
+    }, {
+      "utf8": " que",
+      "tOffsetMs": 8310,
+      "acAsrConf": 218
+    }, {
+      "utf8": " toca",
+      "tOffsetMs": 8580,
+      "acAsrConf": 225
+    }, {
+      "utf8": " nas",
+      "tOffsetMs": 9090,
+      "acAsrConf": 200
+    }, {
+      "utf8": " chapas",
+      "tOffsetMs": 9570,
+      "acAsrConf": 202
+    } ]
+  }, {
+    "tStartMs": 22250,
+    "dDurationMs": 13150,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 22260,
+    "dDurationMs": 16670,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "que",
+      "acAsrConf": 154
+    }, {
+      "utf8": " bola",
+      "tOffsetMs": 210,
+      "acAsrConf": 165
+    }, {
+      "utf8": " na",
+      "tOffsetMs": 6440,
+      "acAsrConf": 199
+    }, {
+      "utf8": " área",
+      "tOffsetMs": 7440,
+      "acAsrConf": 205
+    }, {
+      "utf8": " brasileira",
+      "tOffsetMs": 8929,
+      "acAsrConf": 0
+    }, {
+      "utf8": " terá",
+      "tOffsetMs": 12080,
+      "acAsrConf": 212
+    }, {
+      "utf8": " em",
+      "tOffsetMs": 13080,
+      "acAsrConf": 240
+    } ]
+  }, {
+    "tStartMs": 35390,
+    "dDurationMs": 3540,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 35400,
+    "dDurationMs": 3530,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "rotas",
+      "acAsrConf": 229
+    }, {
+      "utf8": " entre",
+      "tOffsetMs": 540,
+      "acAsrConf": 71
+    }, {
+      "utf8": " sport",
+      "tOffsetMs": 570,
+      "acAsrConf": 0
+    }, {
+      "utf8": " e",
+      "tOffsetMs": 1170,
+      "acAsrConf": 125
+    }, {
+      "utf8": " vote",
+      "tOffsetMs": 1200,
+      "acAsrConf": 105
+    } ]
+  }, {
+    "tStartMs": 43670,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 43680,
+    "dDurationMs": 6700,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Música]"
+    } ]
+  }, {
+    "tStartMs": 63710,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 63720,
+    "dDurationMs": 3260,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "o",
+      "acAsrConf": 207
+    }, {
+      "utf8": " psd",
+      "tOffsetMs": 480,
+      "acAsrConf": 194
+    }, {
+      "utf8": " boy",
+      "tOffsetMs": 900,
+      "acAsrConf": 213
+    } ]
+  }, {
+    "tStartMs": 74880,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 74890,
+    "dDurationMs": 3159,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "[Música]"
+    } ]
+  }, {
+    "tStartMs": 83740,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 83750,
+    "dDurationMs": 10330,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "o",
+      "acAsrConf": 234
+    }, {
+      "utf8": " primeiro",
+      "tOffsetMs": 1000,
+      "acAsrConf": 252
+    }, {
+      "utf8": " sopro",
+      "tOffsetMs": 1780,
+      "acAsrConf": 239
+    } ]
+  }, {
+    "tStartMs": 86680,
+    "dDurationMs": 7400,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 86690,
+    "dDurationMs": 9840,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "eu",
+      "acAsrConf": 231
+    }, {
+      "utf8": " sou",
+      "tOffsetMs": 1000,
+      "acAsrConf": 229
+    }, {
+      "utf8": " o",
+      "tOffsetMs": 1180,
+      "acAsrConf": 226
+    }, {
+      "utf8": " luan",
+      "tOffsetMs": 1210,
+      "acAsrConf": 142
+    }, {
+      "utf8": " tosco",
+      "tOffsetMs": 1690,
+      "acAsrConf": 201
+    }, {
+      "utf8": " tvoto",
+      "tOffsetMs": 3570,
+      "acAsrConf": 201
+    }, {
+      "utf8": " bolsa",
+      "tOffsetMs": 5370,
+      "acAsrConf": 168
+    }, {
+      "utf8": " voto",
+      "tOffsetMs": 6390,
+      "acAsrConf": 195
+    } ]
+  }, {
+    "tStartMs": 94070,
+    "dDurationMs": 2460,
+    "wWinId": 1,
+    "aAppend": 1,
+    "segs": [ {
+      "utf8": "\n"
+    } ]
+  }, {
+    "tStartMs": 94080,
+    "dDurationMs": 2450,
+    "wWinId": 1,
+    "segs": [ {
+      "utf8": "jovem",
+      "acAsrConf": 83
+    } ]
+  } ]
+}
