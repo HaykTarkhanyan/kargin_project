@@ -24,7 +24,12 @@ almost empty, two already have a Gemini transcript that a new one would overwrit
 **Alternatives rejected.** Gemini: about $2.80 for the 188 with titles and topics. YouTube's own
 captions on the fan uploads: fetched anyway, but its language guess is often wrong (#1).
 
-**What would change this.** YouTube refusing or muting the uploads, or poor Armenian in batch 07.
+**Result (2026-12-26).** All six came back in Armenian, five within 36 minutes and batch 08 after
+4.5 hours. 179 of the 188 new sketches show dialogue; the other nine have almost no speech in the
+captions. Three sketches also have YouTube captions of their own: 65-84% of the words are the same.
+`fetch_batch_captions.py` waits for the captions and downloads them.
+
+**What would change this.** YouTube refusing or muting the uploads, or captions in a wrong language.
 
 ---
 

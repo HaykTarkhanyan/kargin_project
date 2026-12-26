@@ -1,7 +1,7 @@
 # Handoff
 
 Pick-up note for the next session, overwritten at the end of each one. The history is in
-`_work_sessions/`. Last written 2026-12-25 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
+`_work_sessions/`. Last written 2026-12-26 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
 
 ## State
 
@@ -16,11 +16,11 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Nothing for batches 07-12:** the owner uploaded them on 2026-12-26 (DECISIONS #31). Claude waits
-   for the captions: `fetch_batch_captions.py --wait any` (ids in `data/transcription_batch/work/uploads.csv`,
-   kept out of git). Then for each batch `split_batch_transcript.py --captions
-   data/transcription_batch/batchNN/captions.hy.json3 --manifest data/transcription_batch/batchNN/manifest.csv`
-   (`--dry-run` first), then `build_site_data.py`. This is how we transcribe; don't propose Gemini.
+1. **D6, yes or no: 12 more uploads.** The 188 new sketches are transcribed (batches 07-12, DECISIONS
+   #31). About 435 older sketches have typed text but no times, so their lines can't be clicked.
+   Steps: `build_transcription_batch.py`, `render_transcription_batch.py`, the owner uploads (unlisted,
+   Armenian), ids into `data/transcription_batch/work/uploads.csv` (kept out of git),
+   `fetch_batch_captions.py --wait all`, `split_batch_transcript.py`, `build_site_data.py`.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

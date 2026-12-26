@@ -1,0 +1,17 @@
+title = "Dialogue for the 188 new sketches, through the YouTube re-upload"
+date = "2026-12-26"
+time = "17:14"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["scripts", "data/transcripts", "data/transcription_batch", "web", "tests"]
+
+done = [
+    "The owner uploaded batches 07-12 (unlisted, Armenian); all six captions came back in Armenian, batch 08 only after 4.5 hours.",
+    "New script fetch_batch_captions.py: waits, matches each video to its batch by title and length (the links were not in order), refuses other languages.",
+    "179 of the 188 new sketches show dialogue. The archive has 357 machine transcripts instead of 181, and 424 sketches with lines that play from their second instead of 248.",
+    "Checked on the live site: spoken phrases find the right sketch, a clicked line plays from its second.",
+]
+pending = []
+next = "Owner: 12 more uploads for the ~435 older sketches without timed lines, yes or no (D6). Bot redeploy (Q32)."
+files = ["scripts/fetch_batch_captions.py", "tests/test_fetch_batch_captions.py", "data/transcripts/", "web/lib/changelog.ts"]
+commits = ["5f6ec92", "3e084ac (five batches)", "the commit after it (batch 08)"]
+notes = "Nothing was spent. Two shorter copies of batch 08 were rendered as a backup and deleted when its captions arrived."
