@@ -29,6 +29,10 @@ captions on the fan uploads: fetched anyway, but its language guess is often wro
 captions. Three sketches also have YouTube captions of their own: 65-84% of the words are the same.
 `fetch_batch_captions.py` waits for the captions and downloads them.
 
+**Extended (2026-12-26, the owner's yes to Q34).** Batches 13-23 hold the 416 older sketches (19.3 h)
+that have typed text but no times. Left out: 35 second uploads, 14 that came back nearly empty from an
+earlier batch, 4 with an Armenian transcript.
+
 **What would change this.** YouTube refusing or muting the uploads, or captions in a wrong language.
 
 ---

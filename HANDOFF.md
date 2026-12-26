@@ -16,11 +16,11 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **D6, yes or no: 12 more uploads.** The 188 new sketches are transcribed (batches 07-12, DECISIONS
-   #31). About 435 older sketches have typed text but no times, so their lines can't be clicked.
-   Steps: `build_transcription_batch.py`, `render_transcription_batch.py`, the owner uploads (unlisted,
-   Armenian), ids into `data/transcription_batch/work/uploads.csv` (kept out of git),
-   `fetch_batch_captions.py --wait all`, `split_batch_transcript.py`, `build_site_data.py`.
+1. **D6: upload batches 13-23** (416 older sketches without times, DECISIONS #31), unlisted, language
+   Armenian: `data/transcription_batch/batchNN/batch_for_youtube.mp4`, made by
+   `render_transcription_batch.py`. Then the ids go into `data/transcription_batch/work/uploads.csv`
+   (kept out of git), `fetch_batch_captions.py --wait all`, `split_batch_transcript.py` per batch,
+   `build_site_data.py`, push.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

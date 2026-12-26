@@ -10,8 +10,10 @@ done = [
     "179 of the 188 new sketches show dialogue. The archive has 357 machine transcripts instead of 181, and 424 sketches with lines that play from their second instead of 248.",
     "Checked on the live site: spoken phrases find the right sketch, a clicked line plays from its second.",
 ]
-pending = []
-next = "Owner: 12 more uploads for the ~435 older sketches without timed lines, yes or no (D6). Bot redeploy (Q32)."
+pending = [
+    "Batches 13-23 (416 older sketches without timed lines, 19.3 h; the owner said yes to Q34) are being rendered; then the owner uploads them.",
+]
+next = "After the upload: ids into data/transcription_batch/work/uploads.csv, fetch_batch_captions.py --wait all, split, build_site_data.py, push. Bot redeploy (Q32)."
 files = ["scripts/fetch_batch_captions.py", "tests/test_fetch_batch_captions.py", "data/transcripts/", "web/lib/changelog.ts"]
 commits = ["5f6ec92", "3e084ac (five batches)", "the commit after it (batch 08)"]
 notes = "Nothing was spent. Two shorter copies of batch 08 were rendered as a backup and deleted when its captions arrived."
