@@ -124,3 +124,15 @@ def test_real_payload_rescues_sketches_that_had_no_dialogue():
     assert len(rescued) > 50, "the batch re-upload should have rescued ~95 sketches"
     # Every rescued sketch must now carry searchable words.
     assert all(len(s["transcript"]["text"]) > 100 for s in rescued)
+
+
+def test_the_typed_dialogue_reaches_the_site_untouched():
+    """Hand-typed text is usually more accurate than a transcript, so nothing may replace it."""
+    import csv
+    root = Path(__file__).resolve().parents[2]
+    same = lambda s: " ".join(s.split())
+    site = {x["id"]: x["text"] for x in json.loads((root / "web/public/data/sketches.json").read_text(encoding="utf-8"))}
+    with open(root / "kargin_eng.csv", encoding="utf-8", newline="") as f:
+        typed = {r["video_id"]: r["text"] for r in csv.DictReader(f) if r["text"].strip()}
+    assert len(typed) >= 602
+    assert [v for v in typed if same(site[v]) != same(typed[v])] == []

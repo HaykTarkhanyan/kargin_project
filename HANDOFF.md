@@ -1,7 +1,7 @@
 # Handoff
 
 Pick-up note for the next session, overwritten at the end of each one. The history is in
-`_work_sessions/`. Last written 2026-12-26 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
+`_work_sessions/`. Last written 2026-12-27 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
 
 ## State
 
@@ -16,9 +16,13 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Nothing for batches 13-23** (416 older sketches, DECISIONS #31): uploaded on 2026-12-26, unlisted
-   and Armenian, their ids are in `data/transcription_batch/work/uploads.csv` (kept out of git). Next:
-   `fetch_batch_captions.py --wait all`, `split_batch_transcript.py` per batch, `build_site_data.py`, push.
+1. **Nothing for batches 13-23** (416 older sketches, DECISIONS #31): uploaded on 2026-12-26. Captions of
+   13, 14, 16, 17 and 22 are saved; 15, 18, 19, 20, 21 and 23 were still missing at 00:01 on 27 Dec.
+   Next: `fetch_batch_captions.py` (once), `split_batch_transcript.py` per batch, `build_site_data.py`,
+   tests, push. **The hand-typed text wins** (the owner, 2026-12-27: it is usually more accurate).
+   Transcripts only add times and what nobody typed. `kargin_eng.csv` must not change in this step:
+   `git diff --stat kargin_eng.csv` stays empty (602 typed dialogues, 114,392 words), and
+   `test_the_typed_dialogue_reaches_the_site_untouched` passes.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

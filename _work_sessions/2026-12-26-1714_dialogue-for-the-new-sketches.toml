@@ -11,9 +11,9 @@ done = [
     "Checked on the live site: spoken phrases find the right sketch, a clicked line plays from its second.",
 ]
 pending = [
-    "Batches 13-23 (416 older sketches without timed lines, 19.3 h; the owner said yes to Q34) are being rendered; then the owner uploads them.",
+    "Batches 13-23 (416 older sketches without timed lines, 19.3 h): rendered, uploaded to the owner's channel with Playwright (unlisted, Armenian). Captions of 13, 14, 16, 17, 22 are saved, six still missing at 00:01. The owner stopped the checks and queued the session for the morning.",
 ]
-next = "After the upload: ids into data/transcription_batch/work/uploads.csv, fetch_batch_captions.py --wait all, split, build_site_data.py, push. Bot redeploy (Q32)."
+next = "fetch_batch_captions.py once, split per batch, build_site_data.py, tests, push. Hand-typed text must stay as it is: transcripts only add times and what nobody typed. Bot redeploy (Q32)."
 files = ["scripts/fetch_batch_captions.py", "tests/test_fetch_batch_captions.py", "data/transcripts/", "web/lib/changelog.ts"]
 commits = ["5f6ec92", "3e084ac (five batches)", "the commit after it (batch 08)"]
 notes = "Nothing was spent. Two shorter copies of batch 08 were rendered as a backup and deleted when its captions arrived."
