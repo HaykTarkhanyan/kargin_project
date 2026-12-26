@@ -106,9 +106,9 @@ def look(video_id: str, known: dict[int, float]) -> str:
 def main(wait: str, every_min: float, max_hours: float) -> int:
     with open(BATCHES / "work" / "uploads.csv", encoding="utf-8") as f:
         ids = [r["video_id"] for r in csv.DictReader(f)]
-    known, t0 = lengths(), time.time()
+    known, t0, state = lengths(), time.time(), {}
     while True:
-        state = {v: look(v, known) for v in ids}
+        state = {v: "have" if state.get(v) in ("saved", "have") else look(v, known) for v in ids}
         count = {s: list(state.values()).count(s) for s in ("saved", "have", "waiting", "wrong")}
         log.info(f"{count['saved'] + count['have']}/{len(ids)} have captions, {count['waiting']} waiting, "
                  f"{count['wrong']} in a wrong language ({(time.time() - t0) / 3600:.1f} h so far)")
