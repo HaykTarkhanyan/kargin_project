@@ -1,0 +1,34 @@
+{
+  "video_id": "T3e-oHhW7UU",
+  "seq": 29,
+  "title": "Կարգին Կասետ 8 - Երազը",
+  "source_lang": "hy",
+  "n_events": 4,
+  "duration_sec": 130.636,
+  "full_text": "เ\nԱնո\nՀիմա իչ եք իմ հետ անելու:\nԴու ասա քուր քո երազն",
+  "events": [
+    {
+      "start": 58.58,
+      "end": 60.66,
+      "text": "เ"
+    },
+    {
+      "start": 88.46,
+      "end": 91.46,
+      "text": "Անո"
+    },
+    {
+      "start": 117.94,
+      "end": 125.7,
+      "text": "Հիմա իչ եք իմ հետ անելու:"
+    },
+    {
+      "start": 120.9,
+      "end": 125.7,
+      "text": "Դու ասա քուր քո երազն"
+    }
+  ],
+  "source": "batch_reupload",
+  "batch_file": "captions.hy.json3",
+  "batch_start_sec": 5784.38
+}

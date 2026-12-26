@@ -1,0 +1,39 @@
+{
+  "video_id": "6m9ncdrqmag",
+  "seq": 23,
+  "title": "Կարգին Հաղորդում - Կովբոյները",
+  "source_lang": "hy",
+  "n_events": 5,
+  "duration_sec": 176.519,
+  "full_text": "шխասխт\nՏվ\nДальше\nполучи D po nas\nСпайся кто может сюда к",
+  "events": [
+    {
+      "start": 4.983,
+      "end": 7.983,
+      "text": "шխասխт"
+    },
+    {
+      "start": 70.423,
+      "end": 73.423,
+      "text": "Տվ"
+    },
+    {
+      "start": 113.662,
+      "end": 116.662,
+      "text": "Дальше"
+    },
+    {
+      "start": 122.383,
+      "end": 126.423,
+      "text": "получи D po nas"
+    },
+    {
+      "start": 164.222,
+      "end": 168.463,
+      "text": "Спайся кто может сюда к"
+    }
+  ],
+  "source": "batch_reupload",
+  "batch_file": "captions.hy.json3",
+  "batch_start_sec": 4318.017
+}

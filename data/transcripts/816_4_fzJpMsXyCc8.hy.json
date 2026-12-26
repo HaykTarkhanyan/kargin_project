@@ -1,0 +1,59 @@
+{
+  "video_id": "fzJpMsXyCc8",
+  "seq": 7,
+  "title": "Կարգին Կասետ 4 - Մանյակ",
+  "source_lang": "hy",
+  "n_events": 9,
+  "duration_sec": 154.101,
+  "full_text": "Sun\nwhen\nnot when\nno sun when\nshe always g to any she goes away\nwonder this time where\nwonder\nB\nՀիմա դու ես բռնում",
+  "events": [
+    {
+      "start": 21.758,
+      "end": 25.679,
+      "text": "Sun"
+    },
+    {
+      "start": 22.679,
+      "end": 25.679,
+      "text": "when"
+    },
+    {
+      "start": 27.238,
+      "end": 31.039,
+      "text": "not when"
+    },
+    {
+      "start": 32.878,
+      "end": 43.439,
+      "text": "no sun when"
+    },
+    {
+      "start": 35.839,
+      "end": 43.439,
+      "text": "she always g to any she goes away"
+    },
+    {
+      "start": 44.159,
+      "end": 48.559,
+      "text": "wonder this time where"
+    },
+    {
+      "start": 49.959,
+      "end": 52.439,
+      "text": "wonder"
+    },
+    {
+      "start": 122.959,
+      "end": 125.959,
+      "text": "B"
+    },
+    {
+      "start": 145.279,
+      "end": 148.159,
+      "text": "Հիմա դու ես բռնում"
+    }
+  ],
+  "source": "batch_reupload",
+  "batch_file": "captions.hy.json3",
+  "batch_start_sec": 1004.561
+}

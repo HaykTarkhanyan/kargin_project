@@ -1,0 +1,29 @@
+{
+  "video_id": "dIYEBu3WP_8",
+  "seq": 4,
+  "title": "Կարգին Կասետ 6 - Ջութակը",
+  "source_lang": "hy",
+  "n_events": 3,
+  "duration_sec": 91.766,
+  "full_text": "Հերիքա,\nլավ\nկառնեմ Նորկովի շուբեն.",
+  "events": [
+    {
+      "start": 67.397,
+      "end": 70.397,
+      "text": "Հերիքա,"
+    },
+    {
+      "start": 71.517,
+      "end": 76.678,
+      "text": "լավ"
+    },
+    {
+      "start": 73.197,
+      "end": 76.678,
+      "text": "կառնեմ Նորկովի շուբեն."
+    }
+  ],
+  "source": "batch_reupload",
+  "batch_file": "captions.hy.json3",
+  "batch_start_sec": 663.442
+}
