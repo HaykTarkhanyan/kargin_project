@@ -16,9 +16,10 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Upload batches 07-12** (`data/transcription_batch/batchNN/batch_for_youtube.mp4`, DECISIONS #31):
-   unlisted, language Armenian set by hand, then download the captions (.srt). For each one:
-   `split_batch_transcript.py --captions FILE --manifest data/transcription_batch/batchNN/manifest.csv`
+1. **Nothing for batches 07-12:** the owner uploaded them on 2026-12-26 (DECISIONS #31). Claude waits
+   for the captions: `fetch_batch_captions.py --wait any` (ids in `data/transcription_batch/work/uploads.csv`,
+   kept out of git). Then for each batch `split_batch_transcript.py --captions
+   data/transcription_batch/batchNN/captions.hy.json3 --manifest data/transcription_batch/batchNN/manifest.csv`
    (`--dry-run` first), then `build_site_data.py`. This is how we transcribe; don't propose Gemini.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
