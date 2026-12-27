@@ -7,9 +7,11 @@ areas = ["data/transcripts", "web/public/data", "docs"]
 done = [
     "Batches 13, 14, 16, 17 and 22 split: 172 of their 187 older sketches got times on their typed lines. The site has 596 sketches with timed lines instead of 424, and 3,581 timed typed lines instead of 870.",
     "The hand-typed text is unchanged: same fingerprint of the typed columns before and after, no diff in kargin_eng.csv, and only the transcript field changed in sketches.json (25 sketches).",
+    "Tried on the six without captions: opening the subtitle editor (no effect in 11 hours), switching the language of batch 15 to Abkhazian and back (no effect in an hour).",
+    "Uploaded the same 229 sketches again as twelve shorter videos, batches 24-35, to the owner's personal channel (28 Dec, 00:05).",
 ]
-pending = ["Batches 15, 18, 19, 20, 21, 23: YouTube has not made captions yet, ten hours after the upload."]
-next = "fetch_batch_captions.py, split, build_site_data.py, tests, push. If the captions don't come: upload the six again as halves (needs a yes)."
+pending = ["Captions for batches 24-35 (or 15, 18, 19, 20, 21, 23, whichever comes first)."]
+next = "fetch_batch_captions.py, split per batch, build_site_data.py, tests, push. Leftover uploads of batches 07-12 on the Metric channel can be deleted (the owner decides, Q38)."
 files = ["data/transcripts/", "web/public/data/lines.json"]
 commits = ["67a8d5d"]
 notes = "Nothing was spent."
