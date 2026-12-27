@@ -1,0 +1,54 @@
+{
+  "video_id": "fJyapqhlMjE",
+  "seq": 16,
+  "title": "Kargin Haghordum sketch 656 (Hayko Mko)",
+  "source_lang": "hy",
+  "n_events": 8,
+  "duration_sec": 169.781,
+  "full_text": "What is your name?\nWhat is your name? My name is\nsmիր\nMy name is\nWhat is your name?\nMy name is J.\nWhat is your nameաս?\nԱլեք ասա",
+  "events": [
+    {
+      "start": 15.404,
+      "end": 19.124,
+      "text": "What is your name?"
+    },
+    {
+      "start": 35.285,
+      "end": 43.285,
+      "text": "What is your name? My name is"
+    },
+    {
+      "start": 40.285,
+      "end": 43.285,
+      "text": "smիր"
+    },
+    {
+      "start": 59.164,
+      "end": 63.164,
+      "text": "My name is"
+    },
+    {
+      "start": 65.444,
+      "end": 70.085,
+      "text": "What is your name?"
+    },
+    {
+      "start": 70.884,
+      "end": 81.924,
+      "text": "My name is J."
+    },
+    {
+      "start": 75.285,
+      "end": 81.924,
+      "text": "What is your nameաս?"
+    },
+    {
+      "start": 103.725,
+      "end": 106.325,
+      "text": "Ալեք ասա"
+    }
+  ],
+  "source": "batch_reupload",
+  "batch_file": "captions.hy.json3",
+  "batch_start_sec": 3386.675
+}
