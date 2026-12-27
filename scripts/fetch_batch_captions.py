@@ -1,7 +1,8 @@
 """Wait for YouTube's captions on the uploaded batch videos and download them.
 
-Reads the video ids from data/transcription_batch/work/uploads.csv (column video_id). That folder
-is not in git: the videos are unlisted and this repo is public. Every video is matched to its batch
+Reads the video ids from data/transcription_batch/work/uploads.csv (columns video_id and, once it
+is known, batch: a batch whose captions are saved is skipped). That folder is not in git: the videos
+are unlisted and this repo is public. Every video is matched to its batch
 by the number in its title and by its exact length, never by the order of the list. The captions
 land in data/transcription_batch/batchNN/captions.hy.json3; split_batch_transcript.py takes it from
 there.
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BATCHES = ROOT / "data" / "transcription_batch"
 CAPTIONS = "captions.hy.json3"
 NOT_YET = ("processing this video", "check back later")
+OFFLINE = ("failed to resolve", "getaddrinfo", "timed out", "connection reset", "connection aborted", "network is unreachable")
 log = logging.getLogger("fetch_batch_captions")
 
 
@@ -76,6 +78,9 @@ def look(video_id: str, known: dict[int, float]) -> str:
         if any(s in str(e).lower() for s in NOT_YET):
             log.info(f"{video_id}: YouTube is still processing the video")
             return "waiting"
+        if any(s in str(e).lower() for s in OFFLINE):       # a laptop loses its wifi; the next round tries again
+            log.warning(f"{video_id}: no connection ({error_line(e)[:120]})")
+            return "waiting"
         raise RuntimeError(f"{video_id}: {error_line(e)}") from e
     if not info.get("duration"):
         log.info(f"{video_id}: no length yet")
@@ -105,8 +110,10 @@ def look(video_id: str, known: dict[int, float]) -> str:
 
 def main(wait: str, every_min: float, max_hours: float) -> int:
     with open(BATCHES / "work" / "uploads.csv", encoding="utf-8") as f:
-        ids = [r["video_id"] for r in csv.DictReader(f)]
-    known, t0, state = lengths(), time.time(), {}
+        rows = list(csv.DictReader(f))
+    ids, known, t0 = [r["video_id"] for r in rows], lengths(), time.time()
+    state = {r["video_id"]: "have" for r in rows
+             if r.get("batch") and (BATCHES / f"batch{int(r['batch']):02d}" / CAPTIONS).exists()}
     while True:
         state = {v: "have" if state.get(v) in ("saved", "have") else look(v, known) for v in ids}
         count = {s: list(state.values()).count(s) for s in ("saved", "have", "waiting", "wrong")}

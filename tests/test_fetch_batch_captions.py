@@ -6,6 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import fetch_batch_captions as fbc  # noqa: E402
 from fetch_batch_captions import batch_of, lengths, spoken_language  # noqa: E402
 
 KNOWN = {7: 6444.2, 8: 6620.7, 10: 6480.0, 11: 6481.0}
@@ -31,3 +32,16 @@ def test_a_translation_is_not_the_spoken_language():
 
 def test_the_new_batches_are_known():
     assert set(range(7, 13)) <= set(lengths())
+
+
+@pytest.mark.parametrize("message, waits", [("Failed to resolve 'www.youtube.com'", True), ("We're processing this video. Check back later.", True),
+                                            ("Private video. Sign in", False)])
+def test_a_lost_connection_waits_but_other_errors_stop(monkeypatch, message, waits):
+    def fail(self, *a, **k):
+        raise fbc.yt_dlp.utils.DownloadError(message)
+    monkeypatch.setattr(fbc.yt_dlp.YoutubeDL, "extract_info", fail)
+    if waits:
+        assert fbc.look("aaaaaaaaaaa", KNOWN) == "waiting"
+    else:
+        with pytest.raises(RuntimeError):
+            fbc.look("aaaaaaaaaaa", KNOWN)
