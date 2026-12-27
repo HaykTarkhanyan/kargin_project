@@ -1,0 +1,15 @@
+title = "Times for the hand-typed lines: first five of eleven batches"
+date = "2026-12-27"
+time = "09:33"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["data/transcripts", "web/public/data", "docs"]
+
+done = [
+    "Batches 13, 14, 16, 17 and 22 split: 172 of their 187 older sketches got times on their typed lines. The site has 596 sketches with timed lines instead of 424, and 3,581 timed typed lines instead of 870.",
+    "The hand-typed text is unchanged: same fingerprint of the typed columns before and after, no diff in kargin_eng.csv, and only the transcript field changed in sketches.json (25 sketches).",
+]
+pending = ["Batches 15, 18, 19, 20, 21, 23: YouTube has not made captions yet, ten hours after the upload."]
+next = "fetch_batch_captions.py, split, build_site_data.py, tests, push. If the captions don't come: upload the six again as halves (needs a yes)."
+files = ["data/transcripts/", "web/public/data/lines.json"]
+commits = ["67a8d5d"]
+notes = "Nothing was spent."

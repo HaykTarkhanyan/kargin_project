@@ -16,8 +16,9 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Nothing for batches 13-23** (416 older sketches, DECISIONS #31): uploaded on 2026-12-26. Captions of
-   13, 14, 16, 17 and 22 are saved; 15, 18, 19, 20, 21 and 23 were still missing at 00:01 on 27 Dec.
+1. **Nothing for batches 13-23** (416 older sketches, DECISIONS #31): uploaded on 2026-12-26. 13, 14, 16,
+   17 and 22 are on the site (27 Dec). 15, 18, 19, 20, 21 and 23 had no captions at 09:39 on 27 Dec, ten
+   hours after the upload (checked in the browser too). If they don't come, upload them again as halves.
    Next: `fetch_batch_captions.py` (once), `split_batch_transcript.py` per batch, `build_site_data.py`,
    tests, push. **The hand-typed text wins** (the owner, 2026-12-27: it is usually more accurate).
    Transcripts only add times and what nobody typed. `kargin_eng.csv` must not change in this step:
