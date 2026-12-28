@@ -16,10 +16,10 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Nothing for the captions.** Batches 13, 14, 16, 17 and 22 are on the site. 15, 18, 19, 20, 21 and 23
-   never got captions in 24 hours; neither opening the subtitle editor nor switching the language
-   helped. The same 229 sketches went up again on 28 Dec at 00:05 as batches 24-35, half as long
-   (unlisted, Armenian, the owner's personal channel). Whichever comes first is used.
+1. **Nothing for the captions.** On the site: batches 13, 14, 16, 17, 22 and, since 28 Dec, 25, 28, 32.
+   The twelve batches 24-35 hold the 229 sketches of 15, 18, 19, 20, 21 and 23 again, half as long
+   (24+25 = 15, 26+27 = 18, 28+29 = 19, 30+31 = 20, 32+33 = 21, 34+35 = 23). Missing on 28 Dec, 11:36:
+   24, 26, 27, 29, 30, 31, 33, 34, 35, and all six long ones. Whichever comes first is used.
    Next: `fetch_batch_captions.py` (once), `split_batch_transcript.py` per batch, `build_site_data.py`,
    tests, push. **The hand-typed text wins** (the owner, 2026-12-27: it is usually more accurate).
    Transcripts only add times and what nobody typed. `kargin_eng.csv` must not change in this step:

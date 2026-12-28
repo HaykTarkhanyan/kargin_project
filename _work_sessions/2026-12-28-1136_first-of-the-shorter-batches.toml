@@ -1,0 +1,15 @@
+title = "Captions of batches 25, 28 and 32: 47 more sketches with timed lines"
+date = "2026-12-28"
+time = "11:36"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["data/transcripts", "data/transcription_batch", "web/public/data"]
+
+done = [
+    "Three of the twelve shorter videos had captions by 11:36; the six long ones still have none after a day and a half.",
+    "Split 25, 28 and 32 (58 sketches): 47 got times on their typed lines. The site has 643 sketches with timed lines instead of 596. The typed columns have the same fingerprint as before.",
+]
+pending = ["Captions for batches 24, 26, 27, 29, 30, 31, 33, 34, 35."]
+next = "fetch_batch_captions.py, split per batch, build_site_data.py, tests, push."
+files = ["data/transcripts/", "web/public/data/lines.json"]
+commits = ["the commit with this file"]
+notes = "Nothing was spent."
