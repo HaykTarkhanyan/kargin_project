@@ -42,4 +42,6 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
   before its sketch is in the archive or rejected.
 - Environment: `uv sync --python 3.11 --group review --group firebase --group match`.
 - Low RAM looks like broken tests: free ~2.5 GB before `npm test` or `npm run build`.
+- `web/public/google099b7b684e9be28d.html` proves to Google Search Console that the site is ours
+  (Aik's Google account, 2026-12-31). It must stay. How it works: global skill `site-launch-seo`.
 - Learnings: `_learnings/`, one file per lesson. Decisions: `DECISIONS.md`.
