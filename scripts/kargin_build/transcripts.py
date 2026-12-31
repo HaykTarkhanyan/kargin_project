@@ -90,7 +90,8 @@ def load_transcripts(dir_path, with_events=False):
         out[vid] = {
             "text": text,
             # "batch_reupload" (we uploaded the audio and set the language) vs
-            # "youtube_fetch" (the sketch's own page already had hy captions).
+            # "youtube_fetch" (the sketch's own page already had hy captions) vs
+            # "gemini" and "ohanasr" (speech models, scripts/import_ohan_words.py).
             "source": d.get("source", "youtube_fetch"),
             "events": d.get("n_events", 0),
             "armenianChars": arm,

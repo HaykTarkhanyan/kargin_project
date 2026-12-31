@@ -89,9 +89,10 @@ export interface Transcript {
   /**
    * "batch_reupload" — we re-uploaded the audio with the language forced to
    * Armenian; "youtube_fetch" — the sketch's own page already had hy captions;
-   * "gemini" — transcribed by a Gemini model (scripts/non_essential/transcribe_gemini.py).
+   * "gemini" — transcribed by a Gemini model (scripts/non_essential/transcribe_gemini.py);
+   * "ohanasr" — Metric AI Lab's OhanASR-v1-mini (scripts/import_ohan_words.py).
    */
-  source: "batch_reupload" | "youtube_fetch" | "gemini";
+  source: "batch_reupload" | "youtube_fetch" | "gemini" | "ohanasr";
   events: number;
   armenianChars: number;
   /** Fraction of its sentences that the curated `text` does not already say. */

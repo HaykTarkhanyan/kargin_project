@@ -6,6 +6,26 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #32 - OhanASR gives the times YouTube never made
+
+**Date:** 2026-12-31 · **Status:** active. The owner asked for this model and said yes to all 171 (Q41).
+
+**Decision.** The 171 older sketches in batches 24, 26, 27, 29, 30, 31, 33, 34 and 35 are transcribed with
+OhanASR-v1-mini (Metric AI Lab, 43 MB, runs on a CPU) on free Colab. `import_ohan_words.py` writes the
+words as transcripts, source "ohanasr", and the site build uses them like YouTube's captions. The
+hand-typed text stays the main text.
+
+**Why.** YouTube captioned 14 of 29 uploads and then stopped. In a test on ten sketches Ohan timed 101
+of 158 typed lines against YouTube's 103; on the 89 lines both placed, 97% are within 2 s. No line
+matched a wrong sketch (`experiments/2026-12-31_ohan_line_times/`).
+
+**Alternatives rejected.** A third upload (halving rescued 3 of 12). Gemini (about $1.30). A forced
+aligner (Armenian support not confirmed; it also expects the full text, and ours has gaps).
+
+**What would change this.** A visitor or the owner finding lines that play from the wrong place.
+
+---
+
 ## #31 - Transcripts come from the YouTube re-upload, not from Gemini
 
 **Date:** 2026-12-25 · **Status:** active. The owner's call; confirms #1 for the new sketches and
