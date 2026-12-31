@@ -1,0 +1,17 @@
+title = "OhanASR gives the 171 sketches their times"
+date = "2026-12-31"
+time = "16:31"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["scripts", "data/transcripts", "experiments", "web", "tests"]
+
+done = [
+    "Tested OhanASR-v1-mini on ten sketches with known times: 101 of 158 typed lines against YouTube's 103, 97% within 2 s, no chance hits.",
+    "Transcribed all 171 on free Colab in ten parts (finished 23:44; the laptop slept 18:06-21:36 and part 4 ran twice).",
+    "scripts/import_ohan_words.py with tests; 148 of the 171 sketches have timed lines, the site 791 instead of 643. The typed text is unchanged (same fingerprint).",
+    "Found why some get none: 88 sketches are typed as one block without line breaks.",
+]
+pending = ["Q42: break the one-block dialogues into lines at the pauses, on the page only."]
+next = "The owner's answer to Q42; otherwise the review on 4 January (kachayt, section Kargin)."
+files = ["scripts/import_ohan_words.py", "experiments/2026-12-31_ohan_line_times/", "web/public/data/lines.json"]
+commits = ["98a3ac5", "c8c563a", "the commit with this file"]
+notes = "Nothing was spent. `pkill -f` matched the parent shell and ended both streams: stop a process by its pid."

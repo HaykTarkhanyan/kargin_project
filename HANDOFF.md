@@ -16,18 +16,13 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Parked by the owner on 2026-12-31: times for 171 older sketches (Q40).** YouTube never captioned
-   batches 24, 26, 27, 29, 30, 31, 33, 34 and 35 (nor the long 15, 18, 19, 20, 21, 23 with the same
-   sketches). All other batches are on the site. These sketches keep their typed text; only the times
-   are missing. Ways on, the owner picks: A) test a forced aligner on Colab, free: it finds when the
-   typed lines are said, no transcript needed; Armenian support not confirmed, so test it first on sketches
-   whose times we have. B) upload the nine again as 18 shorter videos; halving rescued 3 of 12.
-   C) Gemini, about $1.30 (check the price). Look once more first: `fetch_batch_captions.py`.
-   **E) OhanASR-v1-mini, tested on 31 December and as good as YouTube here** (64% of the lines timed against
-   65%, 97% within 2 s, `experiments/2026-12-31_ohan_line_times/`). Free, about 4.5 h on Colab. Waits for his yes.
-   **The hand-typed text wins** (the owner, 2026-12-27): whatever the way, it only adds times and what
-   nobody typed. `kargin_eng.csv` stays unchanged and
-   `test_the_typed_dialogue_reaches_the_site_untouched` passes.
+1. **Q42, yes or no: split the one-block dialogues into lines?** 88 sketches were typed as one long block,
+   so there is no line to give a time to, and almost none has a clickable line. The words are recognised,
+   so the block could be broken at the pauses in speech, on the page only: same words, same order, and
+   `kargin_eng.csv` stays as it is. Times for the 171 sketches YouTube never captioned are done
+   (OhanASR, DECISIONS #32). **The hand-typed text wins**, always (the owner, 2026-12-27).
+   Optional: Ohan over the sketches that have YouTube's times would fill gaps (115 lines instead of 103
+   of 158 in the test).
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

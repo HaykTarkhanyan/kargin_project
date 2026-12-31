@@ -22,6 +22,10 @@ matched a wrong sketch (`experiments/2026-12-31_ohan_line_times/`).
 **Alternatives rejected.** A third upload (halving rescued 3 of 12). Gemini (about $1.30). A forced
 aligner (Armenian support not confirmed; it also expects the full text, and ours has gaps).
 
+**Result (2026-12-31).** All 171 transcribed. 148 have timed lines now, 791 sketches on the whole site;
+1,712 of their 2,887 typed lines got a time (59%), and 7 matched when tried against a wrong sketch
+(0.4%). Most of the rest were typed as one block without line breaks (Q42).
+
 **What would change this.** A visitor or the owner finding lines that play from the wrong place.
 
 ---
