@@ -23,6 +23,8 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
    typed lines are said, no transcript needed; Armenian support not confirmed, so test it first on sketches
    whose times we have. B) upload the nine again as 18 shorter videos; halving rescued 3 of 12.
    C) Gemini, about $1.30 (check the price). Look once more first: `fetch_batch_captions.py`.
+   **E) OhanASR-v1-mini, tested on 31 December and as good as YouTube here** (64% of the lines timed against
+   65%, 97% within 2 s, `experiments/2026-12-31_ohan_line_times/`). Free, about 4.5 h on Colab. Waits for his yes.
    **The hand-typed text wins** (the owner, 2026-12-27): whatever the way, it only adds times and what
    nobody typed. `kargin_eng.csv` stays unchanged and
    `test_the_typed_dialogue_reaches_the_site_untouched` passes.
