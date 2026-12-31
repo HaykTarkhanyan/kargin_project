@@ -1,0 +1,16 @@
+title = "Captions: 171 older sketches parked"
+date = "2026-12-31"
+time = "12:26"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["docs", "_learnings"]
+
+done = [
+    "Checked the 15 missing videos: no new captions since 28 December. The check was tested on two videos that have them.",
+    "Compared the videos with and without captions: no measurable difference.",
+    "The owner parked it: options in HANDOFF.md, item 1 (Q40), and in the kachayt task for 4 January.",
+]
+pending = ["Q40: times for 171 sketches (batches 24, 26, 27, 29, 30, 31, 33, 34, 35)."]
+next = "The review on 4 January (kachayt, section Kargin)."
+files = ["HANDOFF.md", "DECISIONS.md"]
+commits = ["the commit with this file"]
+notes = "Nothing was spent."

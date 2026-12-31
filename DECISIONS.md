@@ -33,6 +33,10 @@ captions. Three sketches also have YouTube captions of their own: 65-84% of the 
 that have typed text but no times. Left out: 35 second uploads, 14 that came back nearly empty from an
 earlier batch, 4 with an Armenian transcript.
 
+**Result for the older sketches (2026-12-31).** 5 of the 11 long videos got captions, and 3 of the 12
+halves of the other six. 245 of the 416 sketches are covered, 171 are not (batches 24, 26, 27, 29, 30,
+31, 33, 34, 35), and nothing new came after 28 December. The owner parked it (Q40, HANDOFF.md).
+
 **What would change this.** YouTube refusing or muting the uploads, or captions in a wrong language.
 
 ---

@@ -1,7 +1,7 @@
 # Handoff
 
 Pick-up note for the next session, overwritten at the end of each one. The history is in
-`_work_sessions/`. Last written 2026-12-28 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
+`_work_sessions/`. Last written 2026-12-31 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
 
 ## State
 
@@ -16,14 +16,15 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Nothing for the captions.** On the site: batches 13, 14, 16, 17, 22 and, since 28 Dec, 25, 28, 32.
-   The twelve batches 24-35 hold the 229 sketches of 15, 18, 19, 20, 21 and 23 again, half as long
-   (24+25 = 15, 26+27 = 18, 28+29 = 19, 30+31 = 20, 32+33 = 21, 34+35 = 23). Missing on 28 Dec, 11:36:
-   24, 26, 27, 29, 30, 31, 33, 34, 35, and all six long ones. Whichever comes first is used.
-   Next: `fetch_batch_captions.py` (once), `split_batch_transcript.py` per batch, `build_site_data.py`,
-   tests, push. **The hand-typed text wins** (the owner, 2026-12-27: it is usually more accurate).
-   Transcripts only add times and what nobody typed. `kargin_eng.csv` must not change in this step:
-   `git diff --stat kargin_eng.csv` stays empty (602 typed dialogues, 114,392 words), and
+1. **Parked by the owner on 2026-12-31: times for 171 older sketches (Q40).** YouTube never captioned
+   batches 24, 26, 27, 29, 30, 31, 33, 34 and 35 (nor the long 15, 18, 19, 20, 21, 23 with the same
+   sketches). All other batches are on the site. These sketches keep their typed text; only the times
+   are missing. Ways on, the owner picks: A) test a forced aligner on Colab, free: it finds when the
+   typed lines are said, no transcript needed; Armenian support not confirmed, so test it first on sketches
+   whose times we have. B) upload the nine again as 18 shorter videos; halving rescued 3 of 12.
+   C) Gemini, about $1.30 (check the price). Look once more first: `fetch_batch_captions.py`.
+   **The hand-typed text wins** (the owner, 2026-12-27): whatever the way, it only adds times and what
+   nobody typed. `kargin_eng.csv` stays unchanged and
    `test_the_typed_dialogue_reaches_the_site_untouched` passes.
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
