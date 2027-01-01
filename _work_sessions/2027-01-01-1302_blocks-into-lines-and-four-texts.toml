@@ -10,9 +10,14 @@ done = [
     "Q32: the bot went from v3 (September) to v4 and then v5 with the corrected texts; webhook and health checked.",
     "Q39: domain-dialog.md deleted. Q38: the owner deleted the leftover uploads on the Metric channel.",
     "837 of 878 sketches have clickable lines; 7,688 typed lines have a time.",
+    "Checked live at 14:28: lines.json as built here, all 600 typed dialogues equal to kargin_eng.csv, bot v5 healthy, no Colab machine left.",
 ]
-pending = ["Q44: move the actor Ando from row 366 to row 705?", "D8: a second copy of data/candidates/video."]
+pending = [
+    "Q44: move the actor Ando from row 366 to row 705? Waits for the owner's yes.",
+    "D8: a second copy of data/candidates/video (about 3 GB). The owner names the place. This laptop has the only copy.",
+    "The bot (v5) has its own copy of the sketches and the title code, so it doesn't know the page titles of a8ae665 yet: scripts/deploy_bot.py v6 when the owner wants it.",
+]
 next = "The review on 4 January (kachayt, section Kargin)."
 files = ["scripts/kargin_build/timing.py", "scripts/import_ohan_words.py", "data/word_times.json", "kargin_eng.csv"]
-commits = ["ac24f53", "89064cb", "the commit with this file"]
-notes = "Nothing was spent on models. Cloud Build built the bot twice."
+commits = ["ac24f53", "89064cb", "fe8aa31"]
+notes = "Nothing was spent on models. Cloud Build built the bot twice. Another session worked in this folder the same afternoon: e5548dd (share pictures, DECISIONS #35) and a8ae665 (video data and titles, #36)."

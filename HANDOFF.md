@@ -1,7 +1,7 @@
 # Handoff
 
 Pick-up note for the next session, overwritten at the end of each one. The history is in
-`_work_sessions/`. Last written 2027-01-01 (`_work_sessions/2026-12-24-1256_review-and-fixes.toml`).
+`_work_sessions/`. Last written 2027-01-01 (`_work_sessions/2027-01-01-1302_blocks-into-lines-and-four-texts.toml`).
 
 ## State
 
