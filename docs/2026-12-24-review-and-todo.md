@@ -12,10 +12,10 @@ is kept as it was written.
 |---|---|
 | **Done** | D1 (by Claude, at Aik's request, DECISIONS #29), D3 (188 sketches, DECISIONS #30), D2, D5, C1, C3, C2 (`scripts/ingest_new.py`), C5 (`scripts/yt_download.py`), U8, U11, C4 (letters on the way to a word), U1 (for sketches with timed text), U2, U3, U4, U5, U7, U9, U10 |
 | **Partly** | D3 (the 12 official videos are in, rows 703-714; fan uploads wait for D1), C7 (scripts moved, Python pinned) |
-| **Needs you** | Q42 (split 88 one-block dialogues into lines), D8 (a second copy of the videos) |
+| **Needs you** | D8 (a second copy of the videos) |
 | **Open, Claude can do** | D4 with C6, U6 (folded away for now; Armenian versions need Gemini) |
 | **Can't be done as planned** | D7: of 99 sketches without an actor, text names one for a single sketch. 14 others had the actor typed in the wrong column, and that is fixed. The rest need someone who watches them |
-| **New** | N1: put the bot live again. Its code now shows fan names and skips second uploads, but the running bot is the old version |
+| **New** | N1 (the bot is live with the new code): done on 2027-01-01 |
 
 ## If you only do five things
 

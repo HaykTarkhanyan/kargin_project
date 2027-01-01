@@ -11,7 +11,7 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
   matched, saved, triaged and added (DECISIONS #28-#30). To look for more: `scout_channels.py`.
 - **Site:** live at karginhaghordum.am, deployed from `main`. Since 2026-12-24: fan names, lines
   that play from their second, topics, a search that lives in the address (DECISIONS #25).
-- **Bot:** v4 is live since 2027-01-01 (`scripts/deploy_bot.py v5` for the next one). It carries its own copy
+- **Bot:** v5 is live since 2027-01-01 (`scripts/deploy_bot.py v6` for the next one). It carries its own copy
   of sketches.json, so new data reaches it only with a deploy.
 - **What to do next:** `docs/2026-12-24-review-and-todo.md`, with ids (D = database, C = code, U = UI).
 

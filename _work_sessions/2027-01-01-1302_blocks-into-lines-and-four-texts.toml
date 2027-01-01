@@ -1,0 +1,18 @@
+title = "One-block dialogues become lines, four texts go to the right sketch, the bot runs the new code"
+date = "2027-01-01"
+time = "13:02"
+session_id = "e84c028c-f09c-4d3d-9261-cf3ecc4d455f"
+areas = ["scripts", "data", "kargin_eng.csv", "web", "tests", "bot"]
+
+done = [
+    "Q42: 82 of 86 dialogues typed as one block are broken into lines at sentence ends and pauses, on the page only (DECISIONS #33). Word times from OhanASR on free Colab, data/word_times.json.",
+    "Found by it: four typed dialogues sat on the wrong sketch. Q43, the owner's yes: 14 cells changed through apply_corrections.py (DECISIONS #34).",
+    "Q32: the bot went from v3 (September) to v4 and then v5 with the corrected texts; webhook and health checked.",
+    "Q39: domain-dialog.md deleted. Q38: the owner deleted the leftover uploads on the Metric channel.",
+    "837 of 878 sketches have clickable lines; 7,688 typed lines have a time.",
+]
+pending = ["Q44: move the actor Ando from row 366 to row 705?", "D8: a second copy of data/candidates/video."]
+next = "The review on 4 January (kachayt, section Kargin)."
+files = ["scripts/kargin_build/timing.py", "scripts/import_ohan_words.py", "data/word_times.json", "kargin_eng.csv"]
+commits = ["ac24f53", "89064cb", "the commit with this file"]
+notes = "Nothing was spent on models. Cloud Build built the bot twice."

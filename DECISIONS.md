@@ -40,6 +40,9 @@ start and end.
 **Safety.** Tests compare the words before and after. A block with fewer than 3 timed lines stays whole:
 its text is probably another video's. Tried against a wrong sketch, no line matched (34 blocks).
 
+**Result (2027-01-01).** 82 of the 86 blocks that remain after #34 are split. 837 of 878 sketches have
+clickable lines. Four blocks stay whole: too few of their words were recognised.
+
 **Alternatives rejected.** Editing the typed text (the owner's rule: it stays as typed). Cutting every N
 words (breaks sentences).
 

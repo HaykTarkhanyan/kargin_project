@@ -24,6 +24,10 @@ about 4.5 hours for the 171.
 SHA-256), `tinyasr.mjs` is a copy from the notes repo's armenian-transcribe skill, `compare.py` makes
 `compare.json`, `words.zip` holds the raw words. Rerun: `python compare.py <this folder>` from the repo root.
 
+**One-block dialogues (1 January 2027).** `pack_blocks.py` packed the 54 that had no Ohan words yet, plus two
+sketches that received a text that day; results in `words_block0-4.zip`.
+`import_ohan_words.py --blocks` turns all zips into `data/word_times.json` (DECISIONS #33).
+
 **The full run.** `pack.py` splits the 171 sketches into ten parts of 47 minutes, `stream.sh` runs them one
 after another, each on its own Colab machine (the free plan allows one at a time, and the CLI loses a
 machine after an hour). A part with a result is skipped, so it can be started again. Then
