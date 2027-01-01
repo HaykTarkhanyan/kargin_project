@@ -8,7 +8,10 @@ itself is in kargin_eng.csv and is never touched here.
 Input: zips of <video_id>.json, made on Colab by experiments/2026-12-31_ohan_line_times/run_ohan.py.
 A sketch that already has an Armenian transcript is left alone.
 
-Usage (~5 s): uv run python scripts/import_ohan_words.py FILE.zip [FILE.zip ...] [--dry-run]
+--blocks instead writes data/word_times.json: every word with its times, only for the dialogues that
+were typed as one block. The build breaks those into lines with it (timing.split_block).
+
+Usage (~5 s): uv run python scripts/import_ohan_words.py FILE.zip [FILE.zip ...] [--dry-run | --blocks]
 """
 from __future__ import annotations
 
@@ -20,6 +23,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+
+from kargin_build.timing import is_block
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "ohanasr"
@@ -48,6 +53,24 @@ def record(video_id: str, words: list[dict], duration: float, title: str) -> dic
     events = lines_of(words)
     return {"video_id": video_id, "title": title, "source_lang": "hy", "n_events": len(events), "duration_sec": round(duration, 3),
             "full_text": "\n".join(e["text"] for e in events), "events": events, "source": SOURCE}
+
+
+def write_blocks(zips: list[Path]) -> int:
+    """data/word_times.json for the one-block dialogues. Stops if one of them has no words."""
+    with open(ROOT / "kargin_eng.csv", encoding="utf-8", newline="") as f:
+        blocks = {r["video_id"] for r in csv.DictReader(f) if is_block(r["text"])}
+    words = {}
+    for z in zips:
+        with zipfile.ZipFile(z) as archive:
+            for name in archive.namelist():
+                j = json.loads(archive.read(name))
+                if j["video_id"] in blocks:
+                    words[j["video_id"]] = [[w["text"], round(w["start"], 2), round(w["end"], 2)] for w in j["words"]]
+    dest = ROOT / "data" / "word_times.json"
+    dest.write_text("{\n" + ",\n".join(f"{json.dumps(v)}: {json.dumps(words[v], ensure_ascii=False)}" for v in sorted(words)) + "\n}\n",
+                    encoding="utf-8", newline="\n")
+    log.info(f"wrote the words of {len(words)} of {len(blocks)} one-block dialogues to {dest.name}")
+    return 0
 
 
 def main(zips: list[Path], dry_run: bool) -> int:
@@ -82,8 +105,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("zips", nargs="+", type=Path)
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--blocks", action="store_true", help="write data/word_times.json instead")
     a = p.parse_args()
     (ROOT / "logs").mkdir(exist_ok=True)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         handlers=[logging.StreamHandler(), logging.FileHandler(ROOT / "logs" / "import_ohan_words.log", encoding="utf-8")])
-    sys.exit(main(a.zips, a.dry_run))
+    sys.exit(write_blocks(a.zips) if a.blocks else main(a.zips, a.dry_run))

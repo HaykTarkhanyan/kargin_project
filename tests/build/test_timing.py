@@ -1,7 +1,7 @@
 """Which second a hand-typed line is said, and one upload per recording."""
 
 from scripts.kargin_build.assemble import mark_duplicates
-from scripts.kargin_build.timing import align, build_lines, dialogue_lines, transcript_lines
+from scripts.kargin_build.timing import BLOCK_WORDS, align, build_lines, dialogue_lines, is_block, split_block, transcript_lines
 
 EVENTS = [(3.2, "բարի օր Մորքու ջան"), (7.0, "մի րոպե եկա հիմա"), (12.9, "արի տուն գնանք ապեր"), (20.1, "բարի օր Մորքու ջան")]
 
@@ -36,6 +36,42 @@ def test_transcript_times_need_an_exact_correspondence():
 def test_a_sketch_without_any_timed_line_is_left_out():
     s = {"id": "x", "text": "բոլորովին ուրիշ բան այստեղ"}
     assert build_lines([s], {"x": {"timeline": EVENTS}}) == {}
+
+
+def _heard(text, start=0.0, step=0.4, pauses=()):
+    """The words of a text, 0.3 s each; a pause of 2 s after the words whose number is in pauses."""
+    out, t = [], start
+    for k, w in enumerate(text.split()):
+        out.append((w, t, t + 0.3))
+        t += step + (2 if k in pauses else 0)
+    return out
+
+
+def test_a_block_is_cut_where_the_typist_ended_a_sentence():
+    text = "Դու պսակված ես:Հա: Ես էլ պսակված եմ: Գալիս եմ 10:30 տուն"
+    lines = [x for _, x in split_block(text, _heard("դու պսակված ես հա ես էլ պսակված եմ գալիս եմ տուն"))]
+    assert lines == ["Դու պսակված ես:", "Հա:", "Ես էլ պսակված եմ:", "Գալիս եմ 10:30 տուն"]
+
+
+def test_a_block_without_punctuation_is_cut_at_pauses():
+    text = "բարի օր ապե ոնց ես մի հատ օղի տուր"
+    assert split_block(text, _heard(text, start=5, pauses=(2, 4))) == [[5, "բարի օր ապե"], [8, "ոնց ես"], [11, "մի հատ օղի տուր"]]
+
+
+def test_splitting_never_changes_a_word():
+    text = "ա՛յ  բալա ջան,գնա տուն ... -Չէ՞ -հա  (ծիծաղում է) վե՜րջ։։ լավ; հաջող"
+    joined = "".join(x for _, x in split_block(text, _heard("բալա ջան գնա տուն չէ հա լավ հաջող", pauses=(1, 3))))
+    assert joined.replace(" ", "") == text.replace(" ", "").replace(";", "")
+    assert split_block(text, []) and all(at is None for at, _ in split_block(text, []))
+
+
+def test_only_a_long_block_is_split_and_only_with_enough_times():
+    block = " ".join(f"բառիկ{chr(0x561 + k % 30)}{chr(0x561 + k // 30)} սենց" for k in range(BLOCK_WORDS))
+    assert is_block(block) and not is_block("բարի օր ապե") and not is_block("-" + " -".join(["բարև ձեզ"] * 40))
+    s, words = {"id": "x", "text": block}, _heard(block, pauses=range(3, 80, 6))
+    got = build_lines([s], {}, {"x": words})["x"]["text"]
+    assert len(got) > 5 and [a for a, _ in got] == sorted(a for a, _ in got) and " ".join(x for _, x in got) == block
+    assert build_lines([s], {}, {"x": _heard("բոլորովին ուրիշ տեքստ այստեղ")}) == {}       # another video's text stays whole
 
 
 def _upload(id, views, **over):

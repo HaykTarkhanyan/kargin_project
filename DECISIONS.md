@@ -6,6 +6,30 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #33 - Dialogues typed as one block are broken into lines, on the page only
+
+**Date:** 2027-01-01 · **Status:** active. The owner said yes (Q42).
+
+**Decision.** 88 dialogues were typed as one run of 40 words or more, so there was no line to give a time
+to. `timing.split_block` adds line breaks where the typist ended a sentence or a speaker's turn begins,
+and, where nothing was typed, at a pause of 0.6 s between recognised words (0.25 s inside a line of more
+than 14 words). The words and their order stay; `kargin_eng.csv` is not touched. The word times come from
+OhanASR and live in `data/word_times.json`.
+
+**Why pauses from OhanASR.** YouTube's captions wrap by width, not by speech. Ohan gives every word its
+start and end.
+
+**Safety.** Tests compare the words before and after. A block with fewer than 3 timed lines stays whole:
+its text is probably another video's. Tried against a wrong sketch, no line matched (34 blocks).
+
+**Alternatives rejected.** Editing the typed text (the owner's rule: it stays as typed). Cutting every N
+words (breaks sentences).
+
+**What would change this.** Breaks that read badly on the page: raise `PAUSE`. 166 more dialogues have one
+very long line among several; they are left as they are.
+
+---
+
 ## #32 - OhanASR gives the times YouTube never made
 
 **Date:** 2026-12-31 · **Status:** active. The owner asked for this model and said yes to all 171 (Q41).

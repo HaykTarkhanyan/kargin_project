@@ -89,7 +89,8 @@ def main():
     _atomic_write(OUT, json.dumps(sketches, ensure_ascii=False, indent=None))
     log.info("wrote %s (%.1f KB)", OUT, OUT.stat().st_size / 1024)
 
-    lines = build_lines(sketches, load_transcripts(ROOT / "data" / "transcripts", with_events=True))
+    word_times = json.loads((ROOT / "data" / "word_times.json").read_text(encoding="utf-8"))
+    lines = build_lines(sketches, load_transcripts(ROOT / "data" / "transcripts", with_events=True), word_times)
     lines_out = OUT.parent / "lines.json"
     _atomic_write(lines_out, json.dumps(lines, ensure_ascii=False, separators=(",", ":")))
     typed = [x for v in lines.values() for x in v.get("text", [])]

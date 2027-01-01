@@ -76,7 +76,11 @@ describe("videos that are several sketches", () => {
 describe("timed lines", () => {
   it("are the same lines the page would show without times", () => {
     for (const s of ALL) {
-      if (s.text) expect(curatedLines(s).map((l) => l.text)).toEqual(dialogueLines(s.text));
+      const shown = curatedLines(s).map((l) => l.text), plain = dialogueLines(s.text);
+      // A dialogue typed as one block is cut into lines (timing.py, split_block): more lines, the same words.
+      const words = (lines: string[]) => lines.join("").replace(/[\s;։]/g, "");
+      if (s.text && plain.length <= 2 && shown.length > plain.length) expect(words(shown)).toBe(words(plain));
+      else if (s.text) expect(shown).toEqual(plain);
       if (s.transcript) expect(transcriptLines(s).map((l) => l.text)).toEqual(s.transcript.text.split("\n").filter(Boolean));
     }
   });
