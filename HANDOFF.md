@@ -17,12 +17,10 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 
 ## Waiting on the owner
 
-1. **Q43: four typed dialogues are on the wrong sketch.** The sound shows whose they are, word for word:
-   row 366 (`F7TPxt1wSDk`) has the text of row 705; row 449 (`iptptJJZBT0`) that of row 767; row 447
-   (`qoKYgIYwdXM`) that of row 227 and row 446 (`bzVJUkNNJ9Q`) that of row 159, which both have their own.
-   Proposed: move the first two, clear the last two; all four then show OhanASR's text. It changes
-   `kargin_eng.csv`, so it needs the owner's yes. **The hand-typed text wins** otherwise, always.
+1. **Q44, small:** row 366 lists Անդո as an actor. That came with the wrong dialogue and probably belongs to
+   row 705 (Q43, DECISIONS #34). Move it?
    Optional: Ohan over the sketches with YouTube's times would fill gaps (115 lines instead of 103 of 158).
+   **The hand-typed text wins** over any transcript, always (the owner, 2026-12-27).
 2. **Eight videos with a second scene** (`data/candidates/decisions.csv`, shape `compilation`): the
    part we don't have could become sketches of its own (plan Phase C).
 3. **From September:** the Armenian names and descriptions in `data/collections.csv` and the 80

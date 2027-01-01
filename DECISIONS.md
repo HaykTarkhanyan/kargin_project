@@ -6,6 +6,24 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #34 - Four typed dialogues moved off the wrong sketch
+
+**Date:** 2027-01-01 · **Status:** active. The owner said yes (Q43). The only change to the typed columns
+since the transcripts began.
+
+**Decision.** Text, catchphrase and role names of row 366 went to row 705, text and catchphrase of row 449
+to row 767. Rows 446 and 447 held second typings of rows 159 and 227 and were cleared. 14 cells,
+through `apply_corrections.py`; 600 typed dialogues remain of 602.
+
+**Why.** Every typed dialogue was compared with every transcript (word stems, weighted by rarity). A
+dialogue fits its own video with 0.63 in the median; these four had 0.01 or less, and 0.43-0.72 with the
+other video. Reading both confirmed it word for word. 11 more pairs turned up that are right: second
+uploads and parts of longer videos. Row 696 fits no transcript because a song covers the speech.
+
+**What would change this.** Nothing expected. The old values are in git before this commit.
+
+---
+
 ## #33 - Dialogues typed as one block are broken into lines, on the page only
 
 **Date:** 2027-01-01 · **Status:** active. The owner said yes (Q42).

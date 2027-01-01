@@ -134,5 +134,5 @@ def test_the_typed_dialogue_reaches_the_site_untouched():
     site = {x["id"]: x["text"] for x in json.loads((root / "web/public/data/sketches.json").read_text(encoding="utf-8"))}
     with open(root / "kargin_eng.csv", encoding="utf-8", newline="") as f:
         typed = {r["video_id"]: r["text"] for r in csv.DictReader(f) if r["text"].strip()}
-    assert len(typed) >= 602
+    assert len(typed) >= 600          # 602 until 2027-01-01, when two doubles on the wrong sketch were cleared (Q43)
     assert [v for v in typed if same(site[v]) != same(typed[v])] == []
