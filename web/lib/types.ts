@@ -44,6 +44,11 @@ export interface Sketch {
    * no other name than a number (scripts/kargin_build/annotations.py). Same rule: labelled.
    */
   aiTitle?: string;
+  /**
+   * Which one it is, where several sketches go by the same name ("Բժշկի մոտ" eight times). Ours, not
+   * the fans': shown beside the name, never as part of it (data/name_details.csv, DECISIONS.md #36).
+   */
+  nameDetail?: string;
   /** What only the recording's other uploads say (titles, wording). Searched, never shown. */
   otherUploads?: string;
   /** This video is several sketches in one: which, and the second each starts. */

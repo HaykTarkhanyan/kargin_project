@@ -8,6 +8,7 @@ from .visual import load_visual
 from .neighbors import load_neighbors
 from .compilations import add_contents, load_spans
 from .fan_names import load_fan_names
+from .name_details import load_name_details
 from .annotations import add_annotations, load_annotations
 
 # Seed from the known cast; refined empirically from top non-allowlist tokens (Task 4).
@@ -169,7 +170,8 @@ _METADATA_COLS = ["video_id", "duration_sec", "view_count", "upload_date", "uplo
 
 def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_TYPOS,
               songs_csv=None, transcripts_dir=None, visual_dir=None, neighbors_json=None,
-              fan_names_csv=None, annotations_dir=None, title_fixes_csv=None, compilations_csv=None):
+              fan_names_csv=None, annotations_dir=None, title_fixes_csv=None, compilations_csv=None,
+              name_details_csv=None):
     k = pd.read_csv(kargin_csv)
     m = pd.read_csv(metadata_csv)
     missing = [c for c in _METADATA_COLS if c not in m.columns]
@@ -195,8 +197,14 @@ def build_all(kargin_csv, metadata_csv, allowlist=ACTOR_ALLOWLIST, typos=ACTOR_T
     stray = set(names) - {s["id"] for s in sketches}
     if stray:
         raise ValueError(f"fan names for ids that are not sketches: {sorted(stray)[:10]}")  # loud fail
+    details = load_name_details(name_details_csv) if name_details_csv else {}
+    stray = set(details) - {s["id"] for s in sketches}
+    if stray:
+        raise ValueError(f"name details for ids that are not sketches: {sorted(stray)[:10]}")  # loud fail
     for s in sketches:
         s.update(names.get(s["id"], {}))
+        if s["id"] in details:
+            s["nameDetail"] = details[s["id"]]
     if "duplicate_of" in df.columns:
         mark_duplicates(sketches, {v: [extract_video_id(u) for u in _s(d).split(";") if u.strip()]
                                    for v, d in zip(df["video_id"], df["duplicate_of"])})

@@ -38,4 +38,6 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
   (Aik's Google account, 2026-12-31). It must stay. How it works: global skill `site-launch-seo`.
 - A new actor, collection or section: run `scripts/build_share_cards.py`, otherwise its shared links show the
   picture of the archive (DECISIONS #35).
+- After new sketches: `scripts/fetch_upload_times.py`, then the build. If the owner corrects an addition to a name,
+  it stands in `data/name_details.csv` (DECISIONS #36).
 - Learnings: `_learnings/`, one file per lesson. Decisions: `DECISIONS.md`.

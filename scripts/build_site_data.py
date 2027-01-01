@@ -1,4 +1,5 @@
 """Build web/public/data/sketches.json from the curation + metadata CSVs."""
+import csv
 import json
 import logging
 import os
@@ -43,6 +44,7 @@ def main():
         annotations_dir=ROOT / "data" / "text_annotations",
         title_fixes_csv=ROOT / "data" / "ai_title_fixes.csv",
         compilations_csv=ROOT / "data" / "compilations" / "timeline_archive.csv",
+        name_details_csv=ROOT / "data" / "name_details.csv",
     )
 
     n = len(sketches)
@@ -96,6 +98,16 @@ def main():
     typed = [x for v in lines.values() for x in v.get("text", [])]
     log.info("wrote %s (%.1f KB): %d sketches with timed lines; %d of %d typed lines have a time",
              lines_out, lines_out.stat().st_size / 1024, len(lines), sum(t is not None for t, _ in typed), len(typed))
+
+    # apart from sketches.json for the same reason as the lines: only the sketch pages need it
+    with open(ROOT / "data" / "upload_times.csv", encoding="utf-8", newline="") as fh:
+        uploads = {r["video_id"]: r["published_at"] for r in csv.DictReader(fh)}
+    late = [s["id"] for s in sketches if s["id"] not in uploads]
+    if late:
+        log.warning("%d sketches have only the day of their upload, run scripts/fetch_upload_times.py: %s", len(late), late[:5])
+    uploads_out = OUT.parent / "uploads.json"
+    _atomic_write(uploads_out, json.dumps(uploads, separators=(",", ":")))
+    log.info("wrote %s (%.1f KB)", uploads_out, uploads_out.stat().st_size / 1024)
 
     # each recording once, or the counts disagree with the pages they link to
     stats = build_stats([s for s in sketches if not s.get("dupOf")])

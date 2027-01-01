@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import CARDS from "../cards.json";
 import { ALL } from "../data";
-import { clip, pageMetadata, shareCard, sketchDescription, sketchMetadata } from "../meta";
+import { clip, pageMetadata, pageName, shareCard, sketchDescription, sketchMetadata } from "../meta";
+import { allCollections } from "../collections";
 import { SITE_ORIGIN } from "../site";
 import type { Sketch } from "../types";
 
@@ -17,8 +18,8 @@ describe("sketch metadata", () => {
   it("leads with the famous line, then the dialogue, then only facts", () => {
     expect(sketchDescription({ ...base, textCommon: "ոչ-ոք չի լսի", text: "-Ա։ -Բ։" })).toContain("«ոչ-ոք չի լսի»");
     expect(sketchDescription({ ...base, text: "-Օգնեցե՜ք։ -Ո՞վ ես։" })).toContain("«-Օգնեցե՜ք։ -Ո՞վ ես։»");
-    expect(sketchDescription({ ...base, actors: ["Հայկո"], durationSec: 188 })).toBe("Կարգին սքեթչ · Դերասաններ՝ Հայկո · տևողությունը՝ 3:08");
-    expect(sketchDescription(base)).toBe("Կարգին սքեթչ");
+    expect(sketchDescription({ ...base, actors: ["Հայկո"], durationSec: 188 })).toBe("Kargin Haghordum sketch 1. Կարգին սքեթչ · Դերասաններ՝ Հայկո · տևողությունը՝ 3:08");
+    expect(sketchDescription(base)).toBe("Kargin Haghordum sketch 1. Կարգին սքեթչ");
   });
 
   it("never uses the machine transcript, which needs its warning label", () => {
@@ -36,6 +37,23 @@ describe("sketch metadata", () => {
     expect(all.every((m) => String(m.description).length <= 200)).toBe(true);
     expect(new Set(ALL.map((s, i) => `${s.id} ${JSON.stringify(all[i].openGraph)}`)).size).toBe(ALL.length);
     expect(JSON.stringify(all[0].openGraph)).toContain(`/vi/${ALL[0].videoId}/hqdefault.jpg`);
+  });
+});
+
+describe("names where several sketches share one", () => {
+  const main = ALL.filter((s) => !s.dupOf);
+  it("gives every page its own title and description", () => {
+    const titles = [...main.map(pageName), ...allCollections().map((c) => c.name)];
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+    const texts = main.map(sketchDescription);
+    expect(texts.filter((t, i) => texts.indexOf(t) !== i)).toEqual([]);
+  });
+
+  it("keeps the fans' name and adds ours, or the programme", () => {
+    const named = (id: string) => pageName(ALL.find((s) => s.id === id)!);
+    expect(named("3vQB7zlYtco")).toBe("Դպրոցում. Պյութագորասի թեորեմը");
+    expect(named("swVyNTGW6SY")).toBe("Ձկնորսություն (Կարգին Կասետ 5)");
+    expect(pageName({ ...base, fanName: "Միայն մեկն է այսպես" })).toBe("Միայն մեկն է այսպես");
   });
 });
 

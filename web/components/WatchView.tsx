@@ -24,6 +24,7 @@ export default function WatchView({ s }: { s: Sketch }) {
       <div className="pb-6 md:border-r-2 md:border-ink md:pb-0 md:pr-6">
         <SketchPlayer key={s.id} videoId={s.videoId} title={s.title} />
         <h1 className="mt-5 text-2xl font-extrabold leading-tight">{displayName(s)}</h1>
+        {s.nameDetail && <p className="mt-0.5 text-base font-semibold first-letter:uppercase">{s.nameDetail}</p>}
         {officialTitle(s) && (
           <p className="mt-1 text-xs font-semibold text-muted">
             {nameSource(s) && `${nameSource(s)} · `}{officialTitle(s)}

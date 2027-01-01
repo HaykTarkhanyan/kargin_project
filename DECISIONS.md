@@ -6,6 +6,36 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #36 - Video data for Google, and titles that differ where fans gave one name to several sketches
+
+**Date:** 2027-01-01 · **Status:** active. Asked for by the owner (Q48 of the mathematics session: "for titles
+figure out on your own"), who has not read the additions yet.
+
+**Decision.**
+1. Every sketch page carries a schema.org `VideoObject` (`web/lib/video.ts`): name, description, thumbnail,
+   moment of publication, length, the player on the page, channel, actors. A second upload carries none.
+2. 46 sketches shared 20 names («Բժշկի մոտ» eight times, and a collection). The name stays as the fans gave it.
+   28 get a short addition of ours, `data/name_details.csv`, shown under the name and in the page title
+   («Դպրոցում. Պյութագորասի թեորեմը»). The others get their programme («Ձկնորսություն (Կարգին Կասետ 5)»),
+   and so does any later sketch with a name that is taken.
+3. `data/upload_times.csv` holds the moment of each upload (`scripts/fetch_upload_times.py`, free).
+
+**Why.** Google asks for a name of its own per video and for the moment with its time zone. Until now the
+metadata had the day only. 25 pages shared a title or a description with another.
+
+**The additions** come from the typed dialogue or the described scene; for four
+sketches with nothing but a machine transcript (NgQdTuqtzNM, YZ_VyKqTmxY, p1s2uZ0WV4o, qPJcFFr-h-c) from the plain
+course of it. Where only noise was
+there, the programme's number was preferred to a guess.
+
+**Alternatives rejected.** Renaming the sketches (the page says "name given by fans"). View counts in the video
+data (ours are as old as the last fetch). The dialogue as `transcript` (machine text has errors).
+
+**What would change this.** Search Console, report "Videos": if Google shows only YouTube's own page, which it may,
+the data does no harm but brings nothing.
+
+---
+
 ## #35 - Share pictures for the pages that are not sketches, drawn once and kept in the repo
 
 **Date:** 2027-01-01 · **Status:** active. The owner asked for it (Q47 of the mathematics session).
