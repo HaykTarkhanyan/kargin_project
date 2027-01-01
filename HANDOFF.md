@@ -36,4 +36,6 @@ Pick-up note for the next session, overwritten at the end of each one. The histo
 - Low RAM looks like broken tests: free ~2.5 GB before `npm test` or `npm run build`.
 - `web/public/google099b7b684e9be28d.html` proves to Google Search Console that the site is ours
   (Aik's Google account, 2026-12-31). It must stay. How it works: global skill `site-launch-seo`.
+- A new actor, collection or section: run `scripts/build_share_cards.py`, otherwise its shared links show the
+  picture of the archive (DECISIONS #35).
 - Learnings: `_learnings/`, one file per lesson. Decisions: `DECISIONS.md`.

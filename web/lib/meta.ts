@@ -3,6 +3,7 @@ import type { Sketch } from "./types";
 import { dialogueLines } from "./segments";
 import { formatDuration } from "./format";
 import { displayName, officialTitle } from "./title";
+import CARDS from "./cards.json";
 
 const SITE_NAME = "Կարգին Արխիվ";
 /** Search engines and chat previews cut descriptions at about this length. */
@@ -53,11 +54,22 @@ export function sketchMetadata(s: Sketch): Metadata {
   };
 }
 
+/**
+ * The picture a shared link to an ordinary page shows (public/og, made by scripts/build_share_cards.py).
+ * A page that has none yet, a new actor for example, shows the one of the archive.
+ */
+export function shareCard(path: string) {
+  const file = (CARDS as Record<string, string>)[decodeURIComponent(path)] ?? CARDS["/"];
+  return { url: `/og/${file}`, width: 1200, height: 630 };
+}
+
 /** Title, description and share preview for an ordinary page. */
 export function pageMetadata(name: string, description: string, path: string): Metadata {
+  const image = { ...shareCard(path), alt: name };
   return {
     title: `${name} — ${SITE_NAME}`,
     description,
-    openGraph: { type: "website", siteName: SITE_NAME, locale: "hy_AM", title: name, description, url: path },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "hy_AM", title: name, description, url: path, images: [image] },
+    twitter: { card: "summary_large_image", title: name, description, images: [image.url] },
   };
 }

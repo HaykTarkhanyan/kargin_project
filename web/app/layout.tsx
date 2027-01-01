@@ -3,6 +3,7 @@ import { Anton, Inter, Noto_Sans_Armenian } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import { UNIQUE } from "@/lib/data";
+import { shareCard } from "@/lib/meta";
 import { SITE_ORIGIN } from "@/lib/site";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: "Կարգին Արխիվ", locale: "hy_AM", title: TITLE, description: DESCRIPTION, url: "/" },
+  openGraph: { type: "website", siteName: "Կարգին Արխիվ", locale: "hy_AM", title: TITLE, description: DESCRIPTION, url: "/", images: [{ ...shareCard("/"), alt: TITLE }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [shareCard("/").url] },
 };
 
 // Apply the saved theme before paint to avoid a flash.

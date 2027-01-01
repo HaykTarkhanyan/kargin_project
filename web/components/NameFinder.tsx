@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useMemo, useState, useEffect } from "react";
+import { Suspense, useCallback, useMemo, useRef, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useSketches } from "@/lib/useSketches";
@@ -12,13 +12,28 @@ import { logEvent } from "@/lib/log";
 
 const CAST = ["Հայկո", "Մկո", "Աշոտ", "Հասմիկ", "Անդո", "Ռաֆո"];
 
-function Finder() {
-  const seed = useSearchParams().get("name") ?? "";
-  const [name, setName] = useState(seed);
-  const [dq, setDq] = useState(seed);
-  // Sync the input to the ?name= URL param on client-side navigation.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setName(seed); }, [seed]);
+/**
+ * Reports ?name=. On its own because useSearchParams makes everything inside its Suspense
+ * boundary wait for the browser, and the page's words must be in its HTML (as in SearchExperience).
+ */
+function AddressName({ onChange }: { onChange: (name: string) => void }) {
+  const name = useSearchParams().get("name") ?? "";
+  useEffect(() => onChange(name), [name, onChange]);
+  return null;
+}
+
+export default function NameFinder() {
+  const [name, setName] = useState("");
+  const [dq, setDq] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const first = useRef(true);
+  const onAddress = useCallback((wanted: string) => {
+    // Typed before the script had loaded: keep it.
+    const next = wanted || (first.current && input.current?.value) || "";
+    first.current = false;
+    setName(next);
+    setDq(next);
+  }, []);
   useEffect(() => {
     const t = setTimeout(() => setDq(name), 180); // search after typing pauses (matches home search)
     return () => clearTimeout(t);
@@ -36,12 +51,13 @@ function Finder() {
 
   return (
     <main>
+      <Suspense fallback={null}><AddressName onChange={onAddress} /></Suspense>
       <section className="border-b-2 border-ink px-4 py-8 text-center sm:px-7 sm:py-10">
         <h1 className="font-display text-4xl sm:text-5xl">Գտի՛ր <span className="text-kred">քո անունը</span></h1>
         <p className="mx-auto mt-3 max-w-[46ch] text-muted">Որ սքեթչներում է հնչում քո անունը՝ դերասանի, դերի կամ երկխոսության մեջ։</p>
         <div className="mx-auto mt-5 flex max-w-md k-border k-shadow rounded-lg bg-surface">
           <span className="flex items-center pl-4 pr-1 text-lg">🔎</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-label="Անուն" maxLength={60} className="w-full bg-transparent px-2 py-3.5 text-lg font-bold outline-none" placeholder="անուն…" />
+          <input ref={input} value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-label="Անուն" maxLength={60} className="w-full bg-transparent px-2 py-3.5 text-lg font-bold outline-none" placeholder="անուն…" />
         </div>
         <div className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2">
           {chips.map((c) => (
@@ -77,8 +93,4 @@ function Finder() {
       </div>
     </main>
   );
-}
-
-export default function NameFinder() {
-  return <Suspense fallback={<div className="p-10 text-muted">Բեռնում…</div>}><Finder /></Suspense>;
 }

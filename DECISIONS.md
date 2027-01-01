@@ -6,6 +6,28 @@ entries are never deleted — that we changed our mind, and why, is the point.
 
 ---
 
+## #35 - Share pictures for the pages that are not sketches, drawn once and kept in the repo
+
+**Date:** 2027-01-01 · **Status:** active. The owner asked for it (Q47 of the mathematics session).
+
+**Decision.** The main page, its nine sections, five collections and 13 actors each have a picture for shared
+links: title, three scenes, a sign. `scripts/build_share_cards.py` picks the scenes and writes the page with all
+cards and `web/lib/cards.json`; Claude photographs them into `web/public/og/` (28 files, 2.3 MB). A page without
+one shows the card of the archive. `/find-my-name/` now has its words in the HTML (the address is read on
+its own, as in `SearchExperience`).
+
+**Why.** 28 of 906 pages had no `og:image`, among them the main page, so a shared link was bare text. Google saw
+18 words and no heading on `/find-my-name/`, because `useSearchParams` held back the whole page.
+
+**Alternatives rejected.** The thumbnail of the most viewed sketch (the data knows who plays in a sketch, not who
+is on its thumbnail: the card of Hayko showed schoolchildren; his and Mko's scenes are chosen by eye). Next's
+`opengraph-image` (drawn in every build, and its renderer needs Armenian fonts brought along). Cartoons on
+the cards of the sections: a caricature would stand for the whole site.
+
+**What would change this.** Actors or collections that are added often; then draw the cards in the build.
+
+---
+
 ## #34 - Four typed dialogues moved off the wrong sketch
 
 **Date:** 2027-01-01 · **Status:** active. The owner said yes (Q43). The only change to the typed columns

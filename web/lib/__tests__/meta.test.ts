@@ -1,6 +1,10 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import sitemap from "@/app/sitemap";
+import CARDS from "../cards.json";
 import { ALL } from "../data";
-import { clip, sketchDescription, sketchMetadata } from "../meta";
+import { clip, pageMetadata, shareCard, sketchDescription, sketchMetadata } from "../meta";
+import { SITE_ORIGIN } from "../site";
 import type { Sketch } from "../types";
 
 const base = {
@@ -32,5 +36,23 @@ describe("sketch metadata", () => {
     expect(all.every((m) => String(m.description).length <= 200)).toBe(true);
     expect(new Set(ALL.map((s, i) => `${s.id} ${JSON.stringify(all[i].openGraph)}`)).size).toBe(ALL.length);
     expect(JSON.stringify(all[0].openGraph)).toContain(`/vi/${ALL[0].videoId}/hqdefault.jpg`);
+  });
+});
+
+describe("share pictures of the other pages", () => {
+  it("has the file behind every card, and no file twice", () => {
+    const files = Object.values(CARDS);
+    expect(new Set(files).size).toBe(files.length);
+    expect(files.filter((f) => !existsSync(`public/og/${f}`))).toEqual([]);
+  });
+
+  it("gives every page of the sitemap a picture, and actors, collections and sections their own", () => {
+    const paths = sitemap().map((p) => p.url.slice(SITE_ORIGIN.length)).filter((p) => !p.startsWith("/sketch/"));
+    const urls = paths.map((p) => shareCard(p).url);
+    expect(urls.every((u) => existsSync(`public${u}`))).toBe(true);
+    // a page added later may borrow the archive's picture until somebody runs build_share_cards.py
+    expect(new Set(urls).size).toBeGreaterThanOrEqual(Object.keys(CARDS).length);
+    expect(shareCard("/actor/Նոր/").url).toBe(shareCard("/").url);
+    expect(JSON.stringify(pageMetadata("Մկո", "x", `/actor/${encodeURIComponent("Մկո")}/`))).toContain("/og/actor-mko.jpg");
   });
 });
